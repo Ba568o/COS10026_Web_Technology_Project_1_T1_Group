@@ -2,13 +2,14 @@
 /**
  * jobs.php — Data-driven job opportunities & server-side GET filtering (zero JS).
  *
- * - Fetches listings from MySQL via jobs_fetch_all() (with PHP fallback to jobs_seed.php).
- * - Sanitizes GET parameters against strict allowlists + numeric USD bounds.
+ * - Fetches filtered listings from MySQL via jobs_fetch_filtered() (with PHP fallback to jobs_seed.php).
+ * - Sanitizes GET parameters against strict allowlists + numeric USD bounds and applies shared fuzzy search.
  * - Renders bilingual UI via includes/lang.php (t1_text, t1_e, t1_pick, t1_pick_list)
  *   and sets body dark/light mode class from the t1_theme cookie.
  */
 require_once __DIR__ . '/auth/session.php';
 require_once __DIR__ . '/includes/lang.php';
+require_once __DIR__ . '/includes/search_engine.php';
 require_once __DIR__ . '/database/jobs_helpers.php';
 
 // Prevent stale bfcache/proxy responses when the user switches language or theme cookies.
@@ -133,70 +134,46 @@ if ($salary === 'other' && $salaryMin !== null && $salaryMax !== null && $salary
     [$salaryMin, $salaryMax] = [$salaryMax, $salaryMin];
     $salarySwapped = true;
 }
-// Cap keyword query length at 100 characters to match maxlength="100".
-$rawQ = is_string($_GET['q'] ?? null) ? trim($_GET['q']) : '';
-$q = $rawQ === '' ? '' : (function_exists('mb_substr') ? mb_substr($rawQ, 0, 100, 'UTF-8') : substr($rawQ, 0, 100));
+// Sanitize keyword query via shared search_engine helper (non-string safe, max 100 chars).
+$q = t1_search_clean_query($_GET['q'] ?? '');
 
-// --- Fetch jobs from MySQL (with fallback) and apply AND filters ---
+// --- Fetch total count + SQL-filtered jobs from MySQL (with fallback), then apply fuzzy keyword scoring ---
 $allJobs = jobs_fetch_all();
+$filteredJobs = jobs_fetch_filtered($salary, $salaryMin, $salaryMax, $experience, $location, $jobType);
 
-// Check keyword across both EN and VI fields so either language query matches.
-$jobMatchesQuery = static function (array $job, string $needle): bool {
-    $haystacks = [
-        $job['reference'] ?? '',
-        $job['title']['en'] ?? '',
-        $job['title']['vi'] ?? '',
-        $job['company']['en'] ?? '',
-        $job['company']['vi'] ?? '',
-        $job['category_heading']['en'] ?? '',
-        $job['category_heading']['vi'] ?? '',
-        $job['location_display']['en'] ?? '',
-        $job['location_display']['vi'] ?? '',
-        $job['description']['en'] ?? '',
-        $job['description']['vi'] ?? '',
-    ];
-    foreach (['responsibilities', 'requirements', 'benefits'] as $listKey) {
-        foreach (['en', 'vi'] as $langKey) {
-            foreach ($job[$listKey][$langKey] ?? [] as $item) {
-                $haystacks[] = (string) $item;
+// Score remaining candidates with shared t1_fuzzy_score() and rank highest matches first.
+if ($q !== '') {
+    $scoredJobs = [];
+    foreach ($filteredJobs as $job) {
+        $fieldPairs = [
+            [$job['reference'] ?? '', 12],
+            [$job['title']['en'] ?? '', 10],
+            [$job['title']['vi'] ?? '', 10],
+            [$job['category_heading']['en'] ?? '', 6],
+            [$job['category_heading']['vi'] ?? '', 6],
+            [$job['company']['en'] ?? '', 5],
+            [$job['company']['vi'] ?? '', 5],
+            [$job['location_display']['en'] ?? '', 5],
+            [$job['location_display']['vi'] ?? '', 5],
+            [$job['description']['en'] ?? '', 2],
+            [$job['description']['vi'] ?? '', 2],
+        ];
+        foreach (['responsibilities', 'requirements', 'benefits'] as $listKey) {
+            foreach (['en', 'vi'] as $langKey) {
+                foreach ($job[$listKey][$langKey] ?? [] as $item) {
+                    $fieldPairs[] = [(string) $item, 1];
+                }
             }
         }
-    }
-    $hasMb = function_exists('mb_stripos');
-    foreach ($haystacks as $text) {
-        $str = (string) $text;
-        if ($str === '') {
-            continue;
-        }
-        $matched = $hasMb ? (mb_stripos($str, $needle, 0, 'UTF-8') !== false) : (stripos($str, $needle) !== false);
-        if ($matched) {
-            return true;
-        }
-    }
-    return false;
-};
 
-$filteredJobs = array_values(array_filter($allJobs, static function (array $job) use (
-    $salary, $salaryMin, $salaryMax, $experience, $location, $jobType, $q, $jobMatchesQuery
-): bool {
-    if (!jobs_matches_salary($job, $salary, $salaryMin, $salaryMax)) {
-        return false;
+        $score = t1_fuzzy_score($q, $fieldPairs);
+        if ($score > 0) {
+            $scoredJobs[] = ['score' => $score, 'job' => $job];
+        }
     }
-    if ($experience !== 'all' && ($job['experience_key'] ?? '') !== $experience) {
-        return false;
-    }
-    if ($location !== 'all' && ($job['location_key'] ?? '') !== $location) {
-        return false;
-    }
-    if ($jobType !== 'all' && ($job['job_type_key'] ?? '') !== $jobType) {
-        return false;
-    }
-    // shortcut: plain substring match until Phase E adds includes/search_engine.php fuzzy scoring
-    if ($q !== '' && !$jobMatchesQuery($job, $q)) {
-        return false;
-    }
-    return true;
-}));
+    usort($scoredJobs, static fn(array $a, array $b): int => $b['score'] <=> $a['score']);
+    $filteredJobs = array_column($scoredJobs, 'job');
+}
 
 // Build status summary notes for the live results bar.
 $summaryNotes = [];
