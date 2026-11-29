@@ -1,5 +1,9 @@
 <?php
-// Sample applications for the apply and HR pages. The setup script inserts these once.
+/**
+ * database/eoi_seed.php — 16 sample applications for testing manage.php (filters, sorting, paging, status).
+ * Inserted once by database/setup_portals.php; the same rows are in database/t1_health.sql.
+ * Every person, email and phone number here is invented. 'skills' is already a JSON list (same format as the form saves).
+ */
 return [
     ['first_name' => 'An', 'last_name' => 'Nguyen', 'date_of_birth' => '1998-04-12', 'gender' => 'female', 'email' => 'an.nguyen@example.com', 'phone' => '0412000101', 'street_address' => '12 Nguyen Hue', 'suburb' => 'District 1', 'state' => 'VIC', 'postcode' => '3000', 'job_reference' => 'DHS02', 'position' => 'developer', 'skills' => '["php","sql"]', 'other_skills' => 'Patient portal support', 'cv_name' => 'an-nguyen-cv.pdf', 'status' => 'New'],
     ['first_name' => 'Bao', 'last_name' => 'Tran', 'date_of_birth' => '1996-11-03', 'gender' => 'male', 'email' => 'bao.tran@example.com', 'phone' => '0412000102', 'street_address' => '8 Le Loi', 'suburb' => 'Richmond', 'state' => 'VIC', 'postcode' => '3121', 'job_reference' => 'UXD04', 'position' => 'designer', 'skills' => '["html-css","javascript"]', 'other_skills' => 'Figma prototypes', 'cv_name' => 'bao-tran-cv.pdf', 'status' => 'Current'],

@@ -37,7 +37,7 @@ function jobs_ensure_table(PDO $db): void
         $extraSql .= ",\n        $col $def";
     }
 
-    // Keep the original 7 columns from job_matches.php so skill matching keeps working.
+    // The first 7 columns are the original jobs table; older databases are upgraded below with ALTER TABLE.
     // Avoid separate CREATE INDEX statements because the local t1_local user only has PRIMARY KEY / ALTER privileges.
     $db->exec("CREATE TABLE IF NOT EXISTS jobs (
         reference CHAR(5) NOT NULL PRIMARY KEY,
