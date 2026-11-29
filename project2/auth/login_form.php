@@ -1,14 +1,31 @@
 <?php
+/**
+ * auth/login_form.php — the shared sign-in page behind user_login.php and hr_login.php.
+ *
+ * Input:  $portal, set by the page that includes this file: 'user' (users table) or 'hr' (hr_users table).
+ * Flow:   GET  → print the form
+ *         POST → check username + password with auth_verify() (auth/users.php)
+ *                success → new session id, user stored in the session, redirect (303)
+ *                failure → one general message for wrong details AND locked accounts,
+ *                          so the page never reveals which usernames exist
+ * After login: HR goes to manage.php; a job seeker goes back to $_SESSION['return_to'] when that page
+ * is on the allowed list, otherwise to the home page.
+ */
 require_once dirname(__DIR__) . '/auth/session.php';
 auth_start();
-header('Cache-Control: no-store');
+header('Cache-Control: no-store');   // never cache a page that handles passwords
+
 $portal = $portal ?? 'user';
-$loginPath = $portal === 'hr' ? 'hr_login.php' : 'user_login.php';
+$loginPath = $portal === 'hr' ? 'hr_login.php' : 'user_login.php';   // the form posts back to its own page
+
+// One-time "account created" flag set by signup.php.
 $registered = !empty($_SESSION['signup_success']);
 unset($_SESSION['signup_success']);
+
 $error = '';
 $username = '';
 $loggedIn = auth_logged_in();
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$loggedIn) {
     $username = is_string($_POST['username'] ?? null) ? trim($_POST['username']) : '';
     // Passwords are checked exactly as entered; do not trim or HTML-escape them.
@@ -20,12 +37,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$loggedIn) {
             require_once dirname(__DIR__) . '/auth/users.php';
             $user = auth_verify(auth_database(), $username, $passwordInput, $portal);
             if ($user) {
+                // A new session id after login stops "session fixation" (reusing an id an attacker already knows).
                 session_regenerate_id(true);
                 $_SESSION['auth_version'] = 2;
                 $_SESSION['user_id'] = $user['id'];
                 $_SESSION['username'] = $user['username'];
                 $_SESSION['role'] = $user['role'];
                 $_SESSION['last_active'] = time();
+                // Redirect only to pages on this list, so return_to can never send the user to another website.
                 $home = $user['role'] === 'manager' ? 'manage.php' : 'index.php';
                 $destination = $_SESSION['return_to'] ?? $home;
                 $allowed = ['index.php', 'jobs.php', 'apply.php', 'about.php'];
@@ -43,6 +62,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && !$loggedIn) {
         }
     }
 }
+// ---- Page output (values read by header.inc and nav.inc) ----
 $isHr = $portal === 'hr';
 $pageTitle = $isHr ? 'HR Login - T1 Health & Wellness' : 'Applicant Login - T1 Health & Wellness';
 $pageDescription = $isHr ? 'Sign in with an assigned HR account.' : 'Sign in to your T1 job seeker account.';
@@ -52,6 +72,7 @@ $currentPage = 'login.php';
 include dirname(__DIR__) . '/header.inc';
 include dirname(__DIR__) . '/nav.inc';
 ?>
+<!-- Left: welcome text (different for HR and job seekers). Right: the sign-in card. Layout in styles/login.css. -->
 <main id="main-content" class="login-layout">
     <section class="login-intro" aria-labelledby="login-heading">
         <?php if ($isHr): ?>
@@ -78,6 +99,7 @@ include dirname(__DIR__) . '/nav.inc';
     </section>
     <section class="login-card" aria-labelledby="form-heading">
         <div class="login-card-top"><span class="login-lock" aria-hidden="true"><i class="fa-solid fa-lock"></i></span><span class="language-en"><?= $isHr ? 'HR PORTAL' : 'CAREER PORTAL' ?></span><span class="language-vi"><?= $isHr ? 'CỔNG NHÂN SỰ' : 'CỔNG VIỆC LÀM' ?></span></div>
+        <!-- Four cases: job seeker on the HR page / HR on the job seeker page / already signed in / the sign-in form. -->
         <?php if ($loggedIn && $isHr && ($_SESSION['role'] ?? '') !== 'manager'): ?>
             <h2 id="form-heading"><span class="language-en">Job seeker session</span><span class="language-vi">Đang đăng nhập người tìm việc</span></h2>
             <p class="login-description"><span class="language-en">Sign out before using an HR account.</span><span class="language-vi">Hãy đăng xuất trước khi dùng tài khoản HR.</span></p>
@@ -106,6 +128,7 @@ include dirname(__DIR__) . '/nav.inc';
             <?php if ($registered): ?><p class="login-success" role="status"><span class="language-en">Account created. Please sign in.</span><span class="language-vi">Đã tạo tài khoản. Vui lòng đăng nhập.</span></p><?php endif; ?>
             <?php if (!$isHr): ?><p class="login-switch"><a href="signup.php"><span class="language-en">Create an account</span><span class="language-vi">Tạo tài khoản mới</span></a></p><?php else: ?><p class="login-description"><span class="language-en">There is no registration on this page.</span><span class="language-vi">Trang này không có phần đăng ký.</span></p><?php endif; ?>
             <?php if ($error): ?><p class="login-error" id="login-error" role="alert"><?= auth_language_pair($error) ?></p><?php endif; ?>
+            <!-- novalidate: the server checks the input (assignment requirement). aria-describedby links the error to the form. -->
             <form action="<?= auth_escape($loginPath) ?>" method="post" novalidate <?= $error ? 'aria-describedby="login-error"' : '' ?>>
                 <label for="username"><span class="language-en">Username</span><span class="language-vi">Tên đăng nhập</span></label>
                 <input id="username" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" value="<?= auth_escape($username) ?>" aria-required="true">
