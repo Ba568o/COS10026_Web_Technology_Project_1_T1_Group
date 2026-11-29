@@ -196,6 +196,7 @@ $activeSummary = implode(' ', $summaryNotes);
 include __DIR__ . '/header.inc';
 include __DIR__ . '/nav.inc';
 ?>
+<!-- Page layout: hero → job list (left) + filter form and tips (right). Styles in styles/jobs.css. -->
 <main id="main-content">
       <!-- HERO: page introduction and online healthcare illustration. -->
       <section class="hero" aria-labelledby="jobs-heading">
@@ -309,6 +310,7 @@ include __DIR__ . '/nav.inc';
             <?php endif; ?>
           </div>
 
+          <!-- No job matches the filters / keyword: show a reset link instead of an empty list. -->
           <?php if (empty($filteredJobs)): ?>
           <!-- Empty state when no job matches the active GET filters. -->
           <div class="job-empty-state" role="status" aria-live="polite">
@@ -320,6 +322,8 @@ include __DIR__ . '/nav.inc';
             <a href="jobs.php#job-list" class="clear-filters"><?= t1_e('Reset all filters', 'Xóa tất cả bộ lọc') ?></a>
           </div>
           <?php else: ?>
+            <!-- One card per job from the jobs table. Every value is escaped (auth_escape / t1_e).
+                 The details (responsibilities, requirements, benefits) open with a CSS-only checkbox toggle. -->
             <?php foreach ($filteredJobs as $job): ?>
               <?php
               $ref = (string) ($job['reference'] ?? '');
@@ -412,6 +416,8 @@ include __DIR__ . '/nav.inc';
             <span><?= t1_e('Filter jobs', 'Lọc việc làm') ?></span>
             <i class="fa-solid fa-sliders" aria-hidden="true"></i>
           </label>
+          <!-- FILTER FORM: GET, so the chosen filters stay in the URL. Every value is checked against
+               the allowlists in $filterGroups at the top of this file before it reaches the SQL. -->
           <search id="job-filter" aria-labelledby="filter-heading">
             <form method="get" action="jobs.php#job-list" autocomplete="off" aria-labelledby="filter-heading">
               <fieldset>
@@ -438,6 +444,7 @@ include __DIR__ . '/nav.inc';
                   />
                 </div>
 
+                <!-- One group of radio buttons per filter (salary, experience, location, job type). -->
                 <?php foreach ($filterGroups as $paramName => $group): ?>
                 <fieldset class="filter-group">
                   <legend><?= auth_escape(t1_pick($group['legend'] ?? [])) ?></legend>
@@ -494,6 +501,7 @@ include __DIR__ . '/nav.inc';
             </form>
           </search>
 
+          <!-- Side boxes: application tips, disclaimer, how job codes work, help contact. -->
           <aside class="sidebar">
             <section class="tips-box">
               <h3><?= t1_e('Application Tips', 'Mẹo ứng tuyển') ?></h3>

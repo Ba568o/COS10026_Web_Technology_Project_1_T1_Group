@@ -5,11 +5,14 @@
    ========================================================= */
 /* Generative AI Acknowledgement: Refactored filter, results bar, empty state, and dark-mode styles with assistance from Generative AI (Gemini 4 Hydrogen). */
 /* === 1. PAGE LAYOUT & LISTING COLUMN === */
-body.jobs-page main{
+
+/* Main. */
+body.jobs-page main {
   padding: 0;
 }
 
-body.jobs-page .job-layout{
+/* Job layout. */
+body.jobs-page .job-layout {
   /* Keep the listings and filter panel side by side on larger screens. */
   display: flex;
   align-items: flex-start;
@@ -28,6 +31,8 @@ body.jobs-page .job-layout{
 }
 
 /* === 2. RESULTS BAR & EMPTY STATE === */
+
+/* Job results bar. */
 body.jobs-page .job-results-bar {
   box-sizing: border-box;
   width: 100%;
@@ -56,6 +61,7 @@ body.jobs-page .job-results-bar {
   }
 }
 
+/* Job empty state. */
 body.jobs-page .job-empty-state {
   box-sizing: border-box;
   width: 100%;
@@ -94,7 +100,9 @@ body.jobs-page .job-empty-state {
 }
 
 /* === 3. JOB CARDS & PURE-CSS ACCORDION === */
-body.jobs-page .job-card{
+
+/* Job card. */
+body.jobs-page .job-card {
   /* Base styling shared by every job listing. */
   width: 100%;
   padding: 28px;
@@ -264,13 +272,16 @@ body.jobs-page .job-card{
   }
 }
 
-body.jobs-page .job-details{
+/* Job details. */
+body.jobs-page .job-details {
   display: none;
   margin-top: 10px;
 }
 
 /* === 4. FILTER FORM, KEYWORD SEARCH & CUSTOM SALARY RANGE === */
-body.jobs-page #job-filter{
+
+/* Job filter. */
+body.jobs-page #job-filter {
   width: 100%;
 
   /* Target only the outer fieldset so inner .filter-group fieldsets do not get nested scrollbars. */
@@ -381,7 +392,8 @@ body.jobs-page #job-filter{
   }
 }
 
-body.jobs-page .filter-group{
+/* Filter group. */
+body.jobs-page .filter-group {
   /* Visually separate salary, experience, location, and job-type options. */
   margin-top: 14px;
   padding: 10px 0 0;
@@ -418,6 +430,7 @@ body.jobs-page .filter-group{
   }
 }
 
+/* Salary custom range — when its checkbox/radio is ticked (CSS-only toggle). */
 body.jobs-page .filter-group:has(#salary-other:checked) .salary-custom-range {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -426,7 +439,9 @@ body.jobs-page .filter-group:has(#salary-other:checked) .salary-custom-range {
 }
 
 /* === 5. STICKY SIDEBAR CONTAINER & INFO BOXES === */
-body.jobs-page .FilterSidebar-Container{
+
+/* FilterSidebar Container. */
+body.jobs-page .FilterSidebar-Container {
   flex: 0 0 clamp(16rem, 25%, 24rem);
   display: flex;
   flex-direction: column;
@@ -481,7 +496,9 @@ body.jobs-page .FilterSidebar-Container{
 }
 
 /* === 6. DARK MODE (applied via PHP $bodyClass on jobs.php) === */
-body.jobs-page.dark-mode{
+
+/* Page body for this page: background, text colour, spacing — dark mode. */
+body.jobs-page.dark-mode {
   background: #111111;
   color: #f5f5f5;
 
@@ -709,6 +726,8 @@ body.jobs-page.dark-mode{
 }
 
 /* === 7. RESPONSIVE MOBILE FILTER DRAWER (<= 900px) === */
+
+/* Screens up to 900px wide (tablets and small laptops): Job layout, FilterSidebar Container, Filter toggle label, Job list, Sidebar …. */
 @media (max-width: 900px) {
 body.jobs-page .job-layout{
     flex-direction: column;
@@ -827,7 +846,9 @@ body.jobs-page .FilterSidebar-Container .filter-group {
 }
 
 /* === 8. HERO ILLUSTRATION, CARD ANIMATIONS & RESPONSIVE SCALING === */
-body.jobs-page .jobs-hero-animation{
+
+/* Jobs hero animation (decorative animation part). */
+body.jobs-page .jobs-hero-animation {
   position: relative;
   width: 100%;
   min-height: 480px;
@@ -837,7 +858,8 @@ body.jobs-page .jobs-hero-animation{
   isolation: isolate;
 }
 
-body.jobs-page .career-main-card{
+/* Career main card. */
+body.jobs-page .career-main-card {
   position: relative;
   z-index: 2;
   width: min(100%, 430px);
@@ -851,7 +873,8 @@ body.jobs-page .career-main-card{
     jobs-page-career-card-float 5s ease-in-out 1s infinite;
 }
 
-body.jobs-page .career-card-header{
+/* Career card header. */
+body.jobs-page .career-card-header {
   display: flex;
   align-items: center;
   gap: 12px;
@@ -859,7 +882,8 @@ body.jobs-page .career-card-header{
   border-bottom: 1px solid #eeeeee;
 }
 
-body.jobs-page .career-card-icon{
+/* Career card icon. */
+body.jobs-page .career-card-icon {
   width: 42px;
   height: 42px;
   display: grid;
@@ -870,7 +894,8 @@ body.jobs-page .career-card-icon{
   font-size: 1.2rem;
 }
 
-body.jobs-page .career-card-heading{
+/* Career card heading. */
+body.jobs-page .career-card-heading {
   flex: 1;
   color: #333333;
   font-size: 0.78rem;
@@ -878,11 +903,13 @@ body.jobs-page .career-card-heading{
   letter-spacing: 0.08em;
 }
 
-body.jobs-page .career-card-menu{
+/* Career card menu. */
+body.jobs-page .career-card-menu {
   color: #999999;
 }
 
-body.jobs-page .career-card-content{
+/* Career card content. */
+body.jobs-page .career-card-content {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -890,11 +917,13 @@ body.jobs-page .career-card-content{
   padding: 25px 0;
 }
 
-body.jobs-page .career-card-copy{
+/* Career card copy. */
+body.jobs-page .career-card-copy {
   flex: 1;
 }
 
-body.jobs-page .career-eyebrow{
+/* Career eyebrow. */
+body.jobs-page .career-eyebrow {
   display: block;
   margin-bottom: 10px;
   color: #d92f44;
@@ -903,27 +932,31 @@ body.jobs-page .career-eyebrow{
   letter-spacing: 0.1em;
 }
 
-body.jobs-page .career-card-copy strong{
+/* Career card copy. */
+body.jobs-page .career-card-copy strong {
   display: block;
   color: #222222;
   font-size: 1.45rem;
   line-height: 1.25;
 }
 
-body.jobs-page .career-card-copy p{
+/* Career card copy. */
+body.jobs-page .career-card-copy p {
   margin-top: 10px;
   color: #777777;
   font-size: 0.88rem;
   line-height: 1.5;
 }
 
-body.jobs-page .career-team-illustration{
+/* Career team illustration (decorative animation part). */
+body.jobs-page .career-team-illustration {
   position: relative;
   flex: 0 0 125px;
   height: 145px;
 }
 
-body.jobs-page .team-person{
+/* Team person. */
+body.jobs-page .team-person {
   position: absolute;
   bottom: 5px;
   width: 48px;
@@ -932,7 +965,8 @@ body.jobs-page .team-person{
   transform-origin: bottom center;
 }
 
-body.jobs-page .team-person::before{
+/* Team person — decorative ::before/::after layer. */
+body.jobs-page .team-person::before {
   content: "";
   position: absolute;
   top: -34px;
@@ -944,14 +978,16 @@ body.jobs-page .team-person::before{
   box-shadow: inset 0 5px 0 #4b3028;
 }
 
-body.jobs-page .person-one{
+/* Person one. */
+body.jobs-page .person-one {
   left: 0;
   height: 75px;
   background: #d92f44;
   animation: jobs-page-person-bob 3s ease-in-out infinite;
 }
 
-body.jobs-page .person-two{
+/* Person two. */
+body.jobs-page .person-two {
   left: 38px;
   z-index: 2;
   height: 95px;
@@ -959,14 +995,16 @@ body.jobs-page .person-two{
   animation: jobs-page-person-bob 3s ease-in-out 0.4s infinite;
 }
 
-body.jobs-page .person-three{
+/* Person three. */
+body.jobs-page .person-three {
   right: 0;
   height: 68px;
   background: #e7a84b;
   animation: jobs-page-person-bob 3s ease-in-out 0.8s infinite;
 }
 
-body.jobs-page .career-card-footer{
+/* Career card footer. */
+body.jobs-page .career-card-footer {
   display: flex;
   align-items: center;
   gap: 9px;
@@ -977,12 +1015,14 @@ body.jobs-page .career-card-footer{
   font-weight: 600;
 }
 
-body.jobs-page .career-card-footer>i{
+/* Career card footer. */
+body.jobs-page .career-card-footer>i {
   margin-left: auto;
   color: #d92f44;
 }
 
-body.jobs-page .career-status-dot{
+/* Career status dot (decorative animation part). */
+body.jobs-page .career-status-dot {
   width: 8px;
   height: 8px;
   border-radius: 50%;
@@ -991,7 +1031,8 @@ body.jobs-page .career-status-dot{
   animation: jobs-page-status-pulse 2s ease-in-out infinite;
 }
 
-body.jobs-page .career-notification-card{
+/* Career notification card. */
+body.jobs-page .career-notification-card {
   position: absolute;
   z-index: 3;
   right: -5%;
@@ -1009,7 +1050,8 @@ body.jobs-page .career-notification-card{
     jobs-page-notification-float 4s ease-in-out 1.5s infinite;
 }
 
-body.jobs-page .notification-icon{
+/* Notification icon. */
+body.jobs-page .notification-icon {
   width: 38px;
   height: 38px;
   display: grid;
@@ -1019,27 +1061,32 @@ body.jobs-page .notification-icon{
   color: #d92f44;
 }
 
-body.jobs-page .notification-copy strong, body.jobs-page .notification-copy small{
+/* Notification copy. */
+body.jobs-page .notification-copy strong, body.jobs-page .notification-copy small {
   display: block;
 }
 
-body.jobs-page .notification-copy strong{
+/* Notification copy. */
+body.jobs-page .notification-copy strong {
   color: #222222;
   font-size: 0.85rem;
 }
 
-body.jobs-page .notification-copy small{
+/* Notification copy. */
+body.jobs-page .notification-copy small {
   margin-top: 4px;
   color: #888888;
   font-size: 0.7rem;
 }
 
-body.jobs-page .notification-check{
+/* Notification check. */
+body.jobs-page .notification-check {
   margin-left: 5px;
   color: #35b779;
 }
 
-body.jobs-page .animation-orbit-icon{
+/* Animation orbit icon (decorative animation part). */
+body.jobs-page .animation-orbit-icon {
   position: absolute;
   z-index: 1;
   display: grid;
@@ -1054,20 +1101,23 @@ body.jobs-page .animation-orbit-icon{
   font-size: 1.3rem;
 }
 
-body.jobs-page .orbit-health{
+/* Orbit health (decorative animation part). */
+body.jobs-page .orbit-health {
   top: 12%;
   left: 5%;
   animation: jobs-page-icon-float 4s ease-in-out infinite;
 }
 
-body.jobs-page .orbit-growth{
+/* Orbit growth (decorative animation part). */
+body.jobs-page .orbit-growth {
   right: 4%;
   top: 20%;
   color: #35a879;
   animation: jobs-page-icon-float 4s ease-in-out 1s infinite;
 }
 
-body.jobs-page .animation-particle{
+/* Animation particle (decorative animation part). */
+body.jobs-page .animation-particle {
   position: absolute;
   z-index: 0;
   width: 9px;
@@ -1077,13 +1127,15 @@ body.jobs-page .animation-particle{
   opacity: 0.55;
 }
 
-body.jobs-page .particle-one{
+/* Particle one (decorative animation part). */
+body.jobs-page .particle-one {
   top: 15%;
   right: 22%;
   animation: jobs-page-particle-drift 5s ease-in-out infinite;
 }
 
-body.jobs-page .particle-two{
+/* Particle two (decorative animation part). */
+body.jobs-page .particle-two {
   bottom: 20%;
   left: 12%;
   width: 6px;
@@ -1091,7 +1143,8 @@ body.jobs-page .particle-two{
   animation: jobs-page-particle-drift 4s ease-in-out 1s infinite;
 }
 
-body.jobs-page .particle-three{
+/* Particle three (decorative animation part). */
+body.jobs-page .particle-three {
   top: 55%;
   right: 5%;
   width: 5px;
@@ -1099,6 +1152,7 @@ body.jobs-page .particle-three{
   animation: jobs-page-particle-drift 6s ease-in-out 0.5s infinite;
 }
 
+/* Screens up to 900px wide (tablets and small laptops): Jobs hero animation (decorative animation part), Career main card, Career notification card. */
 @media (max-width: 900px) {
 body.jobs-page .jobs-hero-animation{
     min-height: 400px;
@@ -1112,6 +1166,7 @@ body.jobs-page .career-notification-card{
   }
 }
 
+/* Screens up to 480px wide (phones): Jobs hero animation (decorative animation part), Career main card, Career card copy, Career team illustration (decorative animation part), Career notification card …. */
 @media (max-width: 480px) {
 body.jobs-page .jobs-hero-animation{
     min-height: 350px;
@@ -1139,6 +1194,7 @@ body.jobs-page .animation-orbit-icon{
   }
 }
 
+/* Visitors who ask for less motion: animations and transitions are turned off. / Giảm chuyển động. */
 @media (prefers-reduced-motion: reduce) {
 body.jobs-page .jobs-hero-animation *, body.jobs-page .jobs-hero-animation *::before{
     animation: none !important;
@@ -1146,7 +1202,8 @@ body.jobs-page .jobs-hero-animation *, body.jobs-page .jobs-hero-animation *::be
   }
 }
 
-body.jobs-page #main-content .hero>.container.hero-layout{
+/* Hero layout. */
+body.jobs-page #main-content .hero>.container.hero-layout {
   box-sizing: border-box;
   width: 90%;
   max-width: 1800px;
@@ -1159,12 +1216,14 @@ body.jobs-page #main-content .hero>.container.hero-layout{
   gap: clamp(2rem, 5vw, 5rem);
 }
 
-body.jobs-page #main-content .hero>.container.hero-layout>.hero-content{
+/* Hero content. */
+body.jobs-page #main-content .hero>.container.hero-layout>.hero-content {
   min-width: 0;
   max-width: 45rem;
 }
 
-body.jobs-page #main-content .hero>.container.hero-layout>.jobs-hero-animation{
+/* Jobs hero animation (decorative animation part). */
+body.jobs-page #main-content .hero>.container.hero-layout>.jobs-hero-animation {
   box-sizing: border-box;
   width: 100%;
   max-width: 38rem;
@@ -1172,6 +1231,7 @@ body.jobs-page #main-content .hero>.container.hero-layout>.jobs-hero-animation{
   margin: 0;
 }
 
+/* Screens up to 900px wide (tablets and small laptops): Hero layout, Jobs hero animation (decorative animation part). */
 @media (max-width: 900px) {
 body.jobs-page #main-content .hero>.container.hero-layout{
     width: 92%;
@@ -1183,6 +1243,7 @@ body.jobs-page #main-content .hero>.container.hero-layout>.jobs-hero-animation{
   }
 }
 
+/* Screens up to 700px wide (tablets and small laptops): Hero layout, Jobs hero animation (decorative animation part). */
 @media (max-width: 700px) {
 body.jobs-page #main-content .hero>.container.hero-layout{
     width: 90%;
@@ -1197,16 +1258,19 @@ body.jobs-page #main-content .hero>.container.hero-layout>.jobs-hero-animation{
   }
 }
 
+/* Hero. */
 body.jobs-page #main-content > .hero {
   padding: 4.5rem 0 5rem;
 }
 
+/* Screens up to 700px wide (tablets and small laptops): Hero. */
 @media (max-width: 700px) {
 body.jobs-page #main-content > .hero {
     padding: 2.5rem 0 3rem;
   }
 }
 
+/* Job apply button — hover and keyboard focus. */
 body.jobs-page #main-content .job-apply-button,
 body.jobs-page #main-content .job-apply-button:hover,
 body.jobs-page #main-content .job-apply-button:focus-visible {
@@ -1214,6 +1278,7 @@ body.jobs-page #main-content .job-apply-button:focus-visible {
               color 0.35s ease, box-shadow 0.35s ease;
 }
 
+/* Job apply button — hover and keyboard focus. */
 body.jobs-page #main-content .job-apply-button:hover,
 body.jobs-page #main-content .job-apply-button:focus-visible {
   background: #000000 !important;
@@ -1224,8 +1289,9 @@ body.jobs-page #main-content .job-apply-button:focus-visible {
   box-shadow: none;
 }
 
-
 /* FINAL HERO MATCH — jobs page uses the same hero scale as the reference design */
+
+/* Hero. */
 body.jobs-page #main-content .hero {
   min-height: 37rem;
   box-sizing: border-box;
@@ -1234,6 +1300,8 @@ body.jobs-page #main-content .hero {
   padding: 4rem 0;
   background: #f0f1ed;
 }
+
+/* Hero layout. */
 body.jobs-page #main-content .hero-layout {
   box-sizing: border-box;
   width: 90%;
@@ -1244,7 +1312,11 @@ body.jobs-page #main-content .hero-layout {
   align-items: center;
   gap: clamp(2rem, 5vw, 5rem);
 }
+
+/* Hero content. */
 body.jobs-page #main-content .hero-content { min-width: 0; max-width: 45rem; }
+
+/* Tag. */
 body.jobs-page #main-content .hero .tag {
   display: inline-block;
   width: fit-content;
@@ -1258,6 +1330,8 @@ body.jobs-page #main-content .hero .tag {
   line-height: 1.2;
   text-decoration: none;
 }
+
+/* Hero. */
 body.jobs-page #main-content .hero h1 {
   margin: 0 0 1.25rem;
   color: #151515;
@@ -1266,6 +1340,8 @@ body.jobs-page #main-content .hero h1 {
   line-height: 1.12;
   letter-spacing: -.025em;
 }
+
+/* Hero text. */
 body.jobs-page #main-content .hero .hero-text {
   max-width: 38rem;
   margin: 0 0 2rem;
@@ -1273,6 +1349,8 @@ body.jobs-page #main-content .hero .hero-text {
   font-size: 1.25rem;
   line-height: 1.65;
 }
+
+/* Button submit. */
 body.jobs-page #main-content .hero .btn-submit {
   display: inline-flex;
   align-items: center;
@@ -1287,15 +1365,17 @@ body.jobs-page #main-content .hero .btn-submit {
   font-weight: 700;
   text-decoration: none;
 }
+
+/* Screens up to 800px wide (tablets and small laptops): Hero, Hero layout. */
 @media (max-width: 800px) {
   body.jobs-page #main-content .hero { min-height: auto; padding: 4rem 0; }
   body.jobs-page #main-content .hero-layout { grid-template-columns: 1fr; }
   body.jobs-page #main-content .hero h1 { font-size: clamp(2.5rem, 8vw, 3.5rem); }
 }
 
-
-
 /* FINAL PAGE COMPOSITION — JOBS (reference screenshot) */
+
+/* Hero. */
 body.jobs-page #main-content > .hero {
   min-height: 36.5rem;
   padding: 4.5rem 0 5rem;
@@ -1303,28 +1383,40 @@ body.jobs-page #main-content > .hero {
   align-items: center;
   background: #ecece7;
 }
+
+/* Hero layout. */
 body.jobs-page #main-content > .hero > .container.hero-layout {
   box-sizing: border-box; width: 89%; max-width: 112rem;
   margin: 0 auto; padding: 0;
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, .95fr);
   align-items: center; gap: clamp(2rem, 4.5vw, 5rem);
 }
+
+/* Hero content. */
 body.jobs-page #main-content > .hero .hero-content { min-width: 0; max-width: 42rem; }
+
+/* Tag. */
 body.jobs-page #main-content > .hero .tag {
   display: inline-block; width: fit-content; max-width: max-content;
   margin: 0 0 1.25rem; padding: .55rem .85rem;
   border: 0; background: #d92f44; color: #fff;
   font-size: .82rem; font-weight: 700; line-height: 1.2;
 }
+
+/* Hero. */
 body.jobs-page #main-content > .hero h1 {
   margin: 0 0 1.35rem; color: #151515;
   font-size: clamp(3.6rem, 4.2vw, 4.8rem); line-height: 1.08;
   letter-spacing: -.035em;
 }
+
+/* Hero text. */
 body.jobs-page #main-content > .hero .hero-text {
   max-width: 35rem; margin: 0 0 2.2rem;
   color: #5f5f5a; font-size: 1.22rem; line-height: 1.65;
 }
+
+/* Button submit. */
 body.jobs-page #main-content > .hero .btn-submit {
   display: inline-flex; align-items: center; gap: .7rem;
   min-height: 3.1rem; padding: .85rem 1.8rem;
@@ -1332,13 +1424,25 @@ body.jobs-page #main-content > .hero .btn-submit {
   background: #d92f44; color: #fff; font-size: 1rem; font-weight: 700;
   text-decoration: none;
 }
+
+/* Jobs hero animation (decorative animation part). */
 body.jobs-page #main-content > .hero .jobs-hero-animation {
   width: 100%; max-width: 39rem; justify-self: end; margin: 0;
 }
+
+/* Hero — dark mode. */
 body.jobs-page.dark-mode #main-content > .hero { background: #111; }
+
+/* Hero — dark mode. */
 body.jobs-page.dark-mode #main-content > .hero h1 { color: #f5f5f5; }
+
+/* Hero text — dark mode. */
 body.jobs-page.dark-mode #main-content > .hero .hero-text { color: #ddd; }
+
+/* Tag — dark mode. */
 body.jobs-page.dark-mode #main-content > .hero .tag { background: #d92f44; color: #fff; }
+
+/* Screens up to 850px wide (tablets and small laptops): Hero, Hero layout, Jobs hero animation (decorative animation part). */
 @media (max-width: 850px) {
   body.jobs-page #main-content > .hero { min-height: auto; padding: 4rem 0; }
   body.jobs-page #main-content > .hero > .container.hero-layout { grid-template-columns: 1fr; }
@@ -1349,6 +1453,8 @@ body.jobs-page.dark-mode #main-content > .hero .tag { background: #d92f44; color
    HERO ENTRANCE MOTION — JOBS
    Keeps the career card/person/icon float animations intact.
    ========================================================= */
+
+/* Tag — shared by several elements. */
 body.jobs-page #main-content > .hero .hero-content > .tag,
 body.jobs-page #main-content > .hero .hero-content > h1,
 body.jobs-page #main-content > .hero .hero-content > .hero-text,
@@ -1356,21 +1462,37 @@ body.jobs-page #main-content > .hero .hero-content > .btn-submit {
   opacity: 0;
   animation: jobs-hero-copy-enter 0.75s cubic-bezier(.2,.7,.2,1) forwards;
 }
+
+/* Tag. */
 body.jobs-page #main-content > .hero .hero-content > .tag { animation-delay: .08s; }
+
+/* Hero content. */
 body.jobs-page #main-content > .hero .hero-content > h1 { animation-delay: .2s; }
+
+/* Hero text. */
 body.jobs-page #main-content > .hero .hero-content > .hero-text { animation-delay: .34s; }
+
+/* Button submit. */
 body.jobs-page #main-content > .hero .hero-content > .btn-submit { animation-delay: .48s; }
+
+/* Jobs hero animation (decorative animation part). */
 body.jobs-page #main-content > .hero .jobs-hero-animation {
   animation: jobs-hero-visual-enter .95s cubic-bezier(.2,.7,.2,1) .16s both;
 }
+
+/* Animation "jobs-hero-copy-enter" (used with the animation property above/below). */
 @keyframes jobs-hero-copy-enter {
   from { opacity: 0; transform: translateY(22px); }
   to { opacity: 1; transform: translateY(0); }
 }
+
+/* Animation "jobs-hero-visual-enter" (used with the animation property above/below). */
 @keyframes jobs-hero-visual-enter {
   from { opacity: 0; transform: translateY(20px) scale(.96); }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
+
+/* Visitors who ask for less motion: animations and transitions are turned off. / Giảm chuyển động. */
 @media (prefers-reduced-motion: reduce) {
   body.jobs-page #main-content > .hero .hero-content > .tag,
   body.jobs-page #main-content > .hero .hero-content > h1,
@@ -1383,8 +1505,6 @@ body.jobs-page #main-content > .hero .jobs-hero-animation {
   }
 }
 
-
-
 /* =========================================================
    T1 SHARED HERO TYPOGRAPHY — FINAL OVERRIDE
    All four pages use the same family, size, weight, spacing
@@ -1392,6 +1512,7 @@ body.jobs-page #main-content > .hero .jobs-hero-animation {
    page stylesheet so older declarations cannot override it.
    ========================================================= */
 
+/* Hero content. */
 body.jobs-page #main-content > .hero .hero-content > h1 {
   font-family: Arial, Helvetica, sans-serif;
   font-size: clamp(3.6rem, 4.2vw, 4.8rem);
@@ -1399,12 +1520,16 @@ body.jobs-page #main-content > .hero .hero-content > h1 {
   line-height: 1.08;
   letter-spacing: -0.035em;
 }
+
+/* Hero text. */
 body.jobs-page #main-content > .hero .hero-content > .hero-text {
   font-family: Arial, Helvetica, sans-serif;
   font-size: 1.22rem;
   font-weight: 400;
   line-height: 1.65;
 }
+
+/* Screens up to 850px wide (tablets and small laptops): Hero content. */
 @media (max-width: 850px) {
   body.jobs-page #main-content > .hero .hero-content > h1 {
     font-size: clamp(2.5rem, 8vw, 3.5rem);
