@@ -1,4 +1,30 @@
+/* =====================================================================
+   T1 HEALTH & WELLNESS — styles/login.css
+   Login chooser, job seeker / HR sign-in and sign-up pages.
+   Loaded by: login.php, user_login.php, hr_login.php, signup.php ($pageStylesheet = 'login.css')
+
+   CONTENTS (in file order) / MỤC LỤC
+     1. Two-column layout & welcome text
+     2. Sign-in card & form
+     3. Messages
+     4. Dark mode
+     5. Account chooser cards
+     6. Responsive
+
+   How to read this file:
+     - Every block starts with a banner like the one above; "(continued)" means a later part of the same block.
+     - Rules containing body:has(#dark-toggle:checked) are dark mode (gear menu → Dark mode).
+     - @media (max-width: ...) blocks change the layout for tablets and phones.
+     - .language-en / .language-vi spans: CSS shows one language at a time (gear menu → Language).
+   ===================================================================== */
 /* HR login follows the shared T1 cream, black and coral palette. */
+
+/* =====================================================================
+   2. SIGN-IN CARD & FORM
+   White card with the form: labels, inputs, button.
+   VI: Thẻ đăng nhập và biểu mẫu.
+   ===================================================================== */
+
 .login-layout {
   max-width: 112rem;
   margin: 0 auto;
@@ -9,6 +35,8 @@
   gap: clamp(2rem, 6vw, 7rem);
   min-height: 72vh;
 }
+
+/* Login eyebrow. */
 .login-eyebrow {
   display: inline-block;
   padding: .375rem .75rem;
@@ -19,60 +47,183 @@
   font-weight: 700;
   letter-spacing: .06em;
 }
+
+/* Login intro. */
 .login-intro h1 { font-size: clamp(2.75rem, 5vw, 4.5rem); line-height: 1.08; letter-spacing: -.04em; margin: 0 0 1.25rem; }
+
+/* Login eyebrow — except the excluded cases. */
 .login-intro > p:not(.login-eyebrow) { color: #5f5f5a; font-size: 1.125rem; max-width: 32rem; margin: 0 0 2rem; }
+
+/* Login team note. */
 .login-team-note { display: flex; align-items: flex-start; gap: 1.25rem; max-width: 32rem; padding: 1.75rem; margin: 2rem 0; background: #000; color: #fff; border-radius: .375rem; }
+
+/* Login team note. */
 .login-team-note img { width: 3.5rem; height: auto; object-fit: contain; margin-top: .3rem; }
+
+/* Login team note. */
 .login-team-note strong { display: block; font-size: 1.25rem; line-height: 1.35; }
+
+/* Login team note. */
 .login-team-note p { margin: .75rem 0 0; font-size: .875rem; color: #c8c8c3; }
+
+/* Login jobs link. */
 .login-jobs-link { display: inline-block; font-size: .875rem; font-weight: 700; text-underline-offset: .3rem; }
+
+/* Login card. */
 .login-card { width: 100%; max-width: 32rem; justify-self: end; padding: clamp(1.5rem, 3vw, 3rem); border: 1px solid #d5d5ce; border-top: 4px solid #d92f44; border-radius: .375rem; background: #fff; color: #111; box-shadow: 0 1rem 3rem #00000008; }
+
+/* Login card top. */
 .login-card-top { display: flex; align-items: center; gap: .75rem; margin-bottom: 1.5rem; color: #66665f; font-size: .6875rem; font-weight: 700; letter-spacing: .1em; }
+
+/* Login lock. */
 .login-lock { display: grid; place-items: center; width: 2.5rem; height: 2.5rem; border-radius: 50%; background: #fff0f1; color: #d92f44; font-size: 1rem; }
+
+/* Login card. */
 .login-card h2 { font-size: 2rem; line-height: 1.2; margin: 0 0 .75rem; letter-spacing: -.025em; }
+
+/* Login description. */
 .login-description { color: #5f5f5a; font-size: .875rem; margin: 0 0 1.75rem; }
+
+/* Login card. */
 .login-card form { display: grid; gap: .5rem; }
+
+/* Login card. */
 .login-card label { font-size: .875rem; font-weight: 700; }
+
+/* Login card — except the excluded cases. */
 .login-card input:not([type="hidden"]) { width: 100%; min-width: 0; min-height: 48px; padding: .8rem 1rem; border: 1px solid #a0a09a; border-radius: .25rem; font: inherit; background: #fafaf7; color: inherit; margin-bottom: .875rem; }
+
+/* Login card — keyboard focus. */
 .login-card input:focus { border-color: #d92f44; }
+
+/* Login card. */
 .login-card button { min-height: 48px; padding: .875rem 1rem; margin-top: .5rem; border: 0; border-radius: .25rem; background: #d92f44; color: white; font: inherit; font-weight: 700; cursor: pointer; transition: background .2s; }
+
+/* Login card — on hover. */
 .login-card button:hover { background: #b52335; }
+
+/* =====================================================================
+   3. MESSAGES
+   Error, success, signed-in user and action links.
+   VI: Thông báo lỗi / thành công.
+   ===================================================================== */
+
 .login-footnote { display: flex; justify-content: center; align-items: baseline; gap: .5rem; border-top: 1px solid #e6e6df; padding-top: 1.25rem; margin: 1.75rem 0 0; color: #686861; font-size: .75rem; text-align: center; }
+
+/* Login error. */
 .login-error, .login-success { padding: 1rem 1rem 1rem 1.1rem; border-radius: .25rem; overflow-wrap: anywhere; font-size: .875rem; }
+
+/* Login error. */
 .login-error { background: #fff0f1; border-left: 4px solid #d92f44; color: #821b2a; }
+
+/* Login error. */
 .login-error p { margin: .35rem 0; }
+
+/* Login success. */
 .login-success { background: #f3f7f3; border-left: 4px solid #2f7d4a; color: #1d5c34; }
+
+/* Login user. */
 .login-user { display: inline-block; margin: .25rem 0 1rem; padding: .4rem .85rem; border-radius: 999px; background: #f4f4f0; font-weight: 700; }
+
+/* Login actions. */
 .login-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin: 0 0 1rem; }
+
+/* Login actions — shared by several elements. */
 .login-actions a, .login-switch a, .login-continue { font-weight: 700; text-underline-offset: .25rem; }
+
+/* Login switch. */
 .login-switch { margin: 0 0 1.25rem; }
+
+/* =====================================================================
+   2. SIGN-IN CARD & FORM  (continued)
+   White card with the form: labels, inputs, button.
+   VI: Thẻ đăng nhập và biểu mẫu.
+   ===================================================================== */
+
 .login-card button { width: 100%; }
+
+/* =====================================================================
+   4. DARK MODE
+   Same layout, dark colours.
+   VI: Chế độ tối.
+   ===================================================================== */
+
 body.login-page:has(#dark-toggle:checked) .login-card { background: #1c1c1c; color: #f4f4f0; border-color: #555; border-top-color: #d92f44; }
+
+/* Login eyebrow — dark mode. */
 body.login-page:has(#dark-toggle:checked) .login-intro > p:not(.login-eyebrow),
 body.login-page:has(#dark-toggle:checked) .login-description,
 body.login-page:has(#dark-toggle:checked) .login-card-top,
 body.login-page:has(#dark-toggle:checked) .login-footnote { color: #c6c6bf; }
+
+/* Login card — dark mode. */
 body.login-page:has(#dark-toggle:checked) .login-card input { background: #262626; color: #f4f4f0; }
+
+/* Login user — dark mode. */
 body.login-page:has(#dark-toggle:checked) .login-user { background: #2a2a2a; color: #f4f4f0; }
+
+/* Portal choice — dark mode. */
 body.login-page:has(#dark-toggle:checked) .portal-choice { background: #161616; border-color: #444; }
+
+/* Portal copy — dark mode. */
 body.login-page:has(#dark-toggle:checked) .portal-copy span { color: #c6c6bf; }
+
+/* Portal icon — dark mode. */
 body.login-page:has(#dark-toggle:checked) .portal-choice-hr .portal-icon { background: #d92f44; color: #fff; }
+
+/* Login success — dark mode. */
 body.login-page:has(#dark-toggle:checked) .login-success { background: #16301f; color: #d7f0df; }
+
+/* Login footnote — dark mode. */
 body.login-page:has(#dark-toggle:checked) .login-footnote { border-color: #555; }
+
+/* =====================================================================
+   2. SIGN-IN CARD & FORM  (continued)
+   White card with the form: labels, inputs, button.
+   VI: Thẻ đăng nhập và biểu mẫu.
+   ===================================================================== */
+
 @media (max-width: 800px) {
   .login-layout { grid-template-columns: 1fr; padding-top: 2.5rem; padding-bottom: 3rem; gap: 2rem; }
   .login-card { max-width: none; justify-self: stretch; }
   .login-team-note { max-width: none; padding: 1.25rem; }
   .login-intro h1 { font-size: 3rem; }
 }
+
+/* Visitors who ask for less motion: animations and transitions are turned off. / Giảm chuyển động. */
 @media (prefers-reduced-motion: reduce) { .login-card button { transition: none; } }
+
+/* =====================================================================
+   5. ACCOUNT CHOOSER CARDS (login.php)
+   The Job seeker / HR cards.
+   VI: Hai thẻ chọn loại tài khoản.
+   ===================================================================== */
+
 .portal-choices { display: grid; gap: .85rem; margin-top: 1.25rem; }
+
+/* Portal choice. */
 .portal-choice { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1rem; padding: 1.1rem 1.15rem; border: 1px solid #e2e2dc; border-radius: .75rem; background: #fafaf8; text-decoration: none; transition: border-color .2s, transform .2s, box-shadow .2s; }
+
+/* Portal choice — on hover. */
 .portal-choice:hover { border-color: #d92f44; transform: translateY(-2px); box-shadow: 0 .75rem 1.5rem #d92f4414; }
+
+/* Portal icon. */
 .portal-icon { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; border-radius: 50%; background: #fff0f1; color: #d92f44; font-size: 1rem; }
+
+/* Portal icon. */
 .portal-choice-hr .portal-icon { background: #111; color: #fff; }
+
+/* Portal copy. */
 .portal-copy { display: grid; gap: .2rem; min-width: 0; }
+
+/* Portal copy. */
 .portal-copy strong { font-size: 1.05rem; }
+
+/* Portal copy. */
 .portal-copy span { color: #5f5f5a; font-size: .875rem; line-height: 1.45; }
+
+/* Portal arrow. */
 .portal-arrow { color: #d92f44; }
+
+/* Visitors who ask for less motion: animations and transitions are turned off. / Giảm chuyển động. */
 @media (prefers-reduced-motion: reduce) { .portal-choice { transition: none; } }
