@@ -1,41 +1,149 @@
+/* =====================================================================
+   T1 HEALTH & WELLNESS — styles/manage.css
+   HR page manage.php: heading, search/sort panel, delete panel, results table, paging.
+   Loaded by: manage.php ($pageStylesheet = 'manage.css')
+
+   CONTENTS (in file order) / MỤC LỤC
+     1. Page & heading
+     2. Panels (search, delete, results)
+     3. Messages
+     4. Results table & paging
+     5. Dark mode
+     6. Responsive
+
+   How to read this file:
+     - Every block starts with a banner like the one above; "(continued)" means a later part of the same block.
+     - Rules containing body:has(#dark-toggle:checked) are dark mode (gear menu → Dark mode).
+     - @media (max-width: ...) blocks change the layout for tablets and phones.
+     - .language-en / .language-vi spans: CSS shows one language at a time (gear menu → Language).
+   ===================================================================== */
+
+/* =====================================================================
+   4. RESULTS TABLE & PAGING
+   The EOI table and the page links.
+   VI: Bảng hồ sơ và phân trang.
+   ===================================================================== */
+
 .manage {
   max-width: 112rem;
   margin: 0 auto;
   padding: 3rem clamp(1.5rem, 5vw, 7.5rem) 5rem;
 }
+
+/* =====================================================================
+   1. PAGE & HEADING
+   Page width, title row, Log out button.
+   VI: Tiêu đề trang.
+   ===================================================================== */
+
 .manage-heading h1 { margin: .35rem 0 .5rem; font-size: clamp(2rem, 4vw, 3.25rem); letter-spacing: -.03em; line-height: 1.1; }
+
+/* Manage heading row. */
 .manage-heading-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 1.5rem; }
+
+/* Manage eyebrow. */
 .manage-eyebrow { margin: 0; color: #d92f44; font-size: .75rem; font-weight: 700; letter-spacing: .08em; }
+
+/* =====================================================================
+   4. RESULTS TABLE & PAGING  (continued)
+   The EOI table and the page links.
+   VI: Bảng hồ sơ và phân trang.
+   ===================================================================== */
+
 .manage-heading p, .manage-hint { color: #5f5f5a; max-width: 40rem; }
+
+/* =====================================================================
+   1. PAGE & HEADING  (continued)
+   Page width, title row, Log out button.
+   VI: Tiêu đề trang.
+   ===================================================================== */
+
 .manage-nav { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+
+/* Manage navigation. */
 .manage-nav form { margin: 0; }
+
+/* Manage navigation. */
 .manage-nav a, .manage .manage-nav button {
   display: inline-flex; align-items: center; min-height: 2.5rem; padding: .35rem 1rem;
   border: 0; border-radius: 999px; background: #111; color: #fff; text-decoration: none;
   font: inherit; font-size: .85rem; font-weight: 700; cursor: pointer;
 }
+
+/* Manage navigation. */
 .manage .manage-nav button { background: transparent; color: #111; border: 1px solid #111; }
+
+/* Manage navigation — on hover. */
 .manage-nav a:hover, .manage .manage-nav button:hover { background: #d92f44; color: #fff; border-color: #d92f44; }
+
+/* =====================================================================
+   2. PANELS (SEARCH, DELETE, RESULTS)
+   White boxes holding each form.
+   VI: Các khung tìm kiếm, xóa, kết quả.
+   ===================================================================== */
+
 .manage-panel { margin-top: 2rem; padding: 1.5rem; border: 1px solid #dcdcd5; border-radius: .375rem; background: #fff; }
+
+/* Manage panel. */
 .manage-panel h2 { margin: 0 0 1rem; font-size: 1.25rem; }
+
+/* Manage search. */
 .manage-search h3 { flex-basis: 100%; margin: .35rem 0 0; font-size: .95rem; }
+
+/* =====================================================================
+   4. RESULTS TABLE & PAGING  (continued)
+   The EOI table and the page links.
+   VI: Bảng hồ sơ và phân trang.
+   ===================================================================== */
+
 .manage-pages { display: flex; flex-wrap: wrap; gap: .45rem; align-items: center; margin-top: 1rem; }
+
+/* Manage pages. */
 .manage-pages a, .manage-pages span {
   display: inline-flex; align-items: center; justify-content: center; min-width: 2.4rem; min-height: 2.4rem;
   padding: 0 .7rem; border-radius: 999px; border: 1px solid #111; color: #111; text-decoration: none; font-weight: 700;
 }
+
+/* Manage pages. */
 .manage-pages span { background: #111; color: #fff; }
+
+/* Manage pages — on hover. */
 .manage-pages a:hover { background: #d92f44; border-color: #d92f44; color: #fff; }
+
+/* =====================================================================
+   5. DARK MODE
+   Same layout, dark colours.
+   VI: Chế độ tối.
+   ===================================================================== */
+
 body.manage-page:has(#dark-toggle:checked) .manage-pages a,
 body.manage-page:has(#dark-toggle:checked) .manage-pages span { border-color: #f5f5f5; color: #f5f5f5; }
+
+/* Manage pages — dark mode. */
 body.manage-page:has(#dark-toggle:checked) .manage-pages span { background: #f5f5f5; color: #111; }
+
+/* =====================================================================
+   4. RESULTS TABLE & PAGING  (continued)
+   The EOI table and the page links.
+   VI: Bảng hồ sơ và phân trang.
+   ===================================================================== */
+
 .manage-search, .manage-delete, .manage td form {
   display: flex;
   flex-wrap: wrap;
   gap: .75rem 1rem;
   align-items: end;
 }
+
+/* =====================================================================
+   1. PAGE & HEADING  (continued)
+   Page width, title row, Log out button.
+   VI: Tiêu đề trang.
+   ===================================================================== */
+
 .manage label { display: grid; gap: .35rem; font-size: .8rem; font-weight: 700; }
+
+/* Manage — except the excluded cases. */
 .manage input:not([type="checkbox"]):not([type="hidden"]), .manage select {
   min-height: 2.75rem;
   padding: .5rem .75rem;
@@ -44,6 +152,8 @@ body.manage-page:has(#dark-toggle:checked) .manage-pages span { background: #f5f
   background: #fafaf8;
   font: inherit;
 }
+
+/* Manage. */
 .manage button {
   min-height: 2.75rem;
   padding: .5rem 1rem;
@@ -55,25 +165,92 @@ body.manage-page:has(#dark-toggle:checked) .manage-pages span { background: #f5f
   font-weight: 700;
   cursor: pointer;
 }
+
+/* Manage — on hover. */
 .manage button:hover { background: #111; }
+
+/* =====================================================================
+   2. PANELS (SEARCH, DELETE, RESULTS)  (continued)
+   White boxes holding each form.
+   VI: Các khung tìm kiếm, xóa, kết quả.
+   ===================================================================== */
+
 .manage-delete button { background: #111; }
+
+/* =====================================================================
+   3. MESSAGES
+   Green notice after a change, red error.
+   VI: Thông báo.
+   ===================================================================== */
+
 .manage-notice, .manage-error { margin-top: 1.25rem; padding: 1rem 1.1rem; border-left: 4px solid #d92f44; border-radius: .375rem; }
+
+/* Manage notice. */
 .manage-notice { background: #f3f7f3; border-left-color: #2f7d4a; }
+
+/* Manage error. */
 .manage-error { background: #fff0f1; color: #821b2a; }
+
+/* =====================================================================
+   4. RESULTS TABLE & PAGING  (continued)
+   The EOI table and the page links.
+   VI: Bảng hồ sơ và phân trang.
+   ===================================================================== */
+
 .manage-table-wrap { overflow-x: auto; }
+
+/* Manage. */
 .manage table { width: 100%; border-collapse: collapse; font-size: .9rem; }
+
+/* Manage. */
 .manage th, .manage td { padding: .75rem; border-bottom: 1px solid #dcdcd5; text-align: left; vertical-align: top; }
+
+/* Manage. */
 .manage th { font-size: .75rem; letter-spacing: .04em; text-transform: uppercase; }
+
+/* =====================================================================
+   5. DARK MODE  (continued)
+   Same layout, dark colours.
+   VI: Chế độ tối.
+   ===================================================================== */
+
 body.manage-page:has(#dark-toggle:checked) .manage-panel { background: #1b1b1b; border-color: #4e4e4e; color: #f5f5f5; }
+
+/* Manage — dark mode. */
 body.manage-page:has(#dark-toggle:checked) .manage input,
 body.manage-page:has(#dark-toggle:checked) .manage select { background: #111; color: #f5f5f5; border-color: #4e4e4e; }
+
+/* Manage — dark mode. */
 body.manage-page:has(#dark-toggle:checked) .manage th,
 body.manage-page:has(#dark-toggle:checked) .manage td { border-color: #4e4e4e; }
+
+/* =====================================================================
+   4. RESULTS TABLE & PAGING  (continued)
+   The EOI table and the page links.
+   VI: Bảng hồ sơ và phân trang.
+   ===================================================================== */
+
 body:has(#language-vi:checked) .manage-search.language-vi,
 body:has(#language-vi:checked) .manage td form.language-vi { display: flex; }
+
+/* =====================================================================
+   1. PAGE & HEADING  (continued)
+   Page width, title row, Log out button.
+   VI: Tiêu đề trang.
+   ===================================================================== */
+
 @media (max-width: 960px) {
   .manage-heading-row { flex-direction: column; align-items: flex-start; }
 }
+
+/* =====================================================================
+   5. DARK MODE  (continued)
+   Same layout, dark colours.
+   VI: Chế độ tối.
+   ===================================================================== */
+
 body.manage-page:has(#dark-toggle:checked) .manage-heading p,
 body.manage-page:has(#dark-toggle:checked) .manage-hint { color: #c6c6bf; }
+
+/* Manage navigation — dark mode. */
 body.manage-page:has(#dark-toggle:checked) .manage .manage-nav button { color: #f5f5f5; border-color: #777; }

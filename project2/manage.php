@@ -1,7 +1,20 @@
 <?php
+/**
+ * manage.php — HR page for the Expressions of Interest (eoi table). Requirement A6.
+ *
+ * Who:    signed-in HR accounts only (hr_users, e.g. admin / admin); everyone else goes to login.php.
+ * Lists:  all EOIs, or filtered by job reference, first name, last name (or both), status, CV file name;
+ *         sorted by the field HR picks; 15 rows per page.
+ * Changes (POST, with a CSRF token):
+ *         action=delete  → delete every EOI with one job reference
+ *         action=status  → change one EOI's status to New / Current / Final
+ *         After a change the page redirects to itself (Post/Redirect/Get) and shows a one-time notice.
+ * Safety: every value goes into SQL as a parameter (?); the ORDER BY column comes from a fixed list
+ *         ($sortFields), never straight from the URL; everything printed is escaped.
+ */
 require_once __DIR__ . '/auth/session.php';
 require_once __DIR__ . '/auth/users.php';
-require_once __DIR__ . '/eoi_helpers.php';
+require_once __DIR__ . '/database/eoi_helpers.php';
 
 /** Builds one English and one Vietnamese span for the language switch. */
 function manage_line(string $en, string $vi): string
@@ -10,7 +23,9 @@ function manage_line(string $en, string $vi): string
     return '<span class="language-en">' . auth_escape($en) . '</span><span class="language-vi">' . auth_escape($vi) . '</span>';
 }
 
+// Not signed in as HR → redirect to login.php (auth/session.php).
 auth_require_hr();
+// Extra guard: a session without the manager role gets "403 Forbidden" and a short message.
 if (($_SESSION['role'] ?? '') !== 'manager') {
     http_response_code(403);
     $pageTitle = 'Manage EOIs - T1 Health & Wellness';
@@ -25,6 +40,9 @@ if (($_SESSION['role'] ?? '') !== 'manager') {
     exit;
 }
 
+// ---------------------------------------------------------------------------
+// 1. Fixed lists: allowed statuses and the columns HR may sort by (column => [English, Vietnamese label])
+// ---------------------------------------------------------------------------
 $statuses = ['New', 'Current', 'Final'];
 $sortFields = [
     'EOInumber' => ['EOI number', 'Số EOI'],
@@ -44,6 +62,9 @@ function manage_input(array $source, string $key, string $default = ''): string
     return isset($source[$key]) && is_string($source[$key]) ? trim($source[$key]) : $default;
 }
 
+// ---------------------------------------------------------------------------
+// 2. Read the filters from the URL (GET). Unknown or invalid values fall back to safe defaults.
+// ---------------------------------------------------------------------------
 $perPage = 15;
 $sort = manage_input($_GET, 'sort');
 $sort = isset($sortFields[$sort]) ? $sort : 'EOInumber';
@@ -54,6 +75,8 @@ $jobReference = strtoupper(manage_input($_GET, 'job_reference'));
 $firstName = manage_input($_GET, 'first_name');
 $lastName = manage_input($_GET, 'last_name');
 $page = filter_var($_GET['page'] ?? 1, FILTER_VALIDATE_INT, ['options' => ['min_range' => 1]]) ?: 1;
+
+// One-time messages saved before the last redirect (shown once, then removed).
 
 $notice = $_SESSION['manage_notice'] ?? '';
 $error = $_SESSION['manage_error'] ?? '';
@@ -67,14 +90,24 @@ function manage_back(array $query): void
     exit;
 }
 
+// Current filters, kept in every link and form so HR never loses their search.
 $query = ['cv' => $cvName, 'status' => $statusFilter, 'sort' => $sort, 'dir' => $dir, 'job_reference' => $jobReference, 'first_name' => $firstName, 'last_name' => $lastName, 'page' => $page];
 
 try {
     $db = auth_database();
-    eoi_ensure_table($db);
+    eoi_ensure_table($db);   // creates the eoi table if it does not exist yet
+
+    // -----------------------------------------------------------------------
+    // 3. Changes sent by the forms (POST): delete by job reference, or update one status
+    // -----------------------------------------------------------------------
 
     if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $action = $_POST['action'] ?? '';
+        // Refuse a change that was not sent from this page (missing or wrong CSRF token).
+        if (!auth_csrf_valid()) {
+            $_SESSION['manage_error'] = ['The form expired. Please try again.', 'Biểu mẫu đã hết hạn. Vui lòng thử lại.'];
+            $action = '';
+        }
         if ($action === 'delete') {
             $reference = strtoupper(manage_input($_POST, 'job_reference'));
             if (!preg_match('/^[A-Z0-9]{5}$/', $reference)) {
@@ -107,6 +140,10 @@ try {
         manage_back($query);
     }
 
+    // -----------------------------------------------------------------------
+    // 4. Build the WHERE clause from the filters. Each filter adds "column = ?" and one parameter.
+    //    An invalid filter shows an error and returns no rows (WHERE 0) instead of all rows.
+    // -----------------------------------------------------------------------
     $clauses = [];
     $params = [];
     $invalid = false;
@@ -116,6 +153,7 @@ try {
             $error = ['CV name is too long.', 'Tên CV quá dài.'];
             $invalid = true;
         } else {
+            // Part of the file name; '!' escapes % and _ typed by HR so they are not wildcards.
             $clauses[] = "cv_name LIKE ? ESCAPE '!'";
             $params[] = '%' . strtr($cvName, ['!' => '!!', '%' => '!%', '_' => '!_']) . '%';
         }
@@ -143,6 +181,7 @@ try {
             $error = ['First name is too long.', 'Tên quá dài.'];
             $invalid = true;
         } else {
+            // Exact name, ignoring upper/lower case. First and last name can be used together (AND).
             $clauses[] = 'LOWER(first_name) = LOWER(?)';
             $params[] = $firstName;
         }
@@ -156,6 +195,9 @@ try {
             $params[] = $lastName;
         }
     }
+    // -----------------------------------------------------------------------
+    // 5. Count the matches, work out the pages, then load one page of rows.
+    // -----------------------------------------------------------------------
     $where = $invalid ? 'WHERE 0' : ($clauses ? 'WHERE ' . implode(' AND ', $clauses) : '');
     $bound = $invalid ? [] : $params;
     $count = $db->prepare('SELECT COUNT(*) FROM eoi ' . $where);
@@ -164,12 +206,14 @@ try {
     $pages = max(1, (int) ceil($total / $perPage));
     $page = min($page, $pages);
     $query['page'] = $page;
+    // $sort is a key of $sortFields and $dir is 'asc'/'desc', so it is safe to put them in the SQL text.
     $sql = 'SELECT EOInumber, first_name, last_name, email, phone, job_reference, position, state, postcode, skills, status, created_at, cv_name
             FROM eoi ' . $where . ' ORDER BY ' . $sort . ' ' . ($dir === 'asc' ? 'ASC' : 'DESC') . ' LIMIT ' . $perPage . ' OFFSET ' . (($page - 1) * $perPage);
     $rows = $db->prepare($sql);
     $rows->execute($bound);
     $records = $rows->fetchAll();
 } catch (PDOException $exception) {
+    // Database down: log the detail, answer 503, and show an empty list with a clear message.
     error_log('EOI manager database error: ' . $exception->getMessage());
     http_response_code(503);
     $records = [];
@@ -178,6 +222,9 @@ try {
     $error = ['The database is unavailable. Check that MySQL is running and the t1_health database exists.', 'Không kết nối được cơ sở dữ liệu. Hãy kiểm tra MySQL và database t1_health.'];
 }
 
+// ---------------------------------------------------------------------------
+// 6. Page output (values read by header.inc and nav.inc)
+// ---------------------------------------------------------------------------
 $pageTitle = 'Manage EOIs - T1 Health & Wellness';
 $pageDescription = 'HR manager tools for expression of interest records.';
 $pageStylesheet = 'manage.css';
@@ -187,6 +234,7 @@ include __DIR__ . '/header.inc';
 include __DIR__ . '/nav.inc';
 ?>
 <main id="main-content" class="manage">
+  <!-- Page title, who is signed in, and the Log out button. -->
   <header class="manage-heading">
     <p class="manage-eyebrow"><?= manage_line('HR WORKSPACE', 'KHU VỰC NHÂN SỰ') ?></p>
     <div class="manage-heading-row">
@@ -202,9 +250,12 @@ include __DIR__ . '/nav.inc';
     </div>
   </header>
 
+  <!-- One-time messages from the last change (status = success, alert = problem). -->
   <?php if (is_array($notice)): ?><p class="manage-notice" role="status"><?= manage_line($notice[0], $notice[1]) ?></p><?php endif; ?>
   <?php if (is_array($error)): ?><p class="manage-error" role="alert"><?= manage_line($error[0], $error[1]) ?></p><?php endif; ?>
 
+  <!-- PANEL 1: search and sort (GET form, so the filters stay in the address bar and can be bookmarked).
+       The form is printed twice, once per language; CSS shows the one that matches the language switch. -->
   <section class="manage-panel" aria-labelledby="search-heading">
     <h2 id="search-heading"><?= manage_line('Find records', 'Tìm hồ sơ') ?></h2>
     <?php foreach (['en' => ['Search CV name', 'CV file name', 'Filter', 'Status', 'Any status', 'Job reference', 'First name', 'Last name', 'Sort by', 'Order', 'Ascending', 'Descending', 'Show results'], 'vi' => ['Tìm tên CV', 'Tên tệp CV', 'Lọc', 'Trạng thái', 'Mọi trạng thái', 'Mã việc', 'Tên', 'Họ', 'Sắp xếp theo', 'Thứ tự', 'Tăng dần', 'Giảm dần', 'Xem kết quả']] as $lang => $copy): ?>
@@ -243,16 +294,19 @@ include __DIR__ . '/nav.inc';
     <p class="manage-hint"><?= manage_line('Leave search and filters empty to see 15 CVs per page. A name filter matches the exact first name, last name, or both.', 'Để trống ô tìm và bộ lọc để xem 15 CV mỗi trang. Lọc tên khớp đúng tên, họ, hoặc cả hai.') ?></p>
   </section>
 
+  <!-- PANEL 2: delete every EOI with one job reference (POST + CSRF token). -->
   <section class="manage-panel" aria-labelledby="delete-heading">
     <h2 id="delete-heading"><?= manage_line('Delete by job reference', 'Xóa theo mã việc') ?></h2>
     <form method="post" action="manage.php?<?= auth_escape(http_build_query($query)) ?>" class="manage-delete">
+      <?= auth_csrf_field() ?>
       <input type="hidden" name="action" value="delete">
       <label for="delete_reference"><?= manage_line('Job reference', 'Mã việc') ?></label>
-      <input id="delete_reference" name="job_reference" maxlength="5" required pattern="[A-Za-z0-9]{5}">
+      <input id="delete_reference" name="job_reference" maxlength="5">
       <button type="submit"><?= manage_line('Delete all matching EOIs', 'Xóa mọi EOI trùng mã') ?></button>
     </form>
   </section>
 
+  <!-- PANEL 3: the results table. Each row has a CV download link and a small form to change its status. -->
   <section class="manage-panel" aria-labelledby="results-heading">
     <?php $from = $total === 0 ? 0 : (($page - 1) * $perPage) + 1; $to = min($total, $page * $perPage); ?>
     <h2 id="results-heading"><?= manage_line('Results (' . $total . ')', 'Kết quả (' . $total . ')') ?></h2>
@@ -290,7 +344,7 @@ include __DIR__ . '/nav.inc';
                 <td><?= auth_escape((string) $record['created_at']) ?></td>
                 <td>
                   <?php foreach (['en' => 'Update', 'vi' => 'Cập nhật'] as $lang => $updateLabel): ?>
-                  <form method="post" action="manage.php?<?= auth_escape(http_build_query($query)) ?>" class="language-<?= $lang ?>">
+                  <form method="post" action="manage.php?<?= auth_escape(http_build_query($query)) ?>" class="language-<?= $lang ?>"><?= auth_csrf_field() ?>
                     <input type="hidden" name="action" value="status">
                     <input type="hidden" name="eoi_number" value="<?= (int) $record['EOInumber'] ?>">
                     <label class="visually-hidden" for="status-<?= $lang ?>-<?= (int) $record['EOInumber'] ?>"><?= $lang === 'en' ? 'Status for EOI ' . (int) $record['EOInumber'] : 'Trạng thái EOI ' . (int) $record['EOInumber'] ?></label>
@@ -309,6 +363,7 @@ include __DIR__ . '/nav.inc';
         </table>
       </div>
       <?php if ($pages > 1): ?>
+        <!-- Page links keep the current filters ($query) and only change the page number. -->
         <nav class="manage-pages" aria-label="Pages">
           <?php if ($page > 1): ?><a href="manage.php?<?= auth_escape(http_build_query(array_merge($query, ['page' => $page - 1]))) ?>"><?= manage_line('Previous', 'Trước') ?></a><?php endif; ?>
           <?php for ($number = max(1, $page - 2); $number <= min($pages, $page + 2); $number++): ?>
