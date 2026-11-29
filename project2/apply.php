@@ -1,35 +1,18 @@
 <?php
+/**
+ * apply.php — shows the job application form.
+ * The form posts to process_eoi.php, which validates and saves the EOI, then redirects back here.
+ * This page only displays the result:
+ *   - $_SESSION['apply_eoi']  : EOInumber of the application just saved (success)
+ *   - $_SESSION['apply_form'] : error messages + the values the user typed (validation failed)
+ * Both are "flash" values: read once, then removed, so a refresh shows a clean form.
+ */
 require_once __DIR__ . '/auth/session.php';
-require_once __DIR__ . '/settings.php';
-require_once __DIR__ . '/eoi_helpers.php';
 require_once __DIR__ . '/database/jobs_helpers.php';
+require_once __DIR__ . '/includes/apply_options.php';   // option lists shared with process_eoi.php
 auth_start();
 
-/** Trims posted text and removes tags or extra slashes. */
-function apply_clean($value): string
-{
-    // Checkboxes and missing fields are not strings, so they become empty.
-    if (!is_string($value)) return '';
-    // Remove added slashes, HTML tags and surrounding spaces.
-    return trim(strip_tags(stripslashes($value)));
-}
-
-// (Hoang) Keep the 5 original positions plus the 4 roles linked from jobs.php so validation and the dropdown share one list.
-$applyPositionLabels = [
-    'president' => ['President', 'Chủ tịch'],
-    'vice-president' => ['Vice President', 'Phó chủ tịch'],
-    'manager' => ['Manager', 'Quản lý'],
-    'developer' => ['Developer', 'Lập trình viên'],
-    'designer' => ['Designer', 'Nhà thiết kế'],
-    'support-specialist' => ['Digital Health Support Specialist', 'Chuyên viên hỗ trợ sức khỏe số'],
-    'qa-tester' => ['QA Tester', 'Kiểm thử viên QA'],
-    'data-analyst' => ['Health Data Analyst', 'Chuyên viên phân tích dữ liệu y tế'],
-    'content-writer' => ['Content Writer', 'Biên tập nội dung y tế'],
-];
-$applyPositions = array_keys($applyPositionLabels);
-$applyStates = ['VIC', 'NSW', 'QLD', 'SA', 'WA', 'TAS', 'NT', 'ACT'];
-$applyGenders = ['male', 'female', 'other'];
-$applySkills = ['html-css', 'javascript', 'php', 'sql', 'python', 'project-management'];
+// Empty form values. Keys match the input names and the eoi table columns.
 $values = [
     'first_name' => '', 'last_name' => '', 'date_of_birth' => '', 'gender' => '',
     'email' => '', 'phone' => '', 'street_address' => '', 'suburb' => '', 'state' => '',
@@ -57,104 +40,25 @@ if (is_string($_GET['job'] ?? null) && $_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 $errors = [];
 $eoiNumber = null;
+
+// Success message from process_eoi.php.
 if (!empty($_SESSION['apply_eoi'])) {
     $eoiNumber = (int) $_SESSION['apply_eoi'];
     unset($_SESSION['apply_eoi']);
 }
 
-if ($_SERVER['REQUEST_METHOD'] === 'POST') {
-    // Copy each text field into $values after cleaning.
-    foreach (['first_name', 'last_name', 'date_of_birth', 'gender', 'email', 'phone', 'street_address', 'suburb', 'state', 'postcode', 'job_reference', 'position', 'other_skills'] as $key) {
-        $values[$key] = apply_clean($_POST[$key] ?? null);
-    }
-    $values['job_reference'] = strtoupper($values['job_reference']);
-    $values['state'] = strtoupper($values['state']);
-    $values['skills'] = [];
-    // Keep only skill values that appear on the form.
-    foreach (is_array($_POST['skills'] ?? null) ? $_POST['skills'] : [] as $skill) {
-        $skill = apply_clean($skill);
-        if (in_array($skill, $applySkills, true)) $values['skills'][] = $skill;
-    }
-    // A missing checkbox means the terms were not accepted.
-    $values['terms'] = isset($_POST['terms']);
-
-    if ($values['first_name'] === '' || mb_strlen($values['first_name']) > 50 || !preg_match("/^[\\p{L}\\s.'-]+$/u", $values['first_name'])) $errors[] = 'First name: 1–50 letters. / Tên: 1–50 chữ.';
-    if ($values['last_name'] === '' || mb_strlen($values['last_name']) > 50 || !preg_match("/^[\\p{L}\\s.'-]+$/u", $values['last_name'])) $errors[] = 'Last name: 1–50 letters. / Họ: 1–50 chữ.';
-    $dob = DateTime::createFromFormat('Y-m-d', $values['date_of_birth']);
-    // format() must match the input, so dates like 2024-02-31 are rejected.
-    if (!$dob || $dob->format('Y-m-d') !== $values['date_of_birth']) {
-        $errors[] = 'Enter a valid date of birth. / Nhập ngày sinh hợp lệ.';
-    } else {
-        $age = $dob->diff(new DateTime('today'))->y;
-        if ($age < 15 || $age > 80) $errors[] = 'Age must be from 15 to 80. / Tuổi từ 15 đến 80.';
-    }
-    if (!in_array($values['gender'], $applyGenders, true)) $errors[] = 'Choose a gender. / Chọn giới tính.';
-    if (!filter_var($values['email'], FILTER_VALIDATE_EMAIL) || strlen($values['email']) > 254) $errors[] = 'Enter a valid email. / Nhập email hợp lệ.';
-    $phoneDigits = preg_replace('/\D/', '', $values['phone']);
-    if ($values['phone'] === '' || strlen($values['phone']) > 15 || strlen($phoneDigits) < 8) $errors[] = 'Phone: 8–15 digits, maximum 15 characters. / Số điện thoại: 8–15 chữ số, tối đa 15 ký tự.';
-    if ($values['street_address'] === '' || mb_strlen($values['street_address']) > 100) $errors[] = 'Street address is required, maximum 100 characters. / Địa chỉ tối đa 100 ký tự.';
-    if ($values['suburb'] === '' || mb_strlen($values['suburb']) > 50) $errors[] = 'Suburb is required, maximum 50 characters. / Quận hoặc thành phố tối đa 50 ký tự.';
-    if (!in_array($values['state'], $applyStates, true)) $errors[] = 'Choose a state. / Chọn bang.';
-    if (!preg_match('/^\d{4}$/', $values['postcode'])) $errors[] = 'Postcode must be 4 digits. / Mã bưu chính gồm 4 số.';
-    // Check both the 5-character format and that the reference belongs to an active opening.
-    if (!preg_match('/^[A-Z0-9]{5}$/', $values['job_reference'])) {
-        $errors[] = 'Job reference must be 5 letters or digits. / Mã việc gồm 5 chữ hoặc số.';
-    } elseif (jobs_find_by_reference($values['job_reference']) === null) {
-        $errors[] = 'Job reference does not match an active opening. / Mã việc không tồn tại trong danh sách đang tuyển.';
-    }
-    if (!in_array($values['position'], $applyPositions, true)) $errors[] = 'Choose a position. / Chọn vị trí.';
-    if (mb_strlen($values['other_skills']) > 500) $errors[] = 'Other skills: maximum 500 characters. / Kỹ năng khác tối đa 500 ký tự.';
-    if (!$values['terms']) $errors[] = 'Please accept the terms. / Vui lòng đồng ý điều khoản.';
-
-    // Validate the uploaded CV before any database write.
-    $cv = $_FILES['cv'] ?? null;
-    $cvData = '';
-    $cvName = '';
-    $cvMime = '';
-    if (!is_array($cv) || ($cv['error'] ?? UPLOAD_ERR_NO_FILE) === UPLOAD_ERR_NO_FILE) {
-        $errors[] = 'Upload a CV. / Hãy tải CV lên.';
-    } elseif (($cv['error'] ?? UPLOAD_ERR_OK) !== UPLOAD_ERR_OK) {
-        $errors[] = 'The CV could not be uploaded. / Không tải được CV.';
-    } else {
-        $cvName = apply_clean(basename((string) $cv['name']));
-        $extension = strtolower(pathinfo($cvName, PATHINFO_EXTENSION));
-        if (!in_array($extension, ['pdf', 'doc', 'docx'], true)) $errors[] = 'CV must be PDF, DOC or DOCX. / CV phải là PDF, DOC hoặc DOCX.';
-        if (($cv['size'] ?? 0) < 1 || ($cv['size'] ?? 0) > 5 * 1024 * 1024) $errors[] = 'CV must be 5 MB or smaller. / CV tối đa 5 MB.';
-        if (!$errors) {
-            // Read the temp file so the CV can be stored as a blob.
-            $cvData = file_get_contents($cv['tmp_name']);
-            $detected = mime_content_type($cv['tmp_name']);
-            $cvMime = is_string($detected) ? $detected : 'application/octet-stream';
-            if ($cvData === false || $cvData === '') $errors[] = 'The CV file is empty. / Tệp CV trống.';
-            if (strlen($cvName) > 255) $cvName = substr($cvName, -255);
-            if (strlen($cvMime) > 100) $cvMime = substr($cvMime, 0, 100);
-        }
-    }
-
-    if (!$errors) {
-        try {
-            $db = database_connection();
-            eoi_ensure_table($db);
-            // Skills are stored as a JSON list. Status stays at the default New.
-            $insert = $db->prepare('INSERT INTO eoi (first_name, last_name, date_of_birth, gender, email, phone, street_address, suburb, state, postcode, job_reference, position, skills, other_skills, cv_name, cv_mime, cv, terms) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)');
-            $insert->execute([
-                $values['first_name'], $values['last_name'], $values['date_of_birth'], $values['gender'],
-                $values['email'], $values['phone'], $values['street_address'], $values['suburb'],
-                $values['state'], $values['postcode'], $values['job_reference'], $values['position'],
-                json_encode(array_values(array_unique($values['skills'])), JSON_UNESCAPED_UNICODE),
-                $values['other_skills'], $cvName, $cvMime, $cvData, 1,
-            ]);
-            $_SESSION['apply_eoi'] = (int) $db->lastInsertId();
-            // 303 sends the browser to GET so a refresh does not insert again.
-            header('Location: apply.php#application', true, 303);
-            exit;
-        } catch (PDOException $exception) {
-            error_log('Apply save error: ' . $exception->getMessage());
-            $errors[] = 'The application could not be saved. / Không lưu được đơn.';
-        }
+// Validation errors from process_eoi.php: show the messages and refill what the user typed.
+if (isset($_SESSION['apply_form']) && is_array($_SESSION['apply_form'])) {
+    $flash = $_SESSION['apply_form'];
+    unset($_SESSION['apply_form']);
+    $errors = is_array($flash['errors'] ?? null) ? $flash['errors'] : [];
+    if (is_array($flash['values'] ?? null)) {
+        // array_intersect_key keeps only the known form keys; every value is escaped when printed below.
+        $values = array_intersect_key($flash['values'], $values) + $values;
     }
 }
 
+// Values read by header.inc and nav.inc.
 $pageTitle = 'Job Application - T1 Health & Wellness';
 $pageDescription = 'Apply for a job position at T1 Health & Wellness. Fill out the application form with your details.';
 $bodyClass = 'apply-page';
@@ -164,6 +68,7 @@ $currentPage = basename($_SERVER['PHP_SELF']);
 include 'header.inc';
 include 'nav.inc';
 ?>
+<!-- Page layout: hero → application area (guide on the left, the form on the right). Styles in styles/apply.css. -->
 <main id="main-content">
       <section class="hero" aria-labelledby="apply-heading">
         <div class="container hero-layout">
@@ -250,6 +155,7 @@ include 'nav.inc';
       <section class="application-section" id="skip-to-application">
         <div class="container">
           <div class="application-layout">
+            <!-- Left column: the steps of the application and what to prepare. -->
             <aside class="application-sidebar" aria-label="Application guide">
               <div class="sidebar-content">
                 <p class="eyebrow">
@@ -362,6 +268,8 @@ include 'nav.inc';
                 </p>
               </div>
 
+              <!-- Result box: the EOI number after saving, the errors from process_eoi.php,
+                   or a note about the job chosen through ?job= (only one is shown). -->
               <?php if ($eoiNumber): ?>
               <p class="apply-result ok" role="status"><span class="language-en">Application received. Your EOI number is <?= (int) $eoiNumber ?>.</span><span class="language-vi">Đã nhận đơn. Số EOI của bạn là <?= (int) $eoiNumber ?>.</span></p>
               <?php elseif ($errors): ?>
@@ -371,13 +279,17 @@ include 'nav.inc';
               <?php elseif ($invalidJobNotice): /* (Hoang) Warn gently without echoing unvalidated query input. */ ?>
               <p class="apply-result bad" role="status"><span class="language-en">The selected job reference was not found among active openings. Please choose a valid role below.</span><span class="language-vi">Không tìm thấy mã công việc trong danh sách đang tuyển. Vui lòng chọn lại vị trí hợp lệ bên dưới.</span></p>
               <?php endif; ?>
+              <!-- The application form. It posts to process_eoi.php (requirement A4).
+                   enctype multipart/form-data is needed to send the CV file; novalidate turns off all browser checks
+                   because every field is checked on the server. value="..." refills the fields after an error. -->
               <form
-                action="apply.php#application"
+                action="process_eoi.php"
                 method="POST"
                 enctype="multipart/form-data"
                 class="apply-form"
                 novalidate
               >
+                <!-- Section 1: name, date of birth, gender, email, phone. -->
                 <fieldset class="form-section" id="personal-info">
                   <legend>
                     <span class="section-number" aria-hidden="true">01</span>
@@ -497,6 +409,7 @@ include 'nav.inc';
                   </div>
                 </fieldset>
 
+                <!-- Section 2: street address, suburb/town, state, postcode. -->
                 <fieldset class="form-section" id="address-info">
                   <legend>
                     <span class="section-number" aria-hidden="true">02</span>
@@ -577,6 +490,7 @@ include 'nav.inc';
                   </div>
                 </fieldset>
 
+                <!-- Section 3: job reference, position (options from includes/apply_options.php), skills, other skills, CV. -->
                 <fieldset class="form-section" id="job-details">
                   <legend>
                     <span class="section-number" aria-hidden="true">03</span>
@@ -707,6 +621,7 @@ include 'nav.inc';
                   </div>
                 </fieldset>
 
+                <!-- Section 4: accept the terms and send. -->
                 <fieldset class="form-section" id="submit-section">
                   <legend>
                     <span class="section-number" aria-hidden="true">04</span>
