@@ -1,4 +1,16 @@
 <?php
+/**
+ * database/eoi_helpers.php — the eoi table (Expressions of Interest). Requirement A3.
+ * Used by process_eoi.php (saves applications), manage.php (lists / changes them) and database/setup_portals.php.
+ *
+ * One column per field of the apply form, plus:
+ *   EOInumber  AUTO_INCREMENT primary key, shown to the applicant after saving
+ *   skills     the ticked skills as a JSON list, e.g. ["php","sql"]
+ *   cv_*       the uploaded CV (name, MIME type, the file itself as a MEDIUMBLOB, max 16 MB)
+ *   status     New (default for every new application) → Current → Final, changed by HR in manage.php
+ *   created_at the time MySQL saved the row
+ */
+
 /** Creates the Expression of Interest table used by the apply form and the HR manager. */
 function eoi_ensure_table(PDO $db): void
 {
@@ -25,6 +37,6 @@ function eoi_ensure_table(PDO $db): void
         terms TINYINT(1) NOT NULL,
         status ENUM('New','Current','Final') NOT NULL DEFAULT 'New',
         created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
-        INDEX (job_reference)
+        INDEX (job_reference)          -- faster filter / delete by job reference in manage.php
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
 }
