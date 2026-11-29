@@ -4,6 +4,13 @@
  *
  * Handles GET ?q=...&scope=all|jobs|pages submitted from nav.inc or the on-page search form.
  * Runs completely server-side (zero JS) with bilingual labels via includes/lang.php.
+ *
+ * Steps:
+ *   1. Clean q (text only, max 100 characters) and scope (only all / jobs / pages).
+ *   2. Score every job (jobs table, read by jobs_fetch_all()) and every page in includes/site_index.php
+ *      with t1_fuzzy_score() from includes/search_engine.php: exact match > part of a word > close spelling.
+ *   3. Sort by score, keep the groups the chosen tab asks for, and suggest a close word when nothing matches.
+ * Every value printed in the HTML goes through t1_e() / auth_escape() / t1_search_excerpt() (all escape HTML).
  */
 require_once __DIR__ . '/auth/session.php';
 require_once __DIR__ . '/includes/lang.php';
@@ -71,8 +78,8 @@ if ($searchQuery !== '') {
         }
     }
 
-    // 2. Score all static site pages from data/site_index.php.
-    $sitePages = require __DIR__ . '/data/site_index.php';
+    // 2. Score all static site pages from includes/site_index.php.
+    $sitePages = require __DIR__ . '/includes/site_index.php';
     foreach ($sitePages as $pageEntry) {
         $fieldPairs = [
             [$pageEntry['title']['en'] ?? '', 10],
@@ -115,17 +122,20 @@ if ($searchQuery !== '') {
     }
 }
 
+// Tabs above the results: label in each language + number of matches.
 $scopeTabs = [
     'all' => ['en' => 'All', 'vi' => 'Tất cả', 'count' => count($matchedJobs) + count($matchedPages)],
     'jobs' => ['en' => 'Jobs', 'vi' => 'Việc làm', 'count' => count($matchedJobs)],
     'pages' => ['en' => 'Pages', 'vi' => 'Trang web', 'count' => count($matchedPages)],
 ];
 
+// Example searches shown when the box is empty.
 $quickSuggestions = ['DHS02', 'Developer', 'Designer', 'About', 'Apply'];
 
 include __DIR__ . '/header.inc';
 include __DIR__ . '/nav.inc';
 ?>
+<!-- Top: title and search box. Below: tabs (All / Jobs / Pages) and the results. Styles in styles/search.css. -->
 <main id="main-content" class="search-main">
   <section class="search-hero" aria-labelledby="search-page-heading">
     <div class="container search-container">
@@ -164,6 +174,7 @@ include __DIR__ . '/nav.inc';
         </form>
       </search>
 
+      <!-- Tabs only appear after a search. Each tab is a link that keeps q and changes scope. -->
       <?php if ($searchQuery !== ''): ?>
       <!-- Scope filter tabs preserve the active query while switching between All, Jobs, and Pages. -->
       <nav class="search-scope-tabs" aria-label="<?= t1_e('Filter search results by category', 'Lọc kết quả theo danh mục') ?>">
@@ -188,6 +199,7 @@ include __DIR__ . '/nav.inc';
 
   <section class="search-results-section" aria-label="<?= t1_e('Search results', 'Kết quả tìm kiếm') ?>">
     <div class="container search-container">
+      <!-- Three states: no search yet (examples) / no results (did you mean...) / results (jobs, then pages). -->
       <?php if ($searchQuery === ''): ?>
       <!-- Initial landing state when no query has been entered yet. -->
       <div class="search-guide-box">
@@ -241,6 +253,7 @@ include __DIR__ . '/nav.inc';
           </p>
         </div>
         <?php else: ?>
+          <!-- Job results: title, code, location and a short excerpt, linking to the job and the apply form. -->
           <?php if (!empty($visibleJobs)): ?>
           <div class="search-group search-group-jobs">
             <h2><?= t1_e('Job Opportunities', 'Cơ hội việc làm') ?></h2>
@@ -279,6 +292,7 @@ include __DIR__ . '/nav.inc';
           </div>
           <?php endif; ?>
 
+          <!-- Page results from includes/site_index.php (About, Apply, sections of the home page...). -->
           <?php if (!empty($visiblePages)): ?>
           <div class="search-group search-group-pages">
             <h2><?= t1_e('Website Pages', 'Trang thông tin') ?></h2>

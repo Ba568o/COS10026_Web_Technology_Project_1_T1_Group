@@ -1,3 +1,22 @@
+/* =====================================================================
+   T1 HEALTH & WELLNESS — styles/search.css
+   Search page search.php: hero with the search box, tabs, examples, results (jobs and pages).
+   Loaded by: search.php ($pageStylesheet = 'search.css')
+
+   CONTENTS (in file order) / MỤC LỤC
+     1. Page base
+     2. Hero & search box
+     3. Tabs (All / Jobs / Pages)
+     4. Empty state & suggestions
+     5. Result cards
+     6. Responsive & accessibility
+
+   How to read this file:
+     - Every block starts with a banner like the one above; "(continued)" means a later part of the same block.
+     - Rules containing body:has(#dark-toggle:checked) are dark mode (gear menu → Dark mode).
+     - @media (max-width: ...) blocks change the layout for tablets and phones.
+     - .language-en / .language-vi spans: CSS shows one language at a time (gear menu → Language).
+   ===================================================================== */
 /* =========================================================
    T1 Health & Wellness — SEARCH PAGE STYLES
    Pairs with search.php (server-side GET ?q=...&scope=all|jobs|pages)
@@ -5,16 +24,26 @@
    ========================================================= */
 /* Generative AI Acknowledgement: This css page was designed and written by Minh Hoang Bui, with the assistance of AI tools for code generation and optimization. */
 /* Adapt native UI (root scrollbars, search input clear button) without nested :has(). */
+
+/* =====================================================================
+   5. RESULT CARDS
+   One card per job or page: badge, title, meta, excerpt, actions.
+   VI: Thẻ kết quả.
+   ===================================================================== */
+
 html:has(body.search-page.light-mode) {
   color-scheme: light;
 }
 
+/* Root element: base font size (rem units scale from here) — dark mode. */
 html:has(body.search-page.dark-mode),
 html:has(body.search-page #dark-toggle:checked) {
   color-scheme: dark;
 }
 
 /* === 1. THEME TOKENS & PAGE SHELL === */
+
+/* Page body for this page: background, text colour, spacing. */
 body.search-page {
   --search-hero-bg: #ecece7;
   --search-results-bg: #f8f8f6;
@@ -41,6 +70,7 @@ body.search-page {
   color: var(--search-ink);
 }
 
+/* Dark mode — dark mode. */
 body.search-page:is(.dark-mode, :has(#dark-toggle:checked)) {
   --search-hero-bg: #0c0c0d;
   --search-results-bg: #111111;
@@ -61,12 +91,19 @@ body.search-page:is(.dark-mode, :has(#dark-toggle:checked)) {
   --search-shadow-hover: 0 12px 28px rgba(0, 0, 0, 0.65);
 }
 
+/* =====================================================================
+   2. HERO & SEARCH BOX
+   Title, subtitle and the search form.
+   VI: Phần đầu trang và ô tìm kiếm.
+   ===================================================================== */
+
 .search-main {
   flex: 1 0 auto;
   display: flex;
   flex-direction: column;
 }
 
+/* Search container. */
 .search-container {
   inline-size: 100%;
   max-inline-size: 112rem;
@@ -74,18 +111,22 @@ body.search-page:is(.dark-mode, :has(#dark-toggle:checked)) {
   padding-inline: clamp(1.5rem, 5vw, 7.5rem);
 }
 
+/* Search main — keyboard focus. */
 .search-main :is(a, button, input):focus-visible {
   outline: 0.1875rem solid var(--search-accent-text);
   outline-offset: 0.1875rem;
 }
 
 /* === 2. HERO & SEARCH FORM === */
+
+/* Search hero. */
 .search-hero {
   padding-block: clamp(2.25rem, 4.5vw, 3.75rem) clamp(1.75rem, 3.5vw, 2.75rem);
   background: var(--search-hero-bg);
   border-block-end: 1px solid var(--search-border);
 }
 
+/* Search hero. */
 .search-hero h1 {
   margin: 0 0 0.75rem;
   color: var(--search-ink);
@@ -96,6 +137,7 @@ body.search-page:is(.dark-mode, :has(#dark-toggle:checked)) {
   text-wrap: balance;
 }
 
+/* Search subtitle. */
 .search-subtitle {
   max-inline-size: 42rem;
   margin: 0 0 1.75rem;
@@ -104,16 +146,29 @@ body.search-page:is(.dark-mode, :has(#dark-toggle:checked)) {
   line-height: 1.6;
 }
 
+/* Search hero. */
 .search-hero search {
   display: block;
   max-inline-size: 52rem;
 }
+
+/* =====================================================================
+   5. RESULT CARDS  (continued)
+   One card per job or page: badge, title, meta, excerpt, actions.
+   VI: Thẻ kết quả.
+   ===================================================================== */
 
 .search-page-form {
   display: flex;
   align-items: stretch;
   gap: 0.625rem;
 }
+
+/* =====================================================================
+   2. HERO & SEARCH BOX  (continued)
+   Title, subtitle and the search form.
+   VI: Phần đầu trang và ô tìm kiếm.
+   ===================================================================== */
 
 #page-search-input {
   flex: 1 1 auto;
@@ -129,15 +184,18 @@ body.search-page:is(.dark-mode, :has(#dark-toggle:checked)) {
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
+/* Page search input. */
 #page-search-input::placeholder {
   color: var(--search-muted);
   opacity: 1;
 }
 
+/* Page search input — keyboard focus. */
 #page-search-input:focus-visible {
   border-color: var(--search-accent);
 }
 
+/* Search submit button. */
 .search-submit-button {
   display: inline-flex;
   align-items: center;
@@ -157,17 +215,26 @@ body.search-page:is(.dark-mode, :has(#dark-toggle:checked)) {
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
 }
 
+/* Search submit button — on hover. */
 .search-submit-button:hover {
   background: var(--search-accent-hover);
   border-color: var(--search-accent-hover);
   color: var(--search-accent-hover-ink);
 }
 
+/* Search submit button. */
 .search-submit-button:active {
   transform: translateY(1px);
 }
 
 /* === 3. SCOPE TABS === */
+
+/* =====================================================================
+   3. TABS (ALL / JOBS / PAGES)
+   Links that change the scope of the results.
+   VI: Các tab lọc kết quả.
+   ===================================================================== */
+
 .search-scope-tabs {
   display: flex;
   flex-wrap: wrap;
@@ -175,6 +242,7 @@ body.search-page:is(.dark-mode, :has(#dark-toggle:checked)) {
   margin-block-start: 1.25rem;
 }
 
+/* Search scope tab. */
 .search-scope-tab {
   display: inline-flex;
   align-items: center;
@@ -191,15 +259,18 @@ body.search-page:is(.dark-mode, :has(#dark-toggle:checked)) {
   transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
 }
 
+/* Is active — on hover. */
 .search-scope-tab:not(.is-active):hover {
   border-color: var(--search-accent);
   color: var(--search-accent-text);
 }
 
+/* Search scope tab. */
 .search-scope-tab:active {
   transform: translateY(1px);
 }
 
+/* Is active — current page. */
 .search-scope-tab.is-active,
 .search-scope-tab[aria-current="page"] {
   border-color: var(--search-ink);
@@ -207,17 +278,31 @@ body.search-page:is(.dark-mode, :has(#dark-toggle:checked)) {
   color: var(--search-surface);
 }
 
+/* Search tab count. */
 .search-tab-count {
   font-variant-numeric: tabular-nums;
   opacity: 0.85;
 }
 
 /* === 4. RESULTS SECTION, GUIDE & EMPTY STATES === */
+
+/* =====================================================================
+   5. RESULT CARDS  (continued)
+   One card per job or page: badge, title, meta, excerpt, actions.
+   VI: Thẻ kết quả.
+   ===================================================================== */
+
 .search-results-section {
   flex: 1 0 auto;
   padding-block: clamp(1.75rem, 3.5vw, 3rem) clamp(3rem, 5vw, 4.5rem);
   background: var(--search-results-bg);
 }
+
+/* =====================================================================
+   4. EMPTY STATE & SUGGESTIONS
+   Examples before searching, "did you mean", no-results help.
+   VI: Gợi ý và trạng thái không có kết quả.
+   ===================================================================== */
 
 .search-guide-box,
 .search-empty-state {
@@ -230,6 +315,7 @@ body.search-page:is(.dark-mode, :has(#dark-toggle:checked)) {
   box-shadow: var(--search-shadow);
 }
 
+/* Search guide box. */
 .search-guide-box h2,
 .search-empty-state h2 {
   margin: 0 0 0.625rem;
@@ -238,6 +324,7 @@ body.search-page:is(.dark-mode, :has(#dark-toggle:checked)) {
   line-height: 1.25;
 }
 
+/* Search guide box. */
 .search-guide-box p,
 .search-empty-state p {
   margin: 0;
@@ -245,6 +332,7 @@ body.search-page:is(.dark-mode, :has(#dark-toggle:checked)) {
   line-height: 1.6;
 }
 
+/* Search quick links. */
 .search-quick-links {
   display: flex;
   flex-wrap: wrap;
@@ -254,6 +342,7 @@ body.search-page:is(.dark-mode, :has(#dark-toggle:checked)) {
   list-style: none;
 }
 
+/* Search quick links. */
 .search-quick-links a {
   display: inline-flex;
   align-items: center;
@@ -269,6 +358,7 @@ body.search-page:is(.dark-mode, :has(#dark-toggle:checked)) {
   transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
 }
 
+/* Search quick links — on hover. */
 .search-quick-links a:hover {
   border-color: var(--search-accent);
   background: var(--search-surface);
@@ -276,10 +366,12 @@ body.search-page:is(.dark-mode, :has(#dark-toggle:checked)) {
   transform: translateY(-1px);
 }
 
+/* Search quick links. */
 .search-quick-links a:active {
   transform: translateY(0);
 }
 
+/* Search status bar. */
 .search-status-bar {
   margin: 0 0 1.75rem;
   padding-block-end: 0.875rem;
@@ -290,20 +382,24 @@ body.search-page:is(.dark-mode, :has(#dark-toggle:checked)) {
   overflow-wrap: anywhere;
 }
 
+/* Search suggestion. */
 .search-suggestion {
   margin-block-start: 0.75rem;
 }
 
+/* Search suggestion. */
 .search-suggestion a {
   color: var(--search-accent-text);
   font-weight: 700;
   text-underline-offset: 0.2rem;
 }
 
+/* Search suggestion — on hover. */
 .search-suggestion a:hover {
   color: var(--search-ink);
 }
 
+/* Search fallback links. */
 .search-fallback-links {
   display: flex;
   flex-wrap: wrap;
@@ -311,6 +407,7 @@ body.search-page:is(.dark-mode, :has(#dark-toggle:checked)) {
   margin-block-start: 1.375rem;
 }
 
+/* Search fallback links. */
 .search-fallback-links a {
   display: inline-flex;
   align-items: center;
@@ -327,32 +424,44 @@ body.search-page:is(.dark-mode, :has(#dark-toggle:checked)) {
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
 }
 
+/* Search fallback links. */
 .search-fallback-links a:first-child {
   border-color: var(--search-accent);
   background: var(--search-accent);
   color: #ffffff;
 }
 
+/* Search fallback links — on hover. */
 .search-fallback-links a:first-child:hover {
   border-color: var(--search-accent-hover);
   background: var(--search-accent-hover);
   color: var(--search-accent-hover-ink);
 }
 
+/* Search fallback links — on hover. */
 .search-fallback-links a:not(:first-child):hover {
   border-color: var(--search-accent);
   color: var(--search-accent-text);
 }
 
+/* Search fallback links. */
 .search-fallback-links a:active {
   transform: translateY(1px);
 }
 
 /* === 5. RESULT GROUPS & CARDS === */
+
+/* =====================================================================
+   5. RESULT CARDS  (continued)
+   One card per job or page: badge, title, meta, excerpt, actions.
+   VI: Thẻ kết quả.
+   ===================================================================== */
+
 .search-group + .search-group {
   margin-block-start: 2.75rem;
 }
 
+/* Search group. */
 .search-group h2 {
   margin: 0 0 1.125rem;
   color: var(--search-ink);
@@ -361,6 +470,7 @@ body.search-page:is(.dark-mode, :has(#dark-toggle:checked)) {
   letter-spacing: -0.015em;
 }
 
+/* Search result list. */
 .search-result-list {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(min(100%, 24rem), 1fr));
@@ -370,6 +480,7 @@ body.search-page:is(.dark-mode, :has(#dark-toggle:checked)) {
   list-style: none;
 }
 
+/* Search result card. */
 .search-result-card {
   display: flex;
   flex-direction: column;
@@ -382,12 +493,14 @@ body.search-page:is(.dark-mode, :has(#dark-toggle:checked)) {
   transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
+/* Search result card — on hover. */
 .search-result-card:hover {
   transform: translateY(-2px);
   border-color: var(--search-accent);
   box-shadow: var(--search-shadow-hover);
 }
 
+/* Search result badge. */
 .search-result-badge {
   display: inline-flex;
   align-items: center;
@@ -403,17 +516,20 @@ body.search-page:is(.dark-mode, :has(#dark-toggle:checked)) {
   text-transform: uppercase;
 }
 
+/* Search result badge. */
 .search-job-card .search-result-badge {
   border-color: var(--search-badge-job-border);
   background: var(--search-badge-job-bg);
   color: var(--search-badge-job-ink);
 }
 
+/* Search result badge. */
 .search-page-card .search-result-badge {
   border-color: var(--search-border-strong);
   color: var(--search-ink);
 }
 
+/* Search result card. */
 .search-result-card h3 {
   margin: 0 0 0.5rem;
   color: var(--search-ink);
@@ -421,17 +537,20 @@ body.search-page:is(.dark-mode, :has(#dark-toggle:checked)) {
   line-height: 1.3;
 }
 
+/* Search result card. */
 .search-result-card h3 a {
   color: inherit;
   text-decoration: none;
 }
 
+/* Search result card — on hover. */
 .search-result-card h3 a:hover {
   color: var(--search-accent-text);
   text-decoration: underline;
   text-underline-offset: 0.2rem;
 }
 
+/* Search job meta. */
 .search-job-meta {
   margin: 0 0 0.75rem;
   padding-inline-start: 0.75rem;
@@ -442,6 +561,7 @@ body.search-page:is(.dark-mode, :has(#dark-toggle:checked)) {
   line-height: 1.45;
 }
 
+/* Search result excerpt. */
 .search-result-excerpt {
   margin: 0;
   color: var(--search-muted);
@@ -450,6 +570,7 @@ body.search-page:is(.dark-mode, :has(#dark-toggle:checked)) {
   overflow-wrap: anywhere;
 }
 
+/* Search result actions. */
 .search-result-actions {
   display: flex;
   flex-wrap: wrap;
@@ -459,6 +580,7 @@ body.search-page:is(.dark-mode, :has(#dark-toggle:checked)) {
   padding-block-start: 1.25rem;
 }
 
+/* Search result actions. */
 .search-result-actions a {
   display: inline-flex;
   align-items: center;
@@ -475,28 +597,34 @@ body.search-page:is(.dark-mode, :has(#dark-toggle:checked)) {
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
 }
 
+/* Search result actions — on hover. */
 .search-result-actions a:hover {
   border-color: var(--search-accent);
   color: var(--search-accent-text);
 }
 
+/* Php. */
 .search-result-actions a[href^="apply.php"] {
   border-color: var(--search-accent);
   background: var(--search-accent);
   color: #ffffff;
 }
 
+/* Php — on hover. */
 .search-result-actions a[href^="apply.php"]:hover {
   border-color: var(--search-accent-hover);
   background: var(--search-accent-hover);
   color: var(--search-accent-hover-ink);
 }
 
+/* Search result actions. */
 .search-result-actions a:active {
   transform: translateY(1px);
 }
 
 /* === 6. RESPONSIVE, REDUCED MOTION & FORCED COLORS === */
+
+/* Screens up to 640px wide (phones): Search page form, Search submit button, Search fallback links. */
 @media (max-width: 640px) {
   .search-page-form {
     flex-direction: column;
@@ -512,6 +640,7 @@ body.search-page:is(.dark-mode, :has(#dark-toggle:checked)) {
   }
 }
 
+/* Visitors who ask for less motion: animations and transitions are turned off. / Giảm chuyển động. */
 @media (prefers-reduced-motion: reduce) {
   body.search-page *,
   body.search-page *::before,
@@ -529,6 +658,12 @@ body.search-page:is(.dark-mode, :has(#dark-toggle:checked)) {
     transform: none;
   }
 }
+
+/* =====================================================================
+   3. TABS (ALL / JOBS / PAGES)  (continued)
+   Links that change the scope of the results.
+   VI: Các tab lọc kết quả.
+   ===================================================================== */
 
 @media (forced-colors: active) {
   .search-scope-tab.is-active,
