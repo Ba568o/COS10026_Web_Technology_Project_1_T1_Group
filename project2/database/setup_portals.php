@@ -64,7 +64,10 @@ if (!$db->query("SELECT name FROM app_migrations WHERE name='jobs_seed'")->fetch
     jobs_seed_if_empty($db);
     $db->exec("INSERT IGNORE INTO app_migrations (name) VALUES ('jobs_seed')");
 }
-// Team contributions for about.php (inserted only when the about table is empty).
+// Team contributions and fun facts for about.php (1NF tables: about_members, about_member_tasks, about_fun_facts).
 about_ensure_table($db);
-about_seed_if_empty($db);
+if (!$db->query("SELECT name FROM app_migrations WHERE name='about_1nf_seed'")->fetch()) {
+    about_seed_defaults($db);
+    $db->exec("INSERT IGNORE INTO app_migrations (name) VALUES ('about_1nf_seed')");
+}
 echo "Portal accounts and applications ready.\n";
