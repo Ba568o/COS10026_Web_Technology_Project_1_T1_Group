@@ -1,14 +1,42 @@
+/* =====================================================================
+   T1 HEALTH & WELLNESS — styles/style.css (shared by every page)
+   Base styles, header + navigation, footer, display settings (gear menu), language/text-size/dark-mode switches.
+   Loaded by: header.inc on every page, before the page stylesheet ($pageStylesheet)
+
+   CONTENTS (in file order) / MỤC LỤC
+     1. Base & accessibility
+     2. Header & navigation
+     3. Footer
+     4. Display settings (gear menu)
+     5. Language, text size & dark mode switches
+     6. Shared page hero
+
+   How to read this file:
+     - Every block starts with a banner like the one above; "(continued)" means a later part of the same block.
+     - Rules containing body:has(#dark-toggle:checked) are dark mode (gear menu → Dark mode).
+     - @media (max-width: ...) blocks change the layout for tablets and phones.
+     - .language-en / .language-vi spans: CSS shows one language at a time (gear menu → Language).
+   ===================================================================== */
 /* T1 Health & Wellness — SHARED STYLES
    Split from the original combined stylesheet without changing declarations. */
+
+/* =====================================================================
+   1. BASE & ACCESSIBILITY
+   Page defaults, links, keyboard focus ring, visually-hidden text, skip link.
+   VI: Kiểu mặc định và hỗ trợ tiếp cận.
+   ===================================================================== */
+
 html {
   font-size: clamp(16px, 1vw, 24px);
 }
 
+/* Every element: border-box sizing (padding and border are inside the width). */
 * {
   box-sizing: border-box;
   /* width includes padding and border */
 }
 
+/* Page body: font, colours, background. */
 body {
   margin: 0;
   font-family: Arial, Helvetica, sans-serif;
@@ -18,15 +46,18 @@ body {
   background: #ecece7;
 }
 
+/* Links. */
 a {
   color: inherit;
 }
 
+/* Keyboard focus ring for every focusable element (shown when using Tab). */
 :focus-visible {
   outline: 0.1875rem solid #d5333b;
   outline-offset: 0.1875rem;
 }
 
+/* Text for screen readers only (hidden on screen but still read aloud). */
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -36,6 +67,7 @@ a {
   white-space: nowrap;
 }
 
+/* "Skip to main content" link, visible only when focused with Tab. */
 .skip-link {
   position: absolute;
   top: -100px;
@@ -46,9 +78,16 @@ a {
   color: #d92f44;
 }
 
+/* "Skip to main content" link, visible only when focused with Tab — keyboard focus. */
 .skip-link:focus {
   top: 0.625rem;
 }
+
+/* =====================================================================
+   2. HEADER & NAVIGATION
+   Black top bar: logo, menu links, search box, Login button (nav.inc).
+   VI: Thanh điều hướng trên cùng.
+   ===================================================================== */
 
 .site-header {
   background: #000000;
@@ -56,10 +95,12 @@ a {
   transition: background-color 0.3s ease;
 }
 
+/* Black top bar — on hover. */
 .site-header:hover {
   background: #000000;
 }
 
+/* Row inside the top bar: brand, menu, actions. */
 .navbar {
   display: grid;
   grid-template-columns: 1fr auto 1fr;
@@ -71,6 +112,7 @@ a {
   padding: 0.875rem clamp(1.5rem, 5vw, 7.5rem);
 }
 
+/* Logo + "T1 HEALTH & WELLNESS" link. */
 .brand {
   display: flex;
   align-items: center;
@@ -78,26 +120,31 @@ a {
   text-decoration: none;
 }
 
+/* Brand logo. */
 .brand-logo {
   height: 1.875rem;
   width: auto;
 }
 
+/* Brand text. */
 .brand-text {
   display: flex;
   flex-direction: column;
   line-height: 1.2;
 }
 
+/* Brand text. */
 .brand-text strong {
   font-size: 1.25rem;
 }
 
+/* Brand text. */
 .brand-text span {
   font-size: 0.8125rem;
   letter-spacing: 0.5px;
 }
 
+/* Main menu links. */
 .nav-links {
   display: flex;
   gap: 1.5rem;
@@ -106,6 +153,7 @@ a {
   list-style: none;
 }
 
+/* Main menu links. */
 .nav-links a {
   display: block;
   padding: 0.5rem 0;
@@ -116,6 +164,7 @@ a {
   color: #ffffff;
 }
 
+/* Main menu links — on hover, current page. */
 .nav-links a:hover,
 .nav-links a.active,
 .nav-links a[aria-current="page"] {
@@ -123,6 +172,7 @@ a {
   color: #d5333b;
 }
 
+/* Right side of the bar: gear, search, Login. */
 .nav-actions {
   display: flex;
   justify-content: flex-end;
@@ -130,6 +180,7 @@ a {
   gap: 0.75rem;
 }
 
+/* Search box in the bar. */
 .nav-search input {
   width: 10.625rem;
   padding: 0.5625rem 1rem;
@@ -142,10 +193,12 @@ a {
   text-transform: uppercase;
 }
 
+/* Search box in the bar. */
 .nav-search input::placeholder {
   color: #9a9a9a;
 }
 
+/* Rounded button (Login / username / Applications). */
 .btn-pill {
   padding: 0.625rem 1.25rem;
   border-radius: 999px;
@@ -158,13 +211,21 @@ a {
   white-space: nowrap;
 }
 
+/* Rounded button (Login / username / Applications) — on hover. */
 .btn-pill:hover {
   background: #d92f44;
 }
 
+/* Navigation user. */
 .btn-pill.nav-user {
   text-transform: none;
 }
+
+/* =====================================================================
+   3. FOOTER
+   Brand block, back-to-top link, contact and GitHub links, copyright line (footer.inc).
+   VI: Chân trang.
+   ===================================================================== */
 
 .site-footer {
   box-sizing: border-box;
@@ -177,6 +238,7 @@ a {
   transition: background-color 0.3s ease;
 }
 
+/* Footer main. */
 .footer-main {
   display: flex;
   align-items: flex-start;
@@ -186,6 +248,7 @@ a {
   border-bottom: 1px solid #343538;
 }
 
+/* Footer brand. */
 .footer-brand {
   display: inline-flex;
   align-items: center;
@@ -194,6 +257,7 @@ a {
   text-decoration: none;
 }
 
+/* Footer logo. */
 .footer-logo {
   display: block;
   width: 5.25rem;
@@ -201,22 +265,26 @@ a {
   object-fit: contain;
 }
 
+/* Footer brand text. */
 .footer-brand-text {
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
 }
 
+/* Footer brand text. */
 .footer-brand-text strong {
   font-size: 2rem;
   line-height: 1;
 }
 
+/* Footer brand text. */
 .footer-brand-text span {
   font-size: 1rem;
   letter-spacing: 0.08em;
 }
 
+/* Footer heading. */
 .footer-heading {
   margin: 1.5rem 0 0.45rem;
   color: #ffffff;
@@ -224,6 +292,7 @@ a {
   line-height: 1.3;
 }
 
+/* Footer description. */
 .footer-description {
   max-width: 58rem;
   margin: 0;
@@ -232,6 +301,7 @@ a {
   line-height: 1.5;
 }
 
+/* Footer back to top. */
 .footer-back-to-top {
   display: inline-flex;
   align-items: center;
@@ -251,21 +321,25 @@ a {
   transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
+/* Footer back to top. */
 .footer-back-to-top i {
   color: #f04459;
   transition: transform 0.2s ease;
 }
 
+/* Footer back to top — hover and keyboard focus. */
 .footer-back-to-top:hover,
 .footer-back-to-top:focus-visible {
   border-color: #f04459;
   background: #1b1c1e;
 }
 
+/* Footer back to top — on hover. */
 .footer-back-to-top:hover i {
   transform: translateY(-3px);
 }
 
+/* Footer bottom. */
 .footer-bottom {
   display: flex;
   align-items: center;
@@ -274,6 +348,7 @@ a {
   padding-top: 1.35rem;
 }
 
+/* Footer copy. */
 .footer-copy {
   flex: 1 1 40%;
   margin: 0;
@@ -282,6 +357,7 @@ a {
   line-height: 1.5;
 }
 
+/* Footer links. */
 .footer-links {
   display: flex;
   align-items: center;
@@ -291,6 +367,7 @@ a {
   gap: 0.75rem;
 }
 
+/* Footer links. */
 .footer-links a {
   display: inline-flex;
   align-items: center;
@@ -301,11 +378,13 @@ a {
   transition: color 0.2s ease;
 }
 
+/* Footer links. */
 .footer-links a i {
   color: #f04459;
   font-size: 1rem;
 }
 
+/* Footer links — hover and keyboard focus. */
 .footer-links a:hover,
 .footer-links a:focus-visible {
   color: #ff6879;
@@ -313,10 +392,12 @@ a {
   text-underline-offset: 0.25rem;
 }
 
+/* Footer separator. */
 .footer-separator {
   color: #858991;
 }
 
+/* Footer status. */
 .footer-status {
   display: flex;
   align-items: center;
@@ -329,12 +410,19 @@ a {
   line-height: 1.6;
 }
 
+/* Footer brand — keyboard focus. */
 .footer-brand:focus-visible,
 .footer-back-to-top:focus-visible,
 .footer-links a:focus-visible {
   outline: 2px solid #ff6879;
   outline-offset: 4px;
 }
+
+/* =====================================================================
+   2. HEADER & NAVIGATION  (continued)
+   Black top bar: logo, menu links, search box, Login button (nav.inc).
+   VI: Thanh điều hướng trên cùng.
+   ===================================================================== */
 
 @media (max-width: 900px) {
 .navbar {
@@ -354,6 +442,12 @@ a {
     /* hide the search box to save space */
   }
 }
+
+/* =====================================================================
+   3. FOOTER  (continued)
+   Brand block, back-to-top link, contact and GitHub links, copyright line (footer.inc).
+   VI: Chân trang.
+   ===================================================================== */
 
 @media (max-width: 900px) {
 .site-footer {
@@ -379,6 +473,7 @@ a {
   }
 }
 
+/* Screens up to 600px wide (phones): Footer background and spacing, Footer main, Footer logo, Footer brand, Footer brand text …. */
 @media (max-width: 600px) {
 .site-footer {
     min-height: auto;
@@ -425,6 +520,7 @@ a {
   }
 }
 
+/* Visitors who ask for less motion: animations and transitions are turned off. / Giảm chuyển động. */
 @media (prefers-reduced-motion: reduce) {
 .footer-back-to-top,
   .footer-back-to-top i,
@@ -433,17 +529,20 @@ a {
   }
 }
 
+/* Footer background and spacing — decorative ::before/::after layer. */
 .site-footer hr,
 .site-footer .footer-bottom::before,
 .site-footer .footer-copy::before {
   display: none;
 }
 
+/* Footer bottom. */
 .site-footer .footer-bottom,
 .site-footer .footer-copy {
   border-top: none;
 }
 
+/* Footer links — hover and keyboard focus. */
 .footer-links a:hover span,
 .footer-links a:focus-visible span {
   color: #ff6879;
@@ -451,10 +550,17 @@ a {
   text-underline-offset: 0.25rem;
 }
 
+/* Footer links — hover and keyboard focus. */
 .footer-links a:hover,
 .footer-links a:focus-visible {
   text-decoration: none;
 }
+
+/* =====================================================================
+   4. DISPLAY SETTINGS (GEAR MENU)
+   The gear button and the panel with language, dark mode and text size.
+   VI: Nút bánh răng và bảng cài đặt hiển thị.
+   ===================================================================== */
 
 #setting-container {
   position: relative;
@@ -550,6 +656,7 @@ a {
   }
 }
 
+/* Hidden checkbox that opens/closes the gear panel. */
 #setting-toggle {
   &:checked+#setting-container {
     .settings-dropdown {
@@ -562,11 +669,13 @@ a {
   }
 }
 
+/* Gear button — keyboard focus. */
 #setting-toggle:focus-visible+#setting-container .setting-icon {
   outline: 0.1875rem solid #d5333b;
   outline-offset: 0.1875rem;
 }
 
+/* Sun icon (light mode). */
 .sun,
 .moon {
   display: flex !important;
@@ -580,13 +689,21 @@ a {
   text-align: center;
 }
 
+/* Sun icon (light mode). */
 .sun {
   transform: translateX(0);
 }
 
+/* Moon icon (dark mode). */
 .moon {
   display: none !important;
 }
+
+/* =====================================================================
+   5. LANGUAGE, TEXT SIZE & DARK MODE SWITCHES
+   html/body rules that react to the hidden inputs ticked by PHP: #language-vi, #font-*, #dark-toggle.
+   VI: Đổi ngôn ngữ, cỡ chữ, chế độ tối cho cả trang.
+   ===================================================================== */
 
 html {
   &:has(#font-super-small:checked) {
@@ -610,6 +727,7 @@ html {
   }
 }
 
+/* Page body: font, colours, background. */
 body {
   .language-vi {
     display: none;
@@ -669,6 +787,12 @@ body {
   }
 }
 
+/* =====================================================================
+   2. HEADER & NAVIGATION  (continued)
+   Black top bar: logo, menu links, search box, Login button (nav.inc).
+   VI: Thanh điều hướng trên cùng.
+   ===================================================================== */
+
 .site-header .navbar {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
@@ -676,6 +800,7 @@ body {
   gap: clamp(0.9rem, 1.5vw, 1.5rem);
 }
 
+/* Logo + "T1 HEALTH & WELLNESS" link. */
 .site-header .brand {
   display: flex;
   align-items: center;
@@ -685,6 +810,7 @@ body {
   white-space: nowrap;
 }
 
+/* Main menu links. */
 .site-header .nav-links {
   display: flex;
   align-items: center;
@@ -692,6 +818,7 @@ body {
   white-space: nowrap;
 }
 
+/* Right side of the bar: gear, search, Login. */
 .site-header .nav-actions {
   display: flex;
   flex-wrap: nowrap;
@@ -701,11 +828,18 @@ body {
   min-width: 0;
 }
 
+/* =====================================================================
+   4. DISPLAY SETTINGS (GEAR MENU)  (continued)
+   The gear button and the panel with language, dark mode and text size.
+   VI: Nút bánh răng và bảng cài đặt hiển thị.
+   ===================================================================== */
+
 .site-header #setting-container {
   position: relative;
   flex: 0 0 auto;
 }
 
+/* Gear button. */
 .site-header #setting-container .setting-icon {
   display: flex;
   align-items: center;
@@ -719,24 +853,34 @@ body {
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
+/* Gear button — on hover. */
 .site-header #setting-container .setting-icon:hover {
   background: #303030;
   color: #d5333b;
 }
 
+/* Fa gear. */
 .site-header #setting-container .setting-icon .fa-gear {
   transition: transform 0.25s ease, color 0.2s ease;
 }
 
+/* Fa gear — on hover. */
 .site-header #setting-container .setting-icon:hover .fa-gear {
   color: #d5333b;
   transform: rotate(90deg);
 }
 
+/* Fa gear — when its checkbox/radio is ticked (CSS-only toggle). */
 .site-header #setting-toggle:checked + #setting-container .fa-gear {
   color: #d5333b;
   transform: rotate(180deg);
 }
+
+/* =====================================================================
+   2. HEADER & NAVIGATION  (continued)
+   Black top bar: logo, menu links, search box, Login button (nav.inc).
+   VI: Thanh điều hướng trên cùng.
+   ===================================================================== */
 
 .site-header .nav-search {
   position: relative;
@@ -748,6 +892,7 @@ body {
   margin: 0;
 }
 
+/* Navigation search icon. */
 .site-header .nav-search .nav-search-icon {
   position: absolute;
   left: 1rem;
@@ -761,6 +906,7 @@ body {
   pointer-events: none;
 }
 
+/* Search box in the bar. */
 .site-header .nav-search input[type="search"] {
   display: block;
   box-sizing: border-box;
@@ -778,11 +924,13 @@ body {
   appearance: none;
 }
 
+/* Search box in the bar. */
 .site-header .nav-search input[type="search"]::placeholder {
   color: #9a9a9a;
   opacity: 1;
 }
 
+/* Rounded button (Login / username / Applications). */
 .site-header .btn-pill {
   display: inline-flex;
   flex: 0 0 auto;
@@ -793,6 +941,7 @@ body {
   white-space: nowrap;
 }
 
+/* Screens up to 1050px wide (tablets and small laptops): Row inside the top bar: brand, menu, actions, Main menu links, Right side of the bar: gear, search, Login. */
 @media (max-width: 1050px) {
 .site-header .navbar {
     grid-template-columns: auto minmax(0, 1fr);
@@ -808,6 +957,7 @@ body {
   }
 }
 
+/* Screens up to 700px wide (tablets and small laptops): Row inside the top bar: brand, menu, actions, Logo + "T1 HEALTH & WELLNESS" link, Brand logo, Brand text, Right side of the bar: gear, search, Login …. */
 @media (max-width: 700px) {
 .site-header .navbar {
     padding: 0.75rem 1rem;
@@ -843,12 +993,14 @@ body {
   }
 }
 
+/* Screens up to 480px wide (phones): Search box in the bar. */
 @media (max-width: 480px) {
 .site-header .nav-search {
     display: none;
   }
 }
 
+/* Main menu links. */
 .site-header .nav-links a {
   position: relative;
   display: flex;
@@ -861,6 +1013,7 @@ body {
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
+/* Main menu links — decorative ::before/::after layer. */
 .site-header .nav-links a::after {
   position: absolute;
   right: 0;
@@ -875,6 +1028,7 @@ body {
   transition: opacity 0.2s ease, transform 0.2s ease;
 }
 
+/* Main menu links — hover and keyboard focus, current page. */
 .site-header .nav-links a:hover,
 .site-header .nav-links a:focus-visible,
 .site-header .nav-links a.active,
@@ -883,6 +1037,7 @@ body {
   color: #ffffff;
 }
 
+/* Main menu links — hover and keyboard focus, decorative ::before/::after layer, current page. */
 .site-header .nav-links a:hover::after,
 .site-header .nav-links a:focus-visible::after,
 .site-header .nav-links a.active::after,
@@ -891,6 +1046,7 @@ body {
   transform: scaleX(1);
 }
 
+/* Navigation search submit. */
 .site-header .nav-search-submit {
   position: absolute;
   z-index: 2;
@@ -909,20 +1065,24 @@ body {
   transform: translateY(-50%);
 }
 
+/* Navigation search submit. */
 .site-header .nav-search-submit i {
   font-size: 1.1rem;
   line-height: 1;
 }
 
+/* Navigation search submit — hover and keyboard focus. */
 .site-header .nav-search-submit:hover,
 .site-header .nav-search-submit:focus-visible {
   color: #d5333b;
 }
 
+/* Search box in the bar. */
 .site-header .nav-search input[type="search"] {
   padding-left: 3rem;
 }
 
+/* Screens up to 700px wide (tablets and small laptops): Main menu links. */
 @media (max-width: 700px) {
 .site-header .nav-links {
     width: 100%;
@@ -941,38 +1101,51 @@ body {
   }
 }
 
+/* English text span (hidden when Vietnamese is chosen). */
 body .nav-search.language-en {
   display: flex;
 }
 
+/* Vietnamese text span (shown only when Vietnamese is chosen). */
 body .nav-search.language-vi {
   display: none;
 }
 
+/* Language switch: hide the English text when Vietnamese is chosen. */
 body:has(#language-vi:checked) .nav-search.language-en {
   display: none;
 }
 
+/* Language switch: show the Vietnamese text when Vietnamese is chosen. */
 body:has(#language-vi:checked) .nav-search.language-vi {
   display: flex;
 }
 
+/* Screens up to 480px wide (phones): Rounded button (Login / username / Applications). */
 @media (max-width: 480px) {
 .btn-pill,.btn-pill{
     display: none !important;
   }
 }
 
+/* =====================================================================
+   1. BASE & ACCESSIBILITY  (continued)
+   Page defaults, links, keyboard focus ring, visually-hidden text, skip link.
+   VI: Kiểu mặc định và hỗ trợ tiếp cận.
+   ===================================================================== */
+
 html {
   scroll-behavior: smooth;
 }
 
+/* Visitors who ask for less motion: animations and transitions are turned off. / Giảm chuyển động. */
 @media (prefers-reduced-motion: reduce) {
 html {
     scroll-behavior: auto;
   }
 }
 
+/* Animation "index-page-window-float" (used with the animation property above/below). */
 @keyframes index-page-window-float {
   0%,
   100% {
@@ -984,6 +1157,7 @@ html {
   }
 }
 
+/* Animation "index-page-doctor-breathe" (used with the animation property above/below). */
 @keyframes index-page-doctor-breathe {
   0%,
   100% {
@@ -995,6 +1169,7 @@ html {
   }
 }
 
+/* Animation "index-page-icon-float" (used with the animation property above/below). */
 @keyframes index-page-icon-float {
   0%,
   100% {
@@ -1006,12 +1181,14 @@ html {
   }
 }
 
+/* Animation "index-page-live-pulse" (used with the animation property above/below). */
 @keyframes index-page-live-pulse {
   50% {
     opacity: 0.35;
   }
 }
 
+/* Animation "index-page-heartbeat" (used with the animation property above/below). */
 @keyframes index-page-heartbeat {
   from {
     stroke-dashoffset: 260;
@@ -1022,6 +1199,7 @@ html {
   }
 }
 
+/* Animation "index-page-orb-float" (used with the animation property above/below). */
 @keyframes index-page-orb-float {
   0%,
   100% {
@@ -1033,6 +1211,7 @@ html {
   }
 }
 
+/* Animation "jobs-page-career-card-enter" (used with the animation property above/below). */
 @keyframes jobs-page-career-card-enter {
   from {
     opacity: 0;
@@ -1045,6 +1224,7 @@ html {
   }
 }
 
+/* Animation "jobs-page-career-card-float" (used with the animation property above/below). */
 @keyframes jobs-page-career-card-float {
 
   0%,
@@ -1057,6 +1237,7 @@ html {
   }
 }
 
+/* Animation "jobs-page-notification-enter" (used with the animation property above/below). */
 @keyframes jobs-page-notification-enter {
   from {
     opacity: 0;
@@ -1069,6 +1250,7 @@ html {
   }
 }
 
+/* Animation "jobs-page-notification-float" (used with the animation property above/below). */
 @keyframes jobs-page-notification-float {
 
   0%,
@@ -1081,6 +1263,7 @@ html {
   }
 }
 
+/* Animation "jobs-page-icon-float" (used with the animation property above/below). */
 @keyframes jobs-page-icon-float {
 
   0%,
@@ -1093,6 +1276,7 @@ html {
   }
 }
 
+/* Animation "jobs-page-person-bob" (used with the animation property above/below). */
 @keyframes jobs-page-person-bob {
 
   0%,
@@ -1105,6 +1289,7 @@ html {
   }
 }
 
+/* Animation "jobs-page-status-pulse" (used with the animation property above/below). */
 @keyframes jobs-page-status-pulse {
 
   0%,
@@ -1117,6 +1302,7 @@ html {
   }
 }
 
+/* Animation "jobs-page-particle-drift" (used with the animation property above/below). */
 @keyframes jobs-page-particle-drift {
 
   0%,
@@ -1131,6 +1317,7 @@ html {
   }
 }
 
+/* Animation "apply-page-team-scene-enter" (used with the animation property above/below). */
 @keyframes apply-page-team-scene-enter {
   from {
     opacity: 0;
@@ -1142,6 +1329,7 @@ html {
   }
 }
 
+/* Animation "apply-page-team-card-float" (used with the animation property above/below). */
 @keyframes apply-page-team-card-float {
   0%, 100% {
     transform: translateY(0);
@@ -1151,6 +1339,7 @@ html {
   }
 }
 
+/* Animation "apply-page-team-member-float" (used with the animation property above/below). */
 @keyframes apply-page-team-member-float {
   0%, 100% {
     translate: 0 0;
@@ -1160,6 +1349,7 @@ html {
   }
 }
 
+/* Animation "apply-page-team-note-float" (used with the animation property above/below). */
 @keyframes apply-page-team-note-float {
   0%, 100% {
     transform: translateY(0) rotate(0);
@@ -1169,12 +1359,14 @@ html {
   }
 }
 
+/* Animation "apply-page-team-orbit-rotate" (used with the animation property above/below). */
 @keyframes apply-page-team-orbit-rotate {
   to {
     transform: rotate(360deg);
   }
 }
 
+/* Animation "apply-page-team-spark-pulse" (used with the animation property above/below). */
 @keyframes apply-page-team-spark-pulse {
   0%, 100% {
     opacity: 0.45;
@@ -1186,42 +1378,51 @@ html {
   }
 }
 
+/* Animation "about-page-about-hub-rotate" (used with the animation property above/below). */
 @keyframes about-page-about-hub-rotate {
   to { transform: translate(-50%, -50%) rotate(360deg); }
 }
 
+/* Animation "about-page-about-hub-breathe" (used with the animation property above/below). */
 @keyframes about-page-about-hub-breathe {
   0%, 100% { transform: translate(-50%, -50%) scale(1); }
   50% { transform: translate(-50%, -50%) scale(1.045); }
 }
 
+/* Animation "about-page-about-hub-dash" (used with the animation property above/below). */
 @keyframes about-page-about-hub-dash { to { stroke-dashoffset: -120; } }
 
+/* Animation "about-page-about-hub-dot" (used with the animation property above/below). */
 @keyframes about-page-about-hub-dot {
   0%, 100% { opacity: .45; transform: scale(.8); }
   50% { opacity: 1; transform: scale(1.25); }
 }
 
+/* Animation "about-page-about-hub-core-float" (used with the animation property above/below). */
 @keyframes about-page-about-hub-core-float {
   0%, 100% { translate: 0 0; }
   50% { translate: 0 -7px; }
 }
 
+/* Animation "about-page-about-hub-ring" (used with the animation property above/below). */
 @keyframes about-page-about-hub-ring {
   0% { transform: scale(.92); opacity: .7; }
   100% { transform: scale(1.28); opacity: 0; }
 }
 
+/* Animation "about-page-about-hub-node-float" (used with the animation property above/below). */
 @keyframes about-page-about-hub-node-float {
   0%, 100% { translate: 0 0; }
   50% { translate: 0 -7px; }
 }
 
+/* Animation "about-page-about-hub-twinkle" (used with the animation property above/below). */
 @keyframes about-page-about-hub-twinkle {
   0%, 100% { opacity: .35; transform: scale(.75); }
   50% { opacity: 1; transform: scale(1.25); }
 }
 
+/* Animation "about-page-about-card-float" (used with the animation property above/below). */
 @keyframes about-page-about-card-float {
   0%,
   100% {
@@ -1233,6 +1434,7 @@ html {
   }
 }
 
+/* Animation "about-page-about-chip-float" (used with the animation property above/below). */
 @keyframes about-page-about-chip-float {
   0%,
   100% {
@@ -1244,6 +1446,7 @@ html {
   }
 }
 
+/* Animation "about-page-about-icon-float" (used with the animation property above/below). */
 @keyframes about-page-about-icon-float {
   0%,
   100% {
@@ -1255,6 +1458,7 @@ html {
   }
 }
 
+/* Animation "about-page-about-person-bob" (used with the animation property above/below). */
 @keyframes about-page-about-person-bob {
   0%,
   100% {
@@ -1266,6 +1470,7 @@ html {
   }
 }
 
+/* Animation "about-page-about-status-pulse" (used with the animation property above/below). */
 @keyframes about-page-about-status-pulse {
   0%,
   100% {
@@ -1277,6 +1482,7 @@ html {
   }
 }
 
+/* Animation "about-page-about-particle-drift" (used with the animation property above/below). */
 @keyframes about-page-about-particle-drift {
   0%,
   100% {
@@ -1290,6 +1496,12 @@ html {
   }
 }
 
+/* =====================================================================
+   6. SHARED PAGE HERO
+   Hero (top banner) styles shared by the inner pages.
+   VI: Phần đầu trang dùng chung.
+   ===================================================================== */
+
 body.index-page .hero,
 body.jobs-page .hero,
 body.apply-page .hero,
@@ -1297,6 +1509,7 @@ body.about-page .about-hero {
   font-family: Arial, Helvetica, sans-serif;
 }
 
+/* Tag — shared by several elements. */
 body.index-page .hero .tag,
 body.jobs-page .hero .tag,
 body.apply-page .hero .tag,
@@ -1314,6 +1527,7 @@ body.about-page .about-tag {
   text-transform: uppercase;
 }
 
+/* Hero — shared by several elements. */
 body.index-page .hero h1,
 body.jobs-page .hero h1,
 body.apply-page .hero h1,
@@ -1327,6 +1541,7 @@ body.about-page .about-hero h1 {
   letter-spacing: -0.025em;
 }
 
+/* Hero text — shared by several elements. */
 body.index-page .hero .hero-text,
 body.jobs-page .hero .hero-text,
 body.apply-page .hero .hero-text,
@@ -1340,6 +1555,7 @@ body.about-page .about-hero-text {
   line-height: 1.65;
 }
 
+/* Button submit — shared by several elements. */
 body.index-page .hero .btn-submit,
 body.jobs-page .hero .btn-submit,
 body.apply-page .hero .btn-submit,
@@ -1366,6 +1582,7 @@ body.about-page .about-btn {
               color 0.25s ease, transform 0.25s ease;
 }
 
+/* Button submit — hover and keyboard focus. */
 body.index-page .hero .btn-submit:hover,
 body.index-page .hero .btn-submit:focus-visible,
 body.jobs-page .hero .btn-submit:hover,
@@ -1379,16 +1596,19 @@ body.about-page .about-btn:focus-visible {
   color: #ffffff;
 }
 
+/* Hero content. */
 body.index-page #main-content .hero .hero-content,
 body.jobs-page #main-content .hero .hero-content {
   min-width: 0;
 }
 
+/* Tag. */
 body.index-page #main-content .hero .hero-content > .tag,
 body.jobs-page #main-content .hero .hero-content > .tag {
   margin-bottom: 1.125rem;
 }
 
+/* Hero content. */
 body.index-page #main-content .hero .hero-content > h1,
 body.jobs-page #main-content .hero .hero-content > h1 {
   margin: 0 0 1.25rem;
@@ -1396,12 +1616,14 @@ body.jobs-page #main-content .hero .hero-content > h1 {
   line-height: 1.08;
 }
 
+/* Hero text. */
 body.index-page #main-content .hero .hero-content > .hero-text,
 body.jobs-page #main-content .hero .hero-content > .hero-text {
   margin: 0 0 2rem;
   line-height: 1.65;
 }
 
+/* Screens up to 700px wide (tablets and small laptops): Hero. */
 @media (max-width: 700px) {
 body.index-page .hero h1,
   body.jobs-page .hero h1,
@@ -1412,6 +1634,7 @@ body.index-page .hero h1,
   }
 }
 
+/* Visitors who ask for less motion: animations and transitions are turned off. / Giảm chuyển động. */
 @media (prefers-reduced-motion: reduce) {
 body.index-page .hero .btn-submit,
   body.jobs-page .hero .btn-submit,
@@ -1422,6 +1645,8 @@ body.index-page .hero .btn-submit,
 }
 
 /* Dark-mode layout guard: badges remain content-sized instead of stretching across rows. */
+
+/* Tag — dark mode. */
 body:has(#dark-toggle:checked) .hero .tag,
 body:has(#dark-toggle:checked) .about-tag {
   display: inline-block;
@@ -1429,10 +1654,11 @@ body:has(#dark-toggle:checked) .about-tag {
   max-width: max-content;
 }
 
-
 /* Shared baseline for the four page hero headings and descriptions.
    Each page stylesheet repeats the same values at the end to prevent
    legacy page-specific rules from creating inconsistent typography. */
+
+/* Hero — shared by several elements. */
 body.index-page .hero h1,
 body.jobs-page .hero h1,
 body.apply-page .hero h1,
@@ -1443,6 +1669,8 @@ body.about-page .about-hero h1 {
   line-height: 1.08;
   letter-spacing: -0.035em;
 }
+
+/* Hero text — shared by several elements. */
 body.index-page .hero .hero-text,
 body.jobs-page .hero .hero-text,
 body.apply-page .hero .hero-text,
@@ -1452,6 +1680,8 @@ body.about-page .about-hero-text {
   font-weight: 400;
   line-height: 1.65;
 }
+
+/* Screens up to 850px wide (tablets and small laptops): Hero. */
 @media (max-width: 850px) {
   body.index-page .hero h1,
   body.jobs-page .hero h1,
@@ -1470,12 +1700,21 @@ body.about-page .about-hero-text {
    ========================================================= */
 
 /* The form only groups the buttons for sending; display: contents keeps the menu layout unchanged. */
+
+/* =====================================================================
+   4. DISPLAY SETTINGS (GEAR MENU)  (continued)
+   The gear button and the panel with language, dark mode and text size.
+   VI: Nút bánh răng và bảng cài đặt hiển thị.
+   ===================================================================== */
+
 #setting-container .settings-form {
   display: contents;
 }
 
 /* ---- Panel ---- */
 /* Panel colours are variables so dark mode only swaps the values (see the end of this block). */
+
+/* Display settings panel. */
 .site-header #setting-container .settings-dropdown {
   --set-bg: #ffffff;
   --set-ink: #111418;
@@ -1493,6 +1732,8 @@ body.about-page .about-hero-text {
 }
 
 /* Small arrow that points at the gear. */
+
+/* Display settings panel — decorative ::before/::after layer. */
 .site-header #setting-container .settings-dropdown::before {
   content: "";
   position: absolute;
@@ -1507,6 +1748,8 @@ body.about-page .about-hero-text {
 }
 
 /* Title + "Saved for every page". */
+
+/* Settings head. */
 .site-header #setting-container .settings-head {
   margin-bottom: 0.9rem;
 
@@ -1524,6 +1767,8 @@ body.about-page .about-hero-text {
 }
 
 /* Each group: no fieldset border, a thin line above, small uppercase legend. */
+
+/* Settings group. */
 .site-header #setting-container .settings-group {
   display: block;          /* the older menu styles made these fieldsets grids */
   min-width: 0;
@@ -1555,6 +1800,8 @@ body.about-page .about-hero-text {
 }
 
 /* ---- Language: two-way segmented control ---- */
+
+/* Pref segment. */
 .site-header #setting-container .pref-segment {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -1564,6 +1811,7 @@ body.about-page .about-hero-text {
   background: var(--set-soft);
 }
 
+/* Pref segment button. */
 .site-header #setting-container .pref-segment-btn {
   display: flex;
   align-items: center;
@@ -1581,17 +1829,21 @@ body.about-page .about-hero-text {
   transition: background 0.2s ease, color 0.2s ease;
 }
 
+/* Pref segment button — on hover. */
 .site-header #setting-container .pref-segment-btn:hover {
   color: var(--set-ink);
 }
 
 /* Active language: white "card" with the code in red. */
+
+/* Pref segment button. */
 .site-header #setting-container .pref-segment-btn[aria-pressed="true"] {
   background: var(--set-bg);
   color: var(--set-ink);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
 }
 
+/* Pref code. */
 .site-header #setting-container .pref-code {
   padding: 0.1rem 0.3rem;
   border-radius: 5px;
@@ -1600,12 +1852,15 @@ body.about-page .about-hero-text {
   letter-spacing: 0.04em;
 }
 
+/* Pref code. */
 .site-header #setting-container .pref-segment-btn[aria-pressed="true"] .pref-code {
   background: var(--set-red);
   color: #ffffff;
 }
 
 /* ---- Dark mode: icon, label + On/Off, sliding switch ---- */
+
+/* Pref theme. */
 .site-header #setting-container .pref-theme {
   display: grid;
   grid-template-columns: auto 1fr auto;
@@ -1622,6 +1877,7 @@ body.about-page .about-hero-text {
   cursor: pointer;
 }
 
+/* Pref theme icon. */
 .site-header #setting-container .pref-theme-icon {
   display: grid;
   place-items: center;
@@ -1632,6 +1888,7 @@ body.about-page .about-hero-text {
   color: #e0a100;
 }
 
+/* Pref theme text. */
 .site-header #setting-container .pref-theme-text {
   display: flex;
   flex-direction: column;
@@ -1646,6 +1903,8 @@ body.about-page .about-hero-text {
 }
 
 /* Switch track and knob; the knob slides right and the track turns red when dark mode is on. */
+
+/* Pref switch. */
 .site-header #setting-container .pref-switch {
   position: relative;
   width: 2.6rem;
@@ -1655,6 +1914,7 @@ body.about-page .about-hero-text {
   transition: background 0.25s ease;
 }
 
+/* Pref switch knob. */
 .site-header #setting-container .pref-switch-knob {
   position: absolute;
   top: 3px;
@@ -1667,6 +1927,7 @@ body.about-page .about-hero-text {
   transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
+/* Pref theme. */
 .site-header #setting-container .pref-theme[aria-pressed="true"] {
   .pref-switch { background: var(--set-red); }
   .pref-switch-knob { transform: translateX(1.1rem); }
@@ -1674,6 +1935,8 @@ body.about-page .about-hero-text {
 }
 
 /* ---- Text size: five "A" buttons, each a little bigger ---- */
+
+/* Pref sizes. */
 .site-header #setting-container .pref-sizes {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
@@ -1683,6 +1946,7 @@ body.about-page .about-hero-text {
   background: var(--set-soft);
 }
 
+/* Pref size. */
 .site-header #setting-container .pref-size {
   display: grid;
   place-items: center;
@@ -1699,16 +1963,28 @@ body.about-page .about-hero-text {
 }
 
 /* Fixed px sizes so the letters keep their steps whatever text size is chosen. */
+
+/* Pref size super small. */
 .site-header #setting-container .pref-size-super-small { font-size: 11px; }
+
+/* Pref size small. */
 .site-header #setting-container .pref-size-small { font-size: 14px; }
+
+/* Pref size normal. */
 .site-header #setting-container .pref-size-normal { font-size: 17px; }
+
+/* Pref size large. */
 .site-header #setting-container .pref-size-large { font-size: 20px; }
+
+/* Pref size super large. */
 .site-header #setting-container .pref-size-super-large { font-size: 24px; }
 
+/* Pref size — on hover. */
 .site-header #setting-container .pref-size:hover {
   color: var(--set-ink);
 }
 
+/* Pref size. */
 .site-header #setting-container .pref-size[aria-pressed="true"] {
   background: var(--set-red);
   color: #ffffff;
@@ -1716,6 +1992,8 @@ body.about-page .about-hero-text {
 }
 
 /* Name of the current size, under the buttons. */
+
+/* Pref size current. */
 .site-header #setting-container .pref-size-current {
   margin: 0.5rem 0 0;
   color: var(--set-muted);
@@ -1724,12 +2002,16 @@ body.about-page .about-hero-text {
 }
 
 /* Keyboard focus ring for every button in the panel. */
+
+/* Display settings panel — keyboard focus. */
 .site-header #setting-container .settings-dropdown button:focus-visible {
   outline: 2px solid var(--set-red);
   outline-offset: 2px;
 }
 
 /* ---- Dark mode: same panel, dark values ---- */
+
+/* Display settings panel — dark mode. */
 body:has(#dark-toggle:checked) .site-header #setting-container .settings-dropdown {
   --set-bg: #1b1d22;
   --set-ink: #f5f5f5;
@@ -1743,17 +2025,23 @@ body:has(#dark-toggle:checked) .site-header #setting-container .settings-dropdow
 }
 
 /* Switch track while it is off (when it is on it stays red). */
+
+/* Pref switch — dark mode. */
 body:has(#dark-toggle:checked) .site-header #setting-container .pref-theme:not([aria-pressed="true"]) .pref-switch {
   background: #3a3f47;
 }
 
 /* The older dark-mode rule recolours .font-size-options; keep the group lines on the panel colours. */
+
+/* Settings group — dark mode. */
 body:has(#dark-toggle:checked) .site-header #setting-container .settings-group {
   border-top-color: var(--set-line);
 }
 
 /* ---- Phones: the gear sits near the middle of the bar, so a panel hung from it would run off the left edge.
         Centre the panel on the screen instead, just under the top bar, and hide the little arrow. ---- */
+
+/* Screens up to 700px wide (tablets and small laptops): Display settings panel. */
 @media (max-width: 700px) {
   .site-header #setting-container .settings-dropdown {
     position: fixed;

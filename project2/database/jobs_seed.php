@@ -1,5 +1,19 @@
 <?php
-// Jobs database array for the jobs.php with bilingual support for English and Vietnamese. This file is used to seed the MySQL `jobs` table and as a fallback.
+/**
+ * database/jobs_seed.php — the 6 job listings from Project 1, in English ('en') and Vietnamese ('vi').
+ *
+ * Used by:
+ *   - jobs_seed_if_empty() in jobs_helpers.php: fills the MySQL `jobs` table the first time it is empty
+ *   - jobs_fetch_all() / jobs_fetch_filtered(): fallback list when MySQL cannot be reached
+ *   - database/t1_health.sql contains the same rows for the submission
+ * Each job: reference (5 characters, primary key), title, company, place, category, description, reports_to,
+ *   salary (display text + salary_min / salary_max in USD per month; null = negotiable), location_key / job_type_key /
+ *   experience_key (the values the filters on jobs.php use), the three bullet lists, apply_position (the matching
+ *   option in includes/apply_options.php) and sort_order (display order).
+ * Changing a salary or adding a job here? Also update the Job Pulse chart in index.php (see TODO (team) there).
+ *
+ * Generative AI Acknowledgment: These data are converted from the original jobs on our 1st project using GENERATIVE AI.
+ */
 return [
     [
         'reference' => 'DHS02',

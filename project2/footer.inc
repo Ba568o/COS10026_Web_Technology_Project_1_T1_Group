@@ -1,3 +1,10 @@
+<?php
+/**
+ * footer.inc — end of every page: brand block, "back to top" link, contact and GitHub links, copyright,
+ * then closes </body> and </html>. Requirement A1 (shared .inc file) and the rubric's "GitHub link on the home page".
+ * Plain HTML: it uses no PHP variables.
+ */
+?>
 <footer class="site-footer">
       <div class="footer-main">
         <!-- Company branding -->
@@ -44,16 +51,20 @@
             </span>
           </a>
           <span class="footer-separator" aria-hidden="true">·</span>
+          <!-- TODO (team) — KIỂM TRA: tên chủ repo trong 2 link GitHub dưới đây là "Ba568o" (chữ o).
+               Nếu tên tài khoản GitHub thật là "Ba5680" (số 0) thì sửa ở cả 2 link (dòng href).
+               Rubric yêu cầu link GitHub có trên trang chủ: link hỏng = mất điểm Submission Quality. -->
+          <!-- Part 2 runs on PHP + MySQL, which GitHub Pages cannot host, so this links to the project2 source folder. -->
           <a
-            href="https://ba568o.github.io/COS10026_Web_Technology_Project_1_T1_Group/project2/"
-            title="T1 Health & Wellness - GitHub Pages Live Site"
+            href="https://github.com/Ba568o/COS10026_Web_Technology_Project_1_T1_Group/tree/main/project2"
+            title="T1 Health & Wellness - Project 2 source code on GitHub"
             target="_blank"
             rel="noopener noreferrer"
           >
             <i class="fa-brands fa-github" aria-hidden="true"></i>
             <span>
-              <span class="language-en">GitHub Pages Live Site</span>
-              <span class="language-vi">Trang web trực tuyến trên GitHub Pages</span>
+              <span class="language-en">Project 2 on GitHub</span>
+              <span class="language-vi">Project 2 trên GitHub</span>
             </span>
           </a>
           <span class="footer-separator" aria-hidden="true">·</span>
@@ -98,8 +109,8 @@
         </span>
         <span aria-hidden="true">·</span>
         <span>
-          <span class="language-en">GitHub Pages Deployed</span>
-          <span class="language-vi">Đã triển khai trên GitHub Pages</span>
+          <span class="language-en">PHP &amp; MySQL</span>
+          <span class="language-vi">PHP &amp; MySQL</span>
         </span>
       </p>
     </footer>

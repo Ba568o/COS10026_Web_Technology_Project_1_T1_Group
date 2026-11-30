@@ -1,5 +1,10 @@
 <?php
-require_once __DIR__ . '/users.php';
+/**
+ * auth/registration.php — rules and storage for new job seeker accounts (used by signup.php).
+ *   registration_errors()  checks the username and passwords, returns the error messages
+ *   register_applicant()   saves the account with a password hash
+ */
+require_once __DIR__ . '/users.php';   // auth_database() and the users table
 /** Returns the signup error messages, or an empty list when the input is valid. */
 function registration_errors($username, $password, $confirmation): array
 {

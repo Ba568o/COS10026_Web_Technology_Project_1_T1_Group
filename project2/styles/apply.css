@@ -1,12 +1,48 @@
+/* =====================================================================
+   T1 HEALTH & WELLNESS — styles/apply.css
+   Apply page: hero with team animation, guide sidebar, the application form, result messages.
+   Loaded by: apply.php ($pageStylesheet = 'apply.css')
+
+   CONTENTS (in file order) / MỤC LỤC
+     1. Shared helpers
+     2. Hero & team animation
+     3. Layout: guide sidebar + form
+     4. Form sections & fields
+     5. Radio buttons, checkboxes, terms
+     6. Buttons
+     7. Result messages (EOI number / errors)
+     8. Footer overrides
+     9. Dark mode
+     10. Responsive
+
+   How to read this file:
+     - Every block starts with a banner like the one above; "(continued)" means a later part of the same block.
+     - Rules containing body:has(#dark-toggle:checked) are dark mode (gear menu → Dark mode).
+     - @media (max-width: ...) blocks change the layout for tablets and phones.
+     - .language-en / .language-vi spans: CSS shows one language at a time (gear menu → Language).
+   ===================================================================== */
 /* T1 Health & Wellness — APPLY STYLES
    Split from the original combined stylesheet without changing declarations. */
-body.apply-page .container{
+
+/* =====================================================================
+   1. SHARED HELPERS
+   Container width, small labels used across the page.
+   VI: Khung nội dung và nhãn dùng chung.
+   ===================================================================== */
+
+body.apply-page .container {
   max-width: 112rem;
   margin: 0 auto;
   padding: 0 clamp(1.5rem, 5vw, 7.5rem);
 }
 
-body.apply-page .eyebrow{
+/* =====================================================================
+   4. FORM SECTIONS & FIELDS
+   Fieldsets, labels, inputs, help text, placeholders.
+   VI: Các phần và ô nhập của biểu mẫu.
+   ===================================================================== */
+
+body.apply-page .eyebrow {
   margin: 0;
   font-size: 0.75rem;
   font-weight: 700;
@@ -15,30 +51,40 @@ body.apply-page .eyebrow{
   color: #d92f44;
 }
 
-body.apply-page .required{
+/* Required. */
+body.apply-page .required {
   color: #d92f44;
 }
 
-body.apply-page .optional{
+/* Optional. */
+body.apply-page .optional {
   margin-left: 0.1875rem;
   font-size: 0.75rem;
   font-weight: 400;
   color: #5f5f5a;
 }
 
-body.apply-page .hero{
+/* =====================================================================
+   2. HERO & TEAM ANIMATION
+   Top banner and the animated team illustration (pure CSS).
+   VI: Phần đầu trang và hình minh họa động.
+   ===================================================================== */
+
+body.apply-page .hero {
   padding: 4.5rem 0 5rem;
   background: #ecece7;
 }
 
-body.apply-page .hero-layout{
+/* Hero layout. */
+body.apply-page .hero-layout {
   display: grid;
   grid-template-columns: 1fr 21.25rem;
   align-items: center;
   gap: 3rem;
 }
 
-body.apply-page .tag{
+/* Tag. */
+body.apply-page .tag {
   display: inline-block;
   margin: 0 0 1.125rem;
   padding: 0.375rem 0.75rem;
@@ -49,92 +95,123 @@ body.apply-page .tag{
   text-transform: uppercase;
 }
 
-body.apply-page .hero h1{
+/* Hero. */
+body.apply-page .hero h1 {
   margin: 0 0 1.25rem;
   font-size: 4rem;
   line-height: 1.08;
 }
 
-body.apply-page .hero-text{
+/* Hero text. */
+body.apply-page .hero-text {
   max-width: 32.5rem;
   margin: 0 0 2rem;
   color: #5f5f5a;
   font-size: 1.125rem;
 }
 
-body.apply-page .team-note{
+/* Team note. */
+body.apply-page .team-note {
   padding: 2.25rem;
   border-radius: 0.375rem;
   background: #000000;
   color: #ffffff;
 }
 
-body.apply-page .team-logo{
+/* Team logo. */
+body.apply-page .team-logo {
   display: block;
   height: 2.5rem;
   width: auto;
 }
 
-body.apply-page .team-note p{
+/* Team note. */
+body.apply-page .team-note p {
   margin: 1.75rem 0 0.625rem;
   font-size: 1.75rem;
   font-weight: 700;
   line-height: 1.2;
 }
 
-body.apply-page .team-note strong{
+/* Team note. */
+body.apply-page .team-note strong {
   color: #ef4f5d;
 }
 
-body.apply-page .team-caption{
+/* Team caption. */
+body.apply-page .team-caption {
   font-size: 0.9375rem;
   color: #bdbdbd;
 }
 
-body.apply-page .application-section{
+/* =====================================================================
+   3. LAYOUT — GUIDE SIDEBAR + FORM
+   Application steps on the left, the form on the right.
+   VI: Bố cục hướng dẫn bên trái, biểu mẫu bên phải.
+   ===================================================================== */
+
+body.apply-page .application-section {
   padding: 4rem 0 6rem;
   background: #ffffff;
 }
 
-body.apply-page .application-layout{
+/* =====================================================================
+   4. FORM SECTIONS & FIELDS  (continued)
+   Fieldsets, labels, inputs, help text, placeholders.
+   VI: Các phần và ô nhập của biểu mẫu.
+   ===================================================================== */
+
+body.apply-page .application-layout {
   display: grid;
   grid-template-columns: 17.5rem 1fr;   /* fixed sidebar, form takes the rest */
   align-items: start;
   gap: 3.5rem;
 }
 
-body.apply-page .sidebar-content{
+/* Sidebar content. */
+body.apply-page .sidebar-content {
   position: sticky;      /* stays visible while scrolling the long form */
   top: 1.5rem;
   padding-top: 1.75rem;     /* lines up with the heading inside the form card */
 }
 
-body.apply-page .application-sidebar h2{
+/* =====================================================================
+   3. LAYOUT — GUIDE SIDEBAR + FORM  (continued)
+   Application steps on the left, the form on the right.
+   VI: Bố cục hướng dẫn bên trái, biểu mẫu bên phải.
+   ===================================================================== */
+
+body.apply-page .application-sidebar h2 {
   margin: 0.625rem 0 0.75rem;
   font-size: 1.5rem;
   line-height: 1.25;
 }
 
-body.apply-page .sidebar-description{
+/* Sidebar description. */
+body.apply-page .sidebar-description {
   margin: 0;
   color: #5f5f5a;
 }
 
-body.apply-page .section-nav{
+/* Section navigation. */
+body.apply-page .section-nav {
   margin: 1.75rem 0;
 }
 
-body.apply-page .section-nav ol{
+/* Section navigation. */
+body.apply-page .section-nav ol {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-body.apply-page .section-nav li + li{
+/* Section navigation. */
+body.apply-page .section-nav li + li {
   border-top: 1px solid #dcdcd5;
 }
 
-body.apply-page .section-nav a{
+/* Section navigation. */
+body.apply-page .section-nav a {
   display: flex;
   align-items: baseline;              /* number sits on the same baseline as the title */
   gap: 0.875rem;
@@ -142,11 +219,13 @@ body.apply-page .section-nav a{
   text-decoration: none;
 }
 
-body.apply-page .section-nav a:hover .step-text{
+/* Step text — on hover. */
+body.apply-page .section-nav a:hover .step-text {
   color: #d92f44;
 }
 
-body.apply-page .step-number{
+/* Step number. */
+body.apply-page .step-number {
   flex: 0 0 1.75rem;                     /* same width for every number */
   font-size: 0.875rem;
   font-weight: 700;
@@ -154,30 +233,35 @@ body.apply-page .step-number{
   color: #d92f44;
 }
 
-body.apply-page .step-text{
+/* Step text. */
+body.apply-page .step-text {
   font-size: 1rem;
   font-weight: 700;
   line-height: 1.5;
 }
 
-body.apply-page .section-nav small{
+/* Section navigation. */
+body.apply-page .section-nav small {
   display: block;
   font-size: 0.875rem;
   font-weight: 400;
   color: #5f5f5a;
 }
 
-body.apply-page .sidebar-help{
+/* Sidebar help. */
+body.apply-page .sidebar-help {
   margin: 0;
   font-size: 0.9375rem;
   color: #5f5f5a;
 }
 
-body.apply-page .sidebar-help a{
+/* Sidebar help. */
+body.apply-page .sidebar-help a {
   color: #d92f44;
 }
 
-body.apply-page .application-card{
+/* Application card. */
+body.apply-page .application-card {
   min-width: 0;                       /* lets the card shrink inside the grid */
   border: 1px solid #dcdcd5;
   border-radius: 0.375rem;
@@ -185,7 +269,13 @@ body.apply-page .application-card{
   box-shadow: 0 6px 24px rgba(0, 0, 0, 0.06);
 }
 
-body.apply-page .form-heading{
+/* =====================================================================
+   4. FORM SECTIONS & FIELDS  (continued)
+   Fieldsets, labels, inputs, help text, placeholders.
+   VI: Các phần và ô nhập của biểu mẫu.
+   ===================================================================== */
+
+body.apply-page .form-heading {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;           /* bottom edges line up */
@@ -194,22 +284,26 @@ body.apply-page .form-heading{
   border-bottom: 1px solid #dcdcd5;
 }
 
-body.apply-page .form-heading h2{
+/* Form heading. */
+body.apply-page .form-heading h2 {
   margin: 0.375rem 0 0;
   font-size: 1.625rem;
 }
 
-body.apply-page .required-note{
+/* Required note. */
+body.apply-page .required-note {
   margin: 0;
   font-size: 0.875rem;
   color: #5f5f5a;
 }
 
-body.apply-page .apply-form{
+/* Apply form. */
+body.apply-page .apply-form {
   padding: 2rem 2.25rem 0.75rem;
 }
 
-body.apply-page .form-section{
+/* Form section. */
+body.apply-page .form-section {
   min-width: 0;
   margin: 0 0 2rem;
   padding: 0 0 2rem;
@@ -218,12 +312,14 @@ body.apply-page .form-section{
   scroll-margin-top: 1.5rem;           /* keeps a gap when jumping from the sidebar */
 }
 
-body.apply-page .form-section:last-child{
+/* Form section. */
+body.apply-page .form-section:last-child {
   margin-bottom: 0;
   border-bottom: 0;
 }
 
-body.apply-page .form-section legend{
+/* Form section. */
+body.apply-page .form-section legend {
   display: flex;
   align-items: center;     /* number badge and title centred on one line */
   width: 100%;
@@ -232,7 +328,8 @@ body.apply-page .form-section legend{
   font-weight: 700;
 }
 
-body.apply-page .section-number{
+/* Section number. */
+body.apply-page .section-number {
   flex: 0 0 1.875rem;
   height: 1.875rem;
   margin-right: 0.75rem;
@@ -244,18 +341,21 @@ body.apply-page .section-number{
   text-align: center;
 }
 
-body.apply-page .section-description{
+/* Section description. */
+body.apply-page .section-description {
   margin: 0.625rem 0 1.5rem;
   font-size: 0.9375rem;
   color: #5f5f5a;
 }
 
-body.apply-page .form-row{
+/* Form row. */
+body.apply-page .form-row {
   display: flex;
   gap: 1.5rem;
 }
 
-body.apply-page .form-group{
+/* Form group. */
+body.apply-page .form-group {
   display: flex;
   flex: 1;
   flex-direction: column;
@@ -263,18 +363,26 @@ body.apply-page .form-group{
   margin-bottom: 1.375rem;
 }
 
-body.apply-page .form-section > .form-row:last-child .form-group, body.apply-page .form-section > .form-group:last-child{
+/* Form group. */
+body.apply-page .form-section > .form-row:last-child .form-group, body.apply-page .form-section > .form-group:last-child {
   margin-bottom: 0;
 }
 
-body.apply-page .form-group > label, body.apply-page .field-label{
+/* Form group. */
+body.apply-page .form-group > label, body.apply-page .field-label {
   display: block;
   margin-bottom: 0.5rem;
   font-size: 0.9375rem;
   font-weight: 700;
 }
 
-body.apply-page .form-group input:not([type="radio"]):not([type="checkbox"]), body.apply-page .form-group select, body.apply-page .form-group textarea{
+/* =====================================================================
+   5. RADIO BUTTONS, CHECKBOXES & TERMS
+   Gender radios, skill checkboxes, terms agreement.
+   VI: Nút chọn, ô tích và điều khoản.
+   ===================================================================== */
+
+body.apply-page .form-group input:not([type="radio"]):not([type="checkbox"]), body.apply-page .form-group select, body.apply-page .form-group textarea {
   width: 100%;
   min-height: 3rem;
   padding: 0.75rem 0.875rem;
@@ -286,43 +394,71 @@ body.apply-page .form-group input:not([type="radio"]):not([type="checkbox"]), bo
   font-size: 1rem;
 }
 
-body.apply-page .form-group textarea{
+/* =====================================================================
+   4. FORM SECTIONS & FIELDS  (continued)
+   Fieldsets, labels, inputs, help text, placeholders.
+   VI: Các phần và ô nhập của biểu mẫu.
+   ===================================================================== */
+
+body.apply-page .form-group textarea {
   min-height: 7.8125rem;
   resize: vertical;
 }
 
-body.apply-page ::placeholder{
+/* ::placeholder. */
+body.apply-page ::placeholder {
   color: #5f5f5a;
   opacity: 1;
 }
 
-body.apply-page .form-group input:focus, body.apply-page .form-group select:focus, body.apply-page .form-group textarea:focus{
+/* Form group — keyboard focus. */
+body.apply-page .form-group input:focus, body.apply-page .form-group select:focus, body.apply-page .form-group textarea:focus {
   outline: 0;
   border-color: #111111;
   background: #ffffff;
   box-shadow: 0 0 0 3px #ecece7;
 }
 
-body.apply-page .form-group input:user-invalid, body.apply-page .form-group select:user-invalid{
+/* Form group. */
+body.apply-page .form-group input:user-invalid, body.apply-page .form-group select:user-invalid {
   border-color: #d92f44;
 }
 
-body.apply-page .form-help{
+/* Form help. */
+body.apply-page .form-help {
   margin-top: 0.375rem;
   font-size: 0.875rem;
   text-align: right;
   color: #5f5f5a;
 }
 
-body.apply-page .file-note{
+/* =====================================================================
+   6. BUTTONS
+   Submit and Reset buttons, the CV file button.
+   VI: Các nút bấm.
+   ===================================================================== */
+
+body.apply-page .file-note {
   text-align: left;
 }
 
-body.apply-page .form-group input[type="file"]{
+/* =====================================================================
+   4. FORM SECTIONS & FIELDS  (continued)
+   Fieldsets, labels, inputs, help text, placeholders.
+   VI: Các phần và ô nhập của biểu mẫu.
+   ===================================================================== */
+
+body.apply-page .form-group input[type="file"] {
   cursor: pointer;
 }
 
-body.apply-page .form-group input[type="file"]::file-selector-button{
+/* =====================================================================
+   6. BUTTONS  (continued)
+   Submit and Reset buttons, the CV file button.
+   VI: Các nút bấm.
+   ===================================================================== */
+
+body.apply-page .form-group input[type="file"]::file-selector-button {
   margin-right: 0.875rem;
   padding: 0.4rem 0.875rem;
   border: 0;
@@ -335,11 +471,18 @@ body.apply-page .form-group input[type="file"]::file-selector-button{
   cursor: pointer;
 }
 
-body.apply-page .form-group input[type="file"]::file-selector-button:hover{
+/* Form group — on hover. */
+body.apply-page .form-group input[type="file"]::file-selector-button:hover {
   background: #000000;
 }
 
-body.apply-page .radio-group{
+/* =====================================================================
+   5. RADIO BUTTONS, CHECKBOXES & TERMS  (continued)
+   Gender radios, skill checkboxes, terms agreement.
+   VI: Nút chọn, ô tích và điều khoản.
+   ===================================================================== */
+
+body.apply-page .radio-group {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -347,7 +490,8 @@ body.apply-page .radio-group{
   min-height: 3rem;      /* same height as a text box, so the row lines up */
 }
 
-body.apply-page .radio-label{
+/* Radio label. */
+body.apply-page .radio-label {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -355,7 +499,8 @@ body.apply-page .radio-label{
   cursor: pointer;
 }
 
-body.apply-page input[type="radio"], body.apply-page input[type="checkbox"]{
+/* Input. */
+body.apply-page input[type="radio"], body.apply-page input[type="checkbox"] {
   width: 1rem;
   height: 1rem;
   margin: 0;
@@ -364,13 +509,15 @@ body.apply-page input[type="radio"], body.apply-page input[type="checkbox"]{
   cursor: pointer;
 }
 
-body.apply-page .checkbox-group{
+/* Checkbox group. */
+body.apply-page .checkbox-group {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5625rem;
 }
 
-body.apply-page .checkbox-label{
+/* Checkbox label. */
+body.apply-page .checkbox-label {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
@@ -381,34 +528,40 @@ body.apply-page .checkbox-label{
   cursor: pointer;
 }
 
-body.apply-page .checkbox-group .checkbox-label:hover{
+/* Checkbox label — on hover. */
+body.apply-page .checkbox-group .checkbox-label:hover {
   border-color: #ef4f5d;
 }
 
-body.apply-page .checkbox-group .checkbox-label:has(input:checked){
+/* Checkbox label — when its checkbox/radio is ticked (CSS-only toggle). */
+body.apply-page .checkbox-group .checkbox-label:has(input:checked) {
   border-color: #ef4f5d;
   background: #fdecee;
 }
 
-body.apply-page .acknowledgement{
+/* Acknowledgement. */
+body.apply-page .acknowledgement {
   margin-bottom: 1.5rem;
   padding: 1.125rem 1.375rem;
   border-left: 0.1875rem solid #ef4f5d;
   background: #ecece7;
 }
 
-body.apply-page .acknowledgement h3{
+/* Acknowledgement. */
+body.apply-page .acknowledgement h3 {
   margin: 0 0 0.375rem;
   font-size: 0.9375rem;
 }
 
-body.apply-page .acknowledgement p{
+/* Acknowledgement. */
+body.apply-page .acknowledgement p {
   margin: 0;
   font-size: 0.9375rem;
   color: #5f5f5a;
 }
 
-body.apply-page .form-group .terms-label{
+/* Terms label. */
+body.apply-page .form-group .terms-label {
   display: flex;
   align-items: flex-start;
   gap: 0.625rem;
@@ -418,15 +571,23 @@ body.apply-page .form-group .terms-label{
   font-weight: 400;
 }
 
-body.apply-page .terms-label input{
+/* Terms label. */
+body.apply-page .terms-label input {
   margin-top: 0.1875rem;
 }
 
-body.apply-page .terms-label a{
+/* Terms label. */
+body.apply-page .terms-label a {
   color: #d92f44;
 }
 
-body.apply-page .form-buttons{
+/* =====================================================================
+   4. FORM SECTIONS & FIELDS  (continued)
+   Fieldsets, labels, inputs, help text, placeholders.
+   VI: Các phần và ô nhập của biểu mẫu.
+   ===================================================================== */
+
+body.apply-page .form-buttons {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -436,7 +597,13 @@ body.apply-page .form-buttons{
   border-top: 1px solid #dcdcd5;
 }
 
-body.apply-page .btn{
+/* =====================================================================
+   6. BUTTONS  (continued)
+   Submit and Reset buttons, the CV file button.
+   VI: Các nút bấm.
+   ===================================================================== */
+
+body.apply-page .btn {
   display: inline-block;
   min-height: 2.875rem;
   padding: 0.8125rem 1.625rem;
@@ -449,27 +616,37 @@ body.apply-page .btn{
   cursor: pointer;
 }
 
-body.apply-page .btn-submit{
+/* Button submit. */
+body.apply-page .btn-submit {
   border: 1px solid #ef4f5d;
   background: #ef4f5d;
   color: #ffffff;
 }
 
-body.apply-page .btn-submit:hover{
+/* Button submit — on hover. */
+body.apply-page .btn-submit:hover {
   border-color: #000000;
   background: #000000;
 }
 
-body.apply-page .btn-reset{
+/* Button reset. */
+body.apply-page .btn-reset {
   border: 1px solid #dcdcd5;
   background: #ffffff;
   color: #5f5f5a;
 }
 
-body.apply-page .btn-reset:hover{
+/* Button reset — on hover. */
+body.apply-page .btn-reset:hover {
   border-color: #111111;
   color: #111111;
 }
+
+/* =====================================================================
+   1. SHARED HELPERS  (continued)
+   Container width, small labels used across the page.
+   VI: Khung nội dung và nhãn dùng chung.
+   ===================================================================== */
 
 @media (max-width: 900px) {
 body.apply-page .container{
@@ -520,6 +697,12 @@ body.apply-page .step-text{
   }
 }
 
+/* =====================================================================
+   2. HERO & TEAM ANIMATION  (continued)
+   Top banner and the animated team illustration (pure CSS).
+   VI: Phần đầu trang và hình minh họa động.
+   ===================================================================== */
+
 @media (max-width: 600px) {
 body.apply-page .hero{
     padding: 2.5rem 0 3rem;
@@ -560,65 +743,88 @@ body.apply-page .btn{
   }
 }
 
-body.apply-page.apply-page:has(#dark-toggle:checked){
+/* =====================================================================
+   9. DARK MODE
+   Same layout, dark colours (gear menu → Dark mode).
+   VI: Chế độ tối.
+   ===================================================================== */
+
+body.apply-page.apply-page:has(#dark-toggle:checked) {
   background: #111111;
   color: #f5f5f5;
 }
 
-body.apply-page.apply-page:has(#dark-toggle:checked) .hero, body.apply-page.apply-page:has(#dark-toggle:checked) .application-section{
+/* Hero — dark mode. */
+body.apply-page.apply-page:has(#dark-toggle:checked) .hero, body.apply-page.apply-page:has(#dark-toggle:checked) .application-section {
   background: #111111;
 }
 
-body.apply-page.apply-page:has(#dark-toggle:checked) .hero h1, body.apply-page.apply-page:has(#dark-toggle:checked) .application-sidebar h2, body.apply-page.apply-page:has(#dark-toggle:checked) .form-heading h2, body.apply-page.apply-page:has(#dark-toggle:checked) .form-section legend{
+/* Hero — dark mode. */
+body.apply-page.apply-page:has(#dark-toggle:checked) .hero h1, body.apply-page.apply-page:has(#dark-toggle:checked) .application-sidebar h2, body.apply-page.apply-page:has(#dark-toggle:checked) .form-heading h2, body.apply-page.apply-page:has(#dark-toggle:checked) .form-section legend {
   color: #f5f5f5;
 }
 
-body.apply-page.apply-page:has(#dark-toggle:checked) .hero-text, body.apply-page.apply-page:has(#dark-toggle:checked) .sidebar-description, body.apply-page.apply-page:has(#dark-toggle:checked) .section-description, body.apply-page.apply-page:has(#dark-toggle:checked) .section-nav small, body.apply-page.apply-page:has(#dark-toggle:checked) .sidebar-help, body.apply-page.apply-page:has(#dark-toggle:checked) .required-note, body.apply-page.apply-page:has(#dark-toggle:checked) .form-help, body.apply-page.apply-page:has(#dark-toggle:checked) .acknowledgement p{
+/* Hero text — dark mode. */
+body.apply-page.apply-page:has(#dark-toggle:checked) .hero-text, body.apply-page.apply-page:has(#dark-toggle:checked) .sidebar-description, body.apply-page.apply-page:has(#dark-toggle:checked) .section-description, body.apply-page.apply-page:has(#dark-toggle:checked) .section-nav small, body.apply-page.apply-page:has(#dark-toggle:checked) .sidebar-help, body.apply-page.apply-page:has(#dark-toggle:checked) .required-note, body.apply-page.apply-page:has(#dark-toggle:checked) .form-help, body.apply-page.apply-page:has(#dark-toggle:checked) .acknowledgement p {
   color: #dddddd;
 }
 
-body.apply-page.apply-page:has(#dark-toggle:checked) .team-note{
+/* Team note — dark mode. */
+body.apply-page.apply-page:has(#dark-toggle:checked) .team-note {
   border: 1px solid #5a1b25;
   background: #1b1b1b;
 }
 
-body.apply-page.apply-page:has(#dark-toggle:checked) .application-card{
+/* Application card — dark mode. */
+body.apply-page.apply-page:has(#dark-toggle:checked) .application-card {
   border-color: #4e4e4e;
   background: #1b1b1b;
   color: #f5f5f5;
 }
 
-body.apply-page.apply-page:has(#dark-toggle:checked) .form-heading, body.apply-page.apply-page:has(#dark-toggle:checked) .form-section, body.apply-page.apply-page:has(#dark-toggle:checked) .section-nav li + li, body.apply-page.apply-page:has(#dark-toggle:checked) .form-buttons{
+/* Form heading — dark mode. */
+body.apply-page.apply-page:has(#dark-toggle:checked) .form-heading, body.apply-page.apply-page:has(#dark-toggle:checked) .form-section, body.apply-page.apply-page:has(#dark-toggle:checked) .section-nav li + li, body.apply-page.apply-page:has(#dark-toggle:checked) .form-buttons {
   border-color: #4e4e4e;
 }
 
-body.apply-page.apply-page:has(#dark-toggle:checked) .form-group input:not([type="radio"]):not([type="checkbox"]), body.apply-page.apply-page:has(#dark-toggle:checked) .form-group select, body.apply-page.apply-page:has(#dark-toggle:checked) .form-group textarea{
+/* Form group — dark mode. */
+body.apply-page.apply-page:has(#dark-toggle:checked) .form-group input:not([type="radio"]):not([type="checkbox"]), body.apply-page.apply-page:has(#dark-toggle:checked) .form-group select, body.apply-page.apply-page:has(#dark-toggle:checked) .form-group textarea {
   border-color: #4e4e4e;
   background: #111111;
   color: #f5f5f5;
 }
 
-body.apply-page.apply-page:has(#dark-toggle:checked) .checkbox-label{
+/* Checkbox label — dark mode. */
+body.apply-page.apply-page:has(#dark-toggle:checked) .checkbox-label {
   border-color: #4e4e4e;
 }
 
-body.apply-page.apply-page:has(#dark-toggle:checked) .acknowledgement{
+/* Acknowledgement — dark mode. */
+body.apply-page.apply-page:has(#dark-toggle:checked) .acknowledgement {
   background: #111111;
 }
 
-body.apply-page.apply-page:has(#dark-toggle:checked) .btn-reset{
+/* Button reset — dark mode. */
+body.apply-page.apply-page:has(#dark-toggle:checked) .btn-reset {
   border-color: #4e4e4e;
   background: #1b1b1b;
   color: #dddddd;
 }
 
+/* Visitors who ask for less motion: animations and transitions are turned off. / Giảm chuyển động. */
 @media (prefers-reduced-motion: reduce) {
 html:has(body.apply-page.apply-page){
     scroll-behavior: auto;
   }
 }
 
-body.apply-page .site-footer{
+/* =====================================================================
+   8. FOOTER OVERRIDES
+   Footer adjustments on this page.
+   VI: Chỉnh footer cho trang Apply.
+   ===================================================================== */
+
+body.apply-page .site-footer {
   box-sizing: border-box;
   width: 100%;
   min-height: 0;
@@ -628,7 +834,8 @@ body.apply-page .site-footer{
   color: #f5f5f5;
 }
 
-body.apply-page .footer-main{
+/* Footer main. */
+body.apply-page .footer-main {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
@@ -637,7 +844,8 @@ body.apply-page .footer-main{
   border-bottom: 1px solid #343538;
 }
 
-body.apply-page .footer-brand{
+/* Footer brand. */
+body.apply-page .footer-brand {
   display: inline-flex;
   align-items: center;
   gap: 1rem;
@@ -645,37 +853,43 @@ body.apply-page .footer-brand{
   text-decoration: none;
 }
 
-body.apply-page .footer-logo{
+/* Footer logo. */
+body.apply-page .footer-logo {
   display: block;
   width: 5.25rem;
   height: auto;
   object-fit: contain;
 }
 
-body.apply-page .footer-brand-text{
+/* Footer brand text. */
+body.apply-page .footer-brand-text {
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
 }
 
-body.apply-page .footer-brand-text strong{
+/* Footer brand text. */
+body.apply-page .footer-brand-text strong {
   font-size: 2rem;
   line-height: 1;
 }
 
-body.apply-page .footer-brand-text span{
+/* Footer brand text. */
+body.apply-page .footer-brand-text span {
   font-size: 1rem;
   letter-spacing: 0.08em;
 }
 
-body.apply-page .footer-heading{
+/* Footer heading. */
+body.apply-page .footer-heading {
   margin: 1.5rem 0 0.45rem;
   color: #ffffff;
   font-size: clamp(1.4rem, 2vw, 1.85rem);
   line-height: 1.3;
 }
 
-body.apply-page .footer-description{
+/* Footer description. */
+body.apply-page .footer-description {
   max-width: 58rem;
   margin: 0;
   color: #bfc3cb;
@@ -683,7 +897,8 @@ body.apply-page .footer-description{
   line-height: 1.5;
 }
 
-body.apply-page .footer-back-to-top{
+/* Footer back to top. */
+body.apply-page .footer-back-to-top {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -702,21 +917,25 @@ body.apply-page .footer-back-to-top{
   transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
-body.apply-page .footer-back-to-top i{
+/* Footer back to top. */
+body.apply-page .footer-back-to-top i {
   color: #f04459;
   transition: transform 0.2s ease;
 }
 
-body.apply-page .footer-back-to-top:hover, body.apply-page .footer-back-to-top:focus-visible{
+/* Footer back to top — hover and keyboard focus. */
+body.apply-page .footer-back-to-top:hover, body.apply-page .footer-back-to-top:focus-visible {
   border-color: #f04459;
   background: #1b1c1e;
 }
 
-body.apply-page .footer-back-to-top:hover i{
+/* Footer back to top — on hover. */
+body.apply-page .footer-back-to-top:hover i {
   transform: translateY(-3px);
 }
 
-body.apply-page .footer-bottom{
+/* Footer bottom. */
+body.apply-page .footer-bottom {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -724,7 +943,8 @@ body.apply-page .footer-bottom{
   padding-top: 1.35rem;
 }
 
-body.apply-page .footer-copy{
+/* Footer copy. */
+body.apply-page .footer-copy {
   flex: 1 1 40%;
   margin: 0;
   color: #aeb4bf;
@@ -732,7 +952,8 @@ body.apply-page .footer-copy{
   line-height: 1.5;
 }
 
-body.apply-page .footer-links{
+/* Footer links. */
+body.apply-page .footer-links {
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -741,7 +962,8 @@ body.apply-page .footer-links{
   gap: 0.75rem;
 }
 
-body.apply-page .footer-links a{
+/* Footer links. */
+body.apply-page .footer-links a {
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
@@ -751,22 +973,26 @@ body.apply-page .footer-links a{
   transition: color 0.2s ease;
 }
 
-body.apply-page .footer-links a i{
+/* Footer links. */
+body.apply-page .footer-links a i {
   color: #f04459;
   font-size: 1rem;
 }
 
-body.apply-page .footer-links a:hover, body.apply-page .footer-links a:focus-visible{
+/* Footer links — hover and keyboard focus. */
+body.apply-page .footer-links a:hover, body.apply-page .footer-links a:focus-visible {
   color: #ff6879;
   text-decoration: underline;
   text-underline-offset: 0.25rem;
 }
 
-body.apply-page .footer-separator{
+/* Footer separator. */
+body.apply-page .footer-separator {
   color: #858991;
 }
 
-body.apply-page .footer-status{
+/* Footer status. */
+body.apply-page .footer-status {
   display: flex;
   align-items: center;
   justify-content: flex-end;
@@ -778,11 +1004,13 @@ body.apply-page .footer-status{
   line-height: 1.6;
 }
 
-body.apply-page .footer-brand:focus-visible, body.apply-page .footer-back-to-top:focus-visible, body.apply-page .footer-links a:focus-visible{
+/* Footer brand — keyboard focus. */
+body.apply-page .footer-brand:focus-visible, body.apply-page .footer-back-to-top:focus-visible, body.apply-page .footer-links a:focus-visible {
   outline: 2px solid #ff6879;
   outline-offset: 4px;
 }
 
+/* Screens up to 900px wide (tablets and small laptops): Site footer, Footer main, Footer bottom, Footer copy, Footer links …. */
 @media (max-width: 900px) {
 body.apply-page .site-footer{
     padding: 2.5rem 5% 1.25rem;
@@ -806,6 +1034,7 @@ body.apply-page .footer-status{
   }
 }
 
+/* Screens up to 600px wide (phones): Site footer, Footer main, Footer logo, Footer brand, Footer brand text …. */
 @media (max-width: 600px) {
 body.apply-page .site-footer{
     min-height: auto;
@@ -852,35 +1081,47 @@ body.apply-page .footer-status{
   }
 }
 
+/* Visitors who ask for less motion: animations and transitions are turned off. / Giảm chuyển động. */
 @media (prefers-reduced-motion: reduce) {
 body.apply-page .footer-back-to-top, body.apply-page .footer-back-to-top i, body.apply-page .footer-links a{
     transition: none;
   }
 }
 
-body.apply-page .site-footer hr, body.apply-page .site-footer .footer-bottom::before, body.apply-page .site-footer .footer-copy::before{
+/* Site footer — decorative ::before/::after layer. */
+body.apply-page .site-footer hr, body.apply-page .site-footer .footer-bottom::before, body.apply-page .site-footer .footer-copy::before {
   display: none;
 }
 
-body.apply-page .site-footer .footer-bottom{
+/* Footer bottom. */
+body.apply-page .site-footer .footer-bottom {
   border-top: none;
 }
 
-body.apply-page .site-footer .footer-copy{
+/* Footer copy. */
+body.apply-page .site-footer .footer-copy {
   border-top: none;
 }
 
-body.apply-page .footer-links a:hover span, body.apply-page .footer-links a:focus-visible span{
+/* Footer links — hover and keyboard focus. */
+body.apply-page .footer-links a:hover span, body.apply-page .footer-links a:focus-visible span {
   color: #ff6879;
   text-decoration: underline;
   text-underline-offset: 0.25rem;
 }
 
-body.apply-page .footer-links a:hover, body.apply-page .footer-links a:focus-visible{
+/* Footer links — hover and keyboard focus. */
+body.apply-page .footer-links a:hover, body.apply-page .footer-links a:focus-visible {
   text-decoration: none;
 }
 
-body.apply-page .apply-team-animation{
+/* =====================================================================
+   2. HERO & TEAM ANIMATION  (continued)
+   Top banner and the animated team illustration (pure CSS).
+   VI: Phần đầu trang và hình minh họa động.
+   ===================================================================== */
+
+body.apply-page .apply-team-animation {
   position: relative;
   isolation: isolate;
   width: 100%;
@@ -892,7 +1133,8 @@ body.apply-page .apply-team-animation{
   animation: apply-page-team-scene-enter 0.9s ease-out both;
 }
 
-body.apply-page .team-orbit{
+/* Team orbit (decorative animation part). */
+body.apply-page .team-orbit {
   position: absolute;
   z-index: -1;
   border: 1px solid rgba(239, 79, 93, 0.28);
@@ -900,13 +1142,15 @@ body.apply-page .team-orbit{
   pointer-events: none;
 }
 
-body.apply-page .team-orbit-one{
+/* Team orbit one (decorative animation part). */
+body.apply-page .team-orbit-one {
   width: 19rem;
   height: 19rem;
   animation: apply-page-team-orbit-rotate 24s linear infinite;
 }
 
-body.apply-page .team-orbit-two{
+/* Team orbit two (decorative animation part). */
+body.apply-page .team-orbit-two {
   width: 15.5rem;
   height: 15.5rem;
   border-color: rgba(17, 17, 17, 0.12);
@@ -914,7 +1158,8 @@ body.apply-page .team-orbit-two{
   animation: apply-page-team-orbit-rotate 32s linear infinite reverse;
 }
 
-body.apply-page .team-member{
+/* Team member. */
+body.apply-page .team-member {
   position: absolute;
   bottom: 5.5rem;
   display: flex;
@@ -924,7 +1169,8 @@ body.apply-page .team-member{
   animation: apply-page-team-member-float 3.8s ease-in-out infinite;
 }
 
-body.apply-page .member-head{
+/* Member head. */
+body.apply-page .member-head {
   display: block;
   width: 2.15rem;
   height: 2.15rem;
@@ -934,7 +1180,8 @@ body.apply-page .member-head{
   box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
 }
 
-body.apply-page .member-body{
+/* Member. */
+body.apply-page .member-body {
   display: block;
   width: 3.5rem;
   height: 4.25rem;
@@ -944,50 +1191,59 @@ body.apply-page .member-body{
   box-shadow: 0 5px 14px rgba(0, 0, 0, 0.12);
 }
 
-body.apply-page .team-member-one{
+/* Team member one. */
+body.apply-page .team-member-one {
   left: 1.8rem;
   z-index: 1;
   animation-delay: -0.5s;
 }
 
-body.apply-page .team-member-one .member-body{
+/* Member. */
+body.apply-page .team-member-one .member-body {
   background: #ef4f5d;
 }
 
-body.apply-page .team-member-two{
+/* Team member two. */
+body.apply-page .team-member-two {
   left: 50%;
   z-index: 2;
   transform: translateX(-50%);
   animation-delay: -1.7s;
 }
 
-body.apply-page .team-member-two .member-head{
+/* Member head. */
+body.apply-page .team-member-two .member-head {
   width: 2.35rem;
   height: 2.35rem;
   background: #d69b78;
 }
 
-body.apply-page .team-member-two .member-body{
+/* Member. */
+body.apply-page .team-member-two .member-body {
   width: 4rem;
   height: 5rem;
   background: #252525;
 }
 
-body.apply-page .team-member-three{
+/* Team member three. */
+body.apply-page .team-member-three {
   right: 1.8rem;
   z-index: 1;
   animation-delay: -2.7s;
 }
 
-body.apply-page .team-member-three .member-head{
+/* Member head. */
+body.apply-page .team-member-three .member-head {
   background: #f0c7a8;
 }
 
-body.apply-page .team-member-three .member-body{
+/* Member. */
+body.apply-page .team-member-three .member-body {
   background: #d8a7a0;
 }
 
-body.apply-page .team-message-card{
+/* Team message card. */
+body.apply-page .team-message-card {
   position: relative;
   z-index: 3;
   width: 17.25rem;
@@ -1002,31 +1258,36 @@ body.apply-page .team-message-card{
   animation: apply-page-team-card-float 5s ease-in-out infinite;
 }
 
-body.apply-page .team-message-card .team-logo{
+/* Team logo. */
+body.apply-page .team-message-card .team-logo {
   height: 1.8rem;
   max-width: 5rem;
   object-fit: contain;
 }
 
-body.apply-page .team-message-card p{
+/* Team message card. */
+body.apply-page .team-message-card p {
   margin: 1rem 0 0.55rem;
   font-size: 1.35rem;
   font-weight: 700;
   line-height: 1.2;
 }
 
-body.apply-page .team-message-card strong{
+/* Team message card. */
+body.apply-page .team-message-card strong {
   color: #ff6879;
 }
 
-body.apply-page .team-message-card .team-caption{
+/* Team caption. */
+body.apply-page .team-message-card .team-caption {
   display: block;
   color: #c5c5c5;
   font-size: 0.8rem;
   line-height: 1.4;
 }
 
-body.apply-page .team-floating-note{
+/* Team floating note. */
+body.apply-page .team-floating-note {
   position: absolute;
   z-index: 4;
   display: grid;
@@ -1042,19 +1303,22 @@ body.apply-page .team-floating-note{
   animation: apply-page-team-note-float 4s ease-in-out infinite;
 }
 
-body.apply-page .team-note-one{
+/* Team note one. */
+body.apply-page .team-note-one {
   top: 3.1rem;
   right: 0.3rem;
 }
 
-body.apply-page .team-note-two{
+/* Team note two. */
+body.apply-page .team-note-two {
   top: 7.2rem;
   left: 0.1rem;
   color: #252525;
   animation-delay: -2s;
 }
 
-body.apply-page .team-spark{
+/* Team spark (decorative animation part). */
+body.apply-page .team-spark {
   position: absolute;
   z-index: 2;
   width: 0.45rem;
@@ -1065,12 +1329,14 @@ body.apply-page .team-spark{
   animation: apply-page-team-spark-pulse 2.2s ease-in-out infinite;
 }
 
-body.apply-page .team-spark-one{
+/* Team spark one (decorative animation part). */
+body.apply-page .team-spark-one {
   top: 2.7rem;
   left: 4.1rem;
 }
 
-body.apply-page .team-spark-two{
+/* Team spark two (decorative animation part). */
+body.apply-page .team-spark-two {
   right: 2.8rem;
   bottom: 5.1rem;
   width: 0.35rem;
@@ -1078,7 +1344,8 @@ body.apply-page .team-spark-two{
   animation-delay: -0.7s;
 }
 
-body.apply-page .team-spark-three{
+/* Team spark three (decorative animation part). */
+body.apply-page .team-spark-three {
   top: 10.5rem;
   right: 0.8rem;
   width: 0.25rem;
@@ -1086,6 +1353,7 @@ body.apply-page .team-spark-three{
   animation-delay: -1.4s;
 }
 
+/* Screens up to 900px wide (tablets and small laptops): Apply team animation (decorative animation part). */
 @media (max-width: 900px) {
 body.apply-page .apply-team-animation{
     max-width: 24rem;
@@ -1093,6 +1361,7 @@ body.apply-page .apply-team-animation{
   }
 }
 
+/* Screens up to 600px wide (phones): Apply team animation (decorative animation part), Team orbit one (decorative animation part), Team orbit two (decorative animation part), Team member, Team member one …. */
 @media (max-width: 600px) {
 body.apply-page .apply-team-animation{
     max-width: 21.25rem;
@@ -1127,24 +1396,38 @@ body.apply-page .team-note-two{
   }
 }
 
-body.apply-page.apply-page:has(#dark-toggle:checked) .team-message-card{
+/* =====================================================================
+   9. DARK MODE  (continued)
+   Same layout, dark colours (gear menu → Dark mode).
+   VI: Chế độ tối.
+   ===================================================================== */
+
+body.apply-page.apply-page:has(#dark-toggle:checked) .team-message-card {
   border-color: #5a1b25;
   background: #1b1b1b;
 }
 
-body.apply-page.apply-page:has(#dark-toggle:checked) .team-floating-note{
+/* Team floating note — dark mode. */
+body.apply-page.apply-page:has(#dark-toggle:checked) .team-floating-note {
   border-color: #5a1b25;
   background: #242424;
   color: #ff6879;
 }
 
+/* Visitors who ask for less motion: animations and transitions are turned off. / Giảm chuyển động. */
 @media (prefers-reduced-motion: reduce) {
 body.apply-page .apply-team-animation, body.apply-page .team-orbit, body.apply-page .team-member, body.apply-page .team-message-card, body.apply-page .team-floating-note, body.apply-page .team-spark{
     animation: none;
   }
 }
 
-body.apply-page #main-content .hero > .container.hero-layout{
+/* =====================================================================
+   2. HERO & TEAM ANIMATION  (continued)
+   Top banner and the animated team illustration (pure CSS).
+   VI: Phần đầu trang và hình minh họa động.
+   ===================================================================== */
+
+body.apply-page #main-content .hero > .container.hero-layout {
     box-sizing: border-box;
     width: 90%;
     max-width: 1800px;
@@ -1157,12 +1440,14 @@ body.apply-page #main-content .hero > .container.hero-layout{
     gap: clamp(2rem, 5vw, 5rem);
 }
 
-body.apply-page #main-content .hero > .container.hero-layout > .hero-content{
+/* Hero content. */
+body.apply-page #main-content .hero > .container.hero-layout > .hero-content {
     min-width: 0;
     max-width: 45rem;
 }
 
-body.apply-page #main-content .hero > .container.hero-layout > .apply-team-animation{
+/* Apply team animation (decorative animation part). */
+body.apply-page #main-content .hero > .container.hero-layout > .apply-team-animation {
     box-sizing: border-box;
     width: 100%;
     max-width: 38rem;
@@ -1170,6 +1455,7 @@ body.apply-page #main-content .hero > .container.hero-layout > .apply-team-anima
     margin: 0;
 }
 
+/* Screens up to 900px wide (tablets and small laptops): Hero layout, Apply team animation (decorative animation part). */
 @media (max-width: 900px) {
 body.apply-page #main-content .hero > .container.hero-layout{
         width: 92%;
@@ -1181,6 +1467,7 @@ body.apply-page #main-content .hero > .container.hero-layout > .apply-team-anima
     }
 }
 
+/* Screens up to 700px wide (tablets and small laptops): Hero layout, Apply team animation (decorative animation part). */
 @media (max-width: 700px) {
 body.apply-page #main-content .hero > .container.hero-layout{
         width: 90%;
@@ -1195,18 +1482,26 @@ body.apply-page #main-content .hero > .container.hero-layout > .apply-team-anima
     }
 }
 
-body.apply-page .placeholder-field{
+/* =====================================================================
+   4. FORM SECTIONS & FIELDS  (continued)
+   Fieldsets, labels, inputs, help text, placeholders.
+   VI: Các phần và ô nhập của biểu mẫu.
+   ===================================================================== */
+
+body.apply-page .placeholder-field {
   position: relative;
   display: block;
   width: 100%;
 }
 
-body.apply-page .placeholder-field > input, body.apply-page .placeholder-field > textarea{
+/* Placeholder field. */
+body.apply-page .placeholder-field > input, body.apply-page .placeholder-field > textarea {
   display: block;
   width: 100%;
 }
 
-body.apply-page .placeholder-field .input-placeholder{
+/* Input placeholder. */
+body.apply-page .placeholder-field .input-placeholder {
   position: absolute;
   top: 0.75rem;
   left: 0.875rem;
@@ -1222,17 +1517,31 @@ body.apply-page .placeholder-field .input-placeholder{
   pointer-events: none;
 }
 
-body.apply-page .placeholder-field textarea ~ .input-placeholder{
+/* Input placeholder. */
+body.apply-page .placeholder-field textarea ~ .input-placeholder {
   top: 0.75rem;
 }
 
-body.apply-page .placeholder-field > input:focus ~ .input-placeholder, body.apply-page .placeholder-field > textarea:focus ~ .input-placeholder, body.apply-page .placeholder-field > input:not(:placeholder-shown) ~ .input-placeholder, body.apply-page .placeholder-field > textarea:not(:placeholder-shown) ~ .input-placeholder{
+/* Input placeholder — keyboard focus. */
+body.apply-page .placeholder-field > input:focus ~ .input-placeholder, body.apply-page .placeholder-field > textarea:focus ~ .input-placeholder, body.apply-page .placeholder-field > input:not(:placeholder-shown) ~ .input-placeholder, body.apply-page .placeholder-field > textarea:not(:placeholder-shown) ~ .input-placeholder {
   display: none !important;
 }
 
-body.apply-page.apply-page:has(#dark-toggle:checked) .placeholder-field .input-placeholder{
+/* =====================================================================
+   9. DARK MODE  (continued)
+   Same layout, dark colours (gear menu → Dark mode).
+   VI: Chế độ tối.
+   ===================================================================== */
+
+body.apply-page.apply-page:has(#dark-toggle:checked) .placeholder-field .input-placeholder {
   color: #a8a8a8;
 }
+
+/* =====================================================================
+   4. FORM SECTIONS & FIELDS  (continued)
+   Fieldsets, labels, inputs, help text, placeholders.
+   VI: Các phần và ô nhập của biểu mẫu.
+   ===================================================================== */
 
 @media (max-width: 600px) {
 body.apply-page .placeholder-field .input-placeholder{
@@ -1241,19 +1550,37 @@ body.apply-page .placeholder-field .input-placeholder{
   }
 }
 
-body.apply-page .file-input-wrap{
+/* =====================================================================
+   6. BUTTONS  (continued)
+   Submit and Reset buttons, the CV file button.
+   VI: Các nút bấm.
+   ===================================================================== */
+
+body.apply-page .file-input-wrap {
   position: relative;
   display: block;
   width: 100%;
 }
 
-body.apply-page .form-group input[type="file"]{
+/* =====================================================================
+   4. FORM SECTIONS & FIELDS  (continued)
+   Fieldsets, labels, inputs, help text, placeholders.
+   VI: Các phần và ô nhập của biểu mẫu.
+   ===================================================================== */
+
+body.apply-page .form-group input[type="file"] {
   display: block;
   width: 100%;
   cursor: pointer;
 }
 
-body.apply-page .form-group input[type="file"]::file-selector-button{
+/* =====================================================================
+   6. BUTTONS  (continued)
+   Submit and Reset buttons, the CV file button.
+   VI: Các nút bấm.
+   ===================================================================== */
+
+body.apply-page .form-group input[type="file"]::file-selector-button {
   margin-right: 0.875rem;
   padding: 0.4rem 0.875rem;
   border: 0;
@@ -1268,7 +1595,8 @@ body.apply-page .form-group input[type="file"]::file-selector-button{
   cursor: pointer;
 }
 
-body.apply-page .file-button-label{
+/* File button label. */
+body.apply-page .file-button-label {
   position: absolute;
   top: 50%;
   left: 0.875rem;
@@ -1289,9 +1617,16 @@ body.apply-page .file-button-label{
   transform: translateY(-50%);
 }
 
-body.apply-page .file-input-wrap:hover .file-button-label{
+/* File button label — on hover. */
+body.apply-page .file-input-wrap:hover .file-button-label {
   background: #000000;
 }
+
+/* =====================================================================
+   4. FORM SECTIONS & FIELDS  (continued)
+   Fieldsets, labels, inputs, help text, placeholders.
+   VI: Các phần và ô nhập của biểu mẫu.
+   ===================================================================== */
 
 @media (max-width: 700px) {
 body.apply-page .form-row{
@@ -1321,10 +1656,17 @@ body.apply-page .placeholder-field .input-placeholder{
   }
 }
 
+/* =====================================================================
+   6. BUTTONS  (continued)
+   Submit and Reset buttons, the CV file button.
+   VI: Các nút bấm.
+   ===================================================================== */
+
 body.apply-page #main-content .file-input-wrap .file-button-label {
   transition: background-color 0.4s ease, color 0.4s ease;
 }
 
+/* File button label — hover and keyboard focus. */
 body.apply-page #main-content .file-input-wrap:hover .file-button-label,
 body.apply-page #main-content .file-input-wrap:focus-within .file-button-label {
   background: #000000 !important;
@@ -1332,11 +1674,13 @@ body.apply-page #main-content .file-input-wrap:focus-within .file-button-label {
   color: #ffffff;
 }
 
+/* Button submit. */
 body.apply-page #main-content .form-buttons .btn-submit {
   transition: background-color 0.4s ease, border-color 0.4s ease,
               color 0.4s ease, box-shadow 0.4s ease;
 }
 
+/* Button submit — hover and keyboard focus. */
 body.apply-page #main-content .form-buttons .btn-submit:hover,
 body.apply-page #main-content .form-buttons .btn-submit:focus-visible {
   background: #000000 !important;
@@ -1345,12 +1689,20 @@ body.apply-page #main-content .form-buttons .btn-submit:focus-visible {
   color: #ffffff !important;
 }
 
-
 /* FINAL HERO MATCH — keep Apply typography aligned with the reference */
+
+/* =====================================================================
+   2. HERO & TEAM ANIMATION  (continued)
+   Top banner and the animated team illustration (pure CSS).
+   VI: Phần đầu trang và hình minh họa động.
+   ===================================================================== */
+
 body.apply-page #main-content .hero h1 {
   font-size: clamp(3.25rem, 4.2vw, 4.5rem);
   line-height: 1.12;
 }
+
+/* Tag. */
 body.apply-page #main-content .hero .tag {
   display: inline-block;
   width: fit-content;
@@ -1360,39 +1712,67 @@ body.apply-page #main-content .hero .tag {
   font-size: .875rem;
   line-height: 1.2;
 }
+
+/* Screens up to 800px wide (tablets and small laptops): Hero. */
 @media (max-width: 800px) {
   body.apply-page #main-content .hero h1 { font-size: clamp(2.5rem, 8vw, 3.5rem); }
 }
 
-
-
 /* FINAL PAGE COMPOSITION — APPLY (reference screenshot) */
+
+/* Hero. */
 body.apply-page #main-content > .hero {
   min-height: 36.5rem; padding: 4.5rem 0 5rem;
   display: flex; align-items: center; background: #ecece7;
 }
+
+/* Hero layout. */
 body.apply-page #main-content > .hero > .container.hero-layout {
   width: 89%; max-width: 112rem; margin: 0 auto; padding: 0;
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(18rem, .8fr);
   align-items: center; gap: clamp(2rem, 5vw, 5rem);
 }
+
+/* Tag. */
 body.apply-page #main-content > .hero .tag {
   display: inline-block; width: fit-content; margin: 0 0 1.25rem;
   padding: .55rem .85rem; background: #d92f44; color: #fff;
   font-size: .82rem; font-weight: 700;
 }
+
+/* Hero. */
 body.apply-page #main-content > .hero h1 {
   margin: 0 0 1.35rem; color: #151515;
   font-size: clamp(3.6rem, 4.2vw, 4.8rem); line-height: 1.08;
   letter-spacing: -.035em;
 }
+
+/* Hero text. */
 body.apply-page #main-content > .hero .hero-text {
   max-width: 35rem; margin: 0 0 2.2rem; color: #5f5f5a;
   font-size: 1.22rem; line-height: 1.65;
 }
+
+/* =====================================================================
+   9. DARK MODE  (continued)
+   Same layout, dark colours (gear menu → Dark mode).
+   VI: Chế độ tối.
+   ===================================================================== */
+
 body.apply-page:has(#dark-toggle:checked) #main-content > .hero { background: #111; }
+
+/* Hero — dark mode. */
 body.apply-page:has(#dark-toggle:checked) #main-content > .hero h1 { color: #f5f5f5; }
+
+/* Hero text — dark mode. */
 body.apply-page:has(#dark-toggle:checked) #main-content > .hero .hero-text { color: #ddd; }
+
+/* =====================================================================
+   2. HERO & TEAM ANIMATION  (continued)
+   Top banner and the animated team illustration (pure CSS).
+   VI: Phần đầu trang và hình minh họa động.
+   ===================================================================== */
+
 @media (max-width: 850px) {
   body.apply-page #main-content > .hero { min-height: auto; padding: 4rem 0; }
   body.apply-page #main-content > .hero > .container.hero-layout { grid-template-columns: 1fr; }
@@ -1403,6 +1783,8 @@ body.apply-page:has(#dark-toggle:checked) #main-content > .hero .hero-text { col
    The team illustration already has its own orbit/member/card
    animations; this only staggers the text entrance.
    ========================================================= */
+
+/* Tag — shared by several elements. */
 body.apply-page #main-content > .hero .hero-content > .tag,
 body.apply-page #main-content > .hero .hero-content > h1,
 body.apply-page #main-content > .hero .hero-content > .hero-text,
@@ -1410,14 +1792,26 @@ body.apply-page #main-content > .hero .hero-content > .btn-submit {
   opacity: 0;
   animation: apply-hero-copy-enter 0.75s cubic-bezier(.2,.7,.2,1) forwards;
 }
+
+/* Tag. */
 body.apply-page #main-content > .hero .hero-content > .tag { animation-delay: .08s; }
+
+/* Hero content. */
 body.apply-page #main-content > .hero .hero-content > h1 { animation-delay: .2s; }
+
+/* Hero text. */
 body.apply-page #main-content > .hero .hero-content > .hero-text { animation-delay: .34s; }
+
+/* Button submit. */
 body.apply-page #main-content > .hero .hero-content > .btn-submit { animation-delay: .48s; }
+
+/* Animation "apply-hero-copy-enter" (used with the animation property above/below). */
 @keyframes apply-hero-copy-enter {
   from { opacity: 0; transform: translateY(22px); }
   to { opacity: 1; transform: translateY(0); }
 }
+
+/* Visitors who ask for less motion: animations and transitions are turned off. / Giảm chuyển động. */
 @media (prefers-reduced-motion: reduce) {
   body.apply-page #main-content > .hero .hero-content > .tag,
   body.apply-page #main-content > .hero .hero-content > h1,
@@ -1429,8 +1823,6 @@ body.apply-page #main-content > .hero .hero-content > .btn-submit { animation-de
   }
 }
 
-
-
 /* =========================================================
    T1 SHARED HERO TYPOGRAPHY — FINAL OVERRIDE
    All four pages use the same family, size, weight, spacing
@@ -1438,6 +1830,7 @@ body.apply-page #main-content > .hero .hero-content > .btn-submit { animation-de
    page stylesheet so older declarations cannot override it.
    ========================================================= */
 
+/* Hero content. */
 body.apply-page #main-content > .hero .hero-content > h1 {
   font-family: Arial, Helvetica, sans-serif;
   font-size: clamp(3.6rem, 4.2vw, 4.8rem);
@@ -1445,18 +1838,28 @@ body.apply-page #main-content > .hero .hero-content > h1 {
   line-height: 1.08;
   letter-spacing: -0.035em;
 }
+
+/* Hero text. */
 body.apply-page #main-content > .hero .hero-content > .hero-text {
   font-family: Arial, Helvetica, sans-serif;
   font-size: 1.22rem;
   font-weight: 400;
   line-height: 1.65;
 }
+
+/* Screens up to 850px wide (tablets and small laptops): Hero content. */
 @media (max-width: 850px) {
   body.apply-page #main-content > .hero .hero-content > h1 {
     font-size: clamp(2.5rem, 8vw, 3.5rem);
     line-height: 1.08;
   }
 }
+
+/* =====================================================================
+   7. RESULT MESSAGES
+   Green box with the EOI number, red box with the errors from process_eoi.php.
+   VI: Thông báo kết quả nộp đơn.
+   ===================================================================== */
 
 .application-feedback {
   margin: 2rem auto;
@@ -1466,22 +1869,33 @@ body.apply-page #main-content > .hero .hero-content > .hero-text {
   background: #f4faf6;
   color: #17392c;
 }
+
+/* Application feedback. */
 .application-feedback ul { padding-left: 1.5rem; }
+
+/* Application feedback. */
 .application-feedback li { margin: .5rem 0; }
 
+/* Confirm layout. */
 body.apply-page .confirm-layout {
   padding-top: 2.5rem;
   padding-bottom: 4rem;
 }
+
+/* Match jobs. */
 body.apply-page .match-jobs h2 {
   margin: 0.4rem 0 0.75rem;
   font-size: 2rem;
 }
+
+/* Match intro. */
 body.apply-page .match-intro {
   max-width: 42rem;
   margin: 0 0 1.25rem;
   color: #5f5f5a;
 }
+
+/* Match filters. */
 body.apply-page .match-filters {
   display: flex;
   flex-wrap: wrap;
@@ -1489,11 +1903,15 @@ body.apply-page .match-filters {
   align-items: end;
   margin: 0 0 1.25rem;
 }
+
+/* Match filters. */
 body.apply-page .match-filters label {
   display: grid;
   gap: 0.35rem;
   font-weight: 700;
 }
+
+/* Match filters. */
 body.apply-page .match-filters input,
 body.apply-page .match-filters select {
   min-width: 14rem;
@@ -1504,26 +1922,36 @@ body.apply-page .match-filters select {
   color: #111111;
   font: inherit;
 }
+
+/* Match list. */
 body.apply-page .match-list {
   margin: 0;
   padding: 0;
   list-style: none;
 }
+
+/* Match card. */
 body.apply-page .match-card {
   margin: 0 0 1rem;
   padding: 1.25rem 1.5rem;
   border: 1px solid #dcdcd5;
   background: #ffffff;
 }
+
+/* Match card. */
 body.apply-page .match-card h3 {
   margin: 0.2rem 0 0.35rem;
   font-size: 1.35rem;
 }
+
+/* Match reference. */
 body.apply-page .match-ref,
 body.apply-page .match-meta {
   margin: 0;
   color: #5f5f5a;
 }
+
+/* Match applied. */
 body.apply-page .match-applied {
   margin-left: 0.5rem;
   padding: 0.15rem 0.45rem;
@@ -1532,6 +1960,8 @@ body.apply-page .match-applied {
   font-size: 0.75rem;
   font-weight: 700;
 }
+
+/* Match skills. */
 body.apply-page .match-skills {
   display: flex;
   flex-wrap: wrap;
@@ -1540,6 +1970,8 @@ body.apply-page .match-skills {
   padding: 0;
   list-style: none;
 }
+
+/* Match skills. */
 body.apply-page .match-skills li {
   padding: 0.2rem 0.55rem;
   background: #fdecee;
@@ -1547,6 +1979,8 @@ body.apply-page .match-skills li {
   font-size: 0.85rem;
   font-weight: 700;
 }
+
+/* Match pages. */
 body.apply-page .match-pages {
   display: flex;
   flex-wrap: wrap;
@@ -1554,29 +1988,64 @@ body.apply-page .match-pages {
   align-items: center;
   margin-top: 0.5rem;
 }
+
+/* Match pages. */
 body.apply-page .match-pages a {
   color: #d92f44;
   font-weight: 700;
 }
+
+/* =====================================================================
+   9. DARK MODE  (continued)
+   Same layout, dark colours (gear menu → Dark mode).
+   VI: Chế độ tối.
+   ===================================================================== */
+
 body:has(#dark-toggle:checked).apply-page .match-intro,
 body:has(#dark-toggle:checked).apply-page .match-ref,
 body:has(#dark-toggle:checked).apply-page .match-meta {
   color: #c8c8c2;
 }
+
+/* Match card — dark mode. */
 body:has(#dark-toggle:checked).apply-page .match-card {
   border-color: #4e4e4e;
   background: #1b1b1b;
   color: #f5f5f5;
 }
+
+/* Match filters — dark mode. */
 body:has(#dark-toggle:checked).apply-page .match-filters input,
 body:has(#dark-toggle:checked).apply-page .match-filters select {
   border-color: #4e4e4e;
   background: #111111;
   color: #f5f5f5;
 }
+
+/* =====================================================================
+   7. RESULT MESSAGES  (continued)
+   Green box with the EOI number, red box with the errors from process_eoi.php.
+   VI: Thông báo kết quả nộp đơn.
+   ===================================================================== */
+
 .apply-result { margin: 0 0 1.25rem; padding: 1rem 1.1rem; border-radius: .375rem; }
+
+/* Apply result. */
 .apply-result p { margin: .25rem 0; }
+
+/* Apply result. */
 .apply-result.ok { background: #f3f7f3; border-left: 4px solid #2f7d4a; }
+
+/* Bad. */
 .apply-result.bad { background: #fff0f1; border-left: 4px solid #d92f44; color: #821b2a; }
+
+/* =====================================================================
+   9. DARK MODE  (continued)
+   Same layout, dark colours (gear menu → Dark mode).
+   VI: Chế độ tối.
+   ===================================================================== */
+
 body:has(#dark-toggle:checked).apply-page .apply-result.ok { background: #16301f; color: #d7f0df; }
+
+/* Bad — dark mode. */
 body:has(#dark-toggle:checked).apply-page .apply-result.bad { background: #3a151b; color: #ffd5db; }

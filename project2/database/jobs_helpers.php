@@ -37,7 +37,7 @@ function jobs_ensure_table(PDO $db): void
         $extraSql .= ",\n        $col $def";
     }
 
-    // Keep the original 7 columns from job_matches.php so skill matching keeps working.
+    // The first 7 columns are the original jobs table; older databases are upgraded below with ALTER TABLE.
     // Avoid separate CREATE INDEX statements because the local t1_local user only has PRIMARY KEY / ALTER privileges.
     $db->exec("CREATE TABLE IF NOT EXISTS jobs (
         reference CHAR(5) NOT NULL PRIMARY KEY,
@@ -124,6 +124,36 @@ function jobs_seed_if_empty(PDO $db): void
     // );
 }
 
+// Reshapes one flat MySQL `jobs` row into the nested bilingual structure expected by templates.
+function jobs_row_to_array(array $row): array
+{
+    $decode = static fn(?string $json): array =>
+        (is_array($d = json_decode($json ?? '', true)) ? $d : []) + ['en' => [], 'vi' => []];
+
+    return [
+        'reference' => $row['reference'],
+        'title' => ['en' => $row['title_en'], 'vi' => $row['title_vi']],
+        'company' => ['en' => $row['company_en'], 'vi' => $row['company_vi']],
+        'category_heading' => ['en' => (string) $row['category_en'], 'vi' => (string) $row['category_vi']],
+        'description' => ['en' => (string) $row['description_en'], 'vi' => (string) $row['description_vi']],
+        'reports_to' => ['en' => (string) $row['reports_to_en'], 'vi' => (string) $row['reports_to_vi']],
+        'salary_display' => ['en' => (string) $row['salary_display_en'], 'vi' => (string) $row['salary_display_vi']],
+        'salary_min' => $row['salary_min'] === null ? null : (int) $row['salary_min'],
+        'salary_max' => $row['salary_max'] === null ? null : (int) $row['salary_max'],
+        'location_key' => (string) $row['location_key'],
+        'location_display' => ['en' => $row['place_en'], 'vi' => $row['place_vi']],
+        'job_type_key' => (string) $row['job_type_key'],
+        'experience_key' => (string) $row['experience_key'],
+        'experience_years' => (int) $row['experience_years'],
+        'experience_display' => ['en' => (string) $row['experience_en'], 'vi' => (string) $row['experience_vi']],
+        'responsibilities' => $decode($row['responsibilities_json']),
+        'requirements' => $decode($row['requirements_json']),
+        'benefits' => $decode($row['benefits_json']),
+        'apply_position' => (string) $row['apply_position'],
+        'sort_order' => (int) $row['sort_order'],
+    ];
+}
+
 // Loads all job listings ordered for display, falling back to jobs_seed.php if MySQL fails.
 function jobs_fetch_all(): array
 {
@@ -138,41 +168,119 @@ function jobs_fetch_all(): array
             return require __DIR__ . '/jobs_seed.php';
         }
 
-        // Decode JSON list columns safely and guarantee both 'en' and 'vi' keys exist.
-        $decode = static fn(?string $json): array =>
-            (is_array($d = json_decode($json ?? '', true)) ? $d : []) + ['en' => [], 'vi' => []];
-
-        // Reshape flat MySQL columns back into the nested bilingual structure expected by templates.
-        $jobs = [];
-        foreach ($rows as $row) {
-            $jobs[] = [
-                'reference' => $row['reference'],
-                'title' => ['en' => $row['title_en'], 'vi' => $row['title_vi']],
-                'company' => ['en' => $row['company_en'], 'vi' => $row['company_vi']],
-                'category_heading' => ['en' => (string) $row['category_en'], 'vi' => (string) $row['category_vi']],
-                'description' => ['en' => (string) $row['description_en'], 'vi' => (string) $row['description_vi']],
-                'reports_to' => ['en' => (string) $row['reports_to_en'], 'vi' => (string) $row['reports_to_vi']],
-                'salary_display' => ['en' => (string) $row['salary_display_en'], 'vi' => (string) $row['salary_display_vi']],
-                'salary_min' => $row['salary_min'] === null ? null : (int) $row['salary_min'],
-                'salary_max' => $row['salary_max'] === null ? null : (int) $row['salary_max'],
-                'location_key' => (string) $row['location_key'],
-                'location_display' => ['en' => $row['place_en'], 'vi' => $row['place_vi']],
-                'job_type_key' => (string) $row['job_type_key'],
-                'experience_key' => (string) $row['experience_key'],
-                'experience_years' => (int) $row['experience_years'],
-                'experience_display' => ['en' => (string) $row['experience_en'], 'vi' => (string) $row['experience_vi']],
-                'responsibilities' => $decode($row['responsibilities_json']),
-                'requirements' => $decode($row['requirements_json']),
-                'benefits' => $decode($row['benefits_json']),
-                'apply_position' => (string) $row['apply_position'],
-                'sort_order' => (int) $row['sort_order'],
-            ];
-        }
-        return $jobs;
+        return array_map('jobs_row_to_array', $rows);
     } catch (Throwable $e) {
         // Log the error for debugging, but keep the Jobs and Apply pages working using the local seed array.
         error_log('jobs_fetch_all: ' . $e->getMessage());
         return require __DIR__ . '/jobs_seed.php';
+    }
+}
+
+// Fetches job listings filtered by salary, experience, location, and job type via SQL prepared statement.
+// Falls back to in-memory filtering over jobs_seed.php only when MySQL is unavailable.
+function jobs_fetch_filtered(
+    string $salary = 'all',
+    ?int $customMin = null,
+    ?int $customMax = null,
+    string $experience = 'all',
+    string $location = 'all',
+    string $jobType = 'all'
+): array {
+    // Normalize inverted custom bounds once for both SQL and fallback paths.
+    if ($salary === 'other' && $customMin !== null && $customMax !== null && $customMin > $customMax) {
+        [$customMin, $customMax] = [$customMax, $customMin];
+    }
+
+    try {
+        $db = database_connection();
+        jobs_ensure_table($db);
+        jobs_seed_if_empty($db);
+
+        $conditions = [];
+        $params = [];
+
+        if ($experience !== 'all') {
+            $conditions[] = 'experience_key = ?';
+            $params[] = $experience;
+        }
+        if ($location !== 'all') {
+            $conditions[] = 'location_key = ?';
+            $params[] = $location;
+        }
+        if ($jobType !== 'all') {
+            $conditions[] = 'job_type_key = ?';
+            $params[] = $jobType;
+        }
+
+        if ($salary === 'negotiable') {
+            $conditions[] = '(salary_min IS NULL OR salary_max IS NULL)';
+        } elseif ($salary !== 'all') {
+            // Keep null-bound negotiable roles out of numeric USD buckets.
+            $conditions[] = 'salary_min IS NOT NULL AND salary_max IS NOT NULL';
+            if ($salary === 'under-1200') {
+                $conditions[] = 'salary_min < ?';
+                $params[] = 1200;
+            } elseif ($salary === '400-800') {
+                $conditions[] = 'salary_max >= ? AND salary_min <= ?';
+                $params[] = 400;
+                $params[] = 800;
+            } elseif ($salary === '800-1200') {
+                $conditions[] = 'salary_max >= ? AND salary_min < ?';
+                $params[] = 800;
+                $params[] = 1200;
+            } elseif ($salary === '1200-2000') {
+                $conditions[] = 'salary_max >= ? AND salary_min <= ?';
+                $params[] = 1200;
+                $params[] = 2000;
+            } elseif ($salary === 'over-2000') {
+                $conditions[] = 'salary_max > ?';
+                $params[] = 2000;
+            } elseif ($salary === 'other') {
+                if ($customMin !== null) {
+                    $conditions[] = 'salary_max >= ?';
+                    $params[] = $customMin;
+                }
+                if ($customMax !== null) {
+                    $conditions[] = 'salary_min <= ?';
+                    $params[] = $customMax;
+                }
+            } else {
+                return [];
+            }
+        }
+
+        $sql = 'SELECT * FROM jobs';
+        if ($conditions !== []) {
+            $sql .= ' WHERE ' . implode(' AND ', $conditions);
+        }
+        $sql .= ' ORDER BY sort_order ASC, reference ASC';
+
+        $stmt = $db->prepare($sql);
+        $stmt->execute($params);
+        $rows = $stmt->fetchAll(PDO::FETCH_ASSOC);
+
+        // Return [] directly when zero rows match the filters; never fall back to all seed jobs here.
+        return array_map('jobs_row_to_array', $rows);
+    } catch (Throwable $e) {
+        error_log('jobs_fetch_filtered: ' . $e->getMessage());
+        $seedJobs = require __DIR__ . '/jobs_seed.php';
+        return array_values(array_filter($seedJobs, static function (array $job) use (
+            $salary, $customMin, $customMax, $experience, $location, $jobType
+        ): bool {
+            if (!jobs_matches_salary($job, $salary, $customMin, $customMax)) {
+                return false;
+            }
+            if ($experience !== 'all' && ($job['experience_key'] ?? '') !== $experience) {
+                return false;
+            }
+            if ($location !== 'all' && ($job['location_key'] ?? '') !== $location) {
+                return false;
+            }
+            if ($jobType !== 'all' && ($job['job_type_key'] ?? '') !== $jobType) {
+                return false;
+            }
+            return true;
+        }));
     }
 }
 

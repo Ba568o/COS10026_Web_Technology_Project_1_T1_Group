@@ -1,4 +1,17 @@
 <?php
+/**
+ * auth/session.php — session, sign-in checks, CSRF tokens and HTML escaping. Loaded by almost every page.
+ *
+ *   auth_start()          start the PHP session once (HttpOnly, SameSite=Lax cookie)
+ *   auth_csrf_*()         one random token per session for forms that change data (manage.php)
+ *   auth_escape()         make any text safe to print in HTML
+ *   auth_language_pair()  print an "English / Tiếng Việt" message as two language spans
+ *   auth_logged_in()      true while someone is signed in (signed out after 30 minutes without activity)
+ *   auth_require_login()  send visitors who are not signed in to login.php
+ *   auth_require_hr()     allow only HR accounts that still exist in hr_users
+ * Session keys used: user_id, username, role ('applicant' | 'manager'), last_active, auth_version, return_to, csrf_token.
+ */
+
 /** Starts the session once, with a cookie the browser script cannot read. */
 function auth_start(): void
 {
@@ -9,6 +22,32 @@ function auth_start(): void
     session_set_cookie_params(['httponly'=>true, 'secure'=>!empty($_SERVER['HTTPS']) && $_SERVER['HTTPS'] !== 'off', 'samesite'=>'Lax']);
     session_start();
 }
+/**
+ * CSRF protection for forms that change data (manage.php delete / status).
+ * Each session gets one random token; every such form sends it back in a hidden field,
+ * and the POST is refused when it does not match. A page on another website cannot know the token.
+ */
+function auth_csrf_token(): string
+{
+    if (empty($_SESSION['csrf_token']) || !is_string($_SESSION['csrf_token'])) {
+        $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+    }
+    return $_SESSION['csrf_token'];
+}
+
+/** Hidden input that carries the token; print it inside every POST form that changes data. */
+function auth_csrf_field(): string
+{
+    return '<input type="hidden" name="csrf_token" value="' . auth_csrf_token() . '">';
+}
+
+/** True when the posted token matches this session's token (hash_equals avoids timing leaks). */
+function auth_csrf_valid(): bool
+{
+    $sent = $_POST['csrf_token'] ?? '';
+    return is_string($sent) && !empty($_SESSION['csrf_token']) && hash_equals($_SESSION['csrf_token'], $sent);
+}
+
 /** Encodes text so it is safe to print inside HTML. */
 function auth_escape(string $value): string
 {

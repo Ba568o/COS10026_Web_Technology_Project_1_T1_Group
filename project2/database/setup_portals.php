@@ -1,9 +1,21 @@
 <?php
-// Run once from CLI: php project2/database/setup_portals.php
+/**
+ * database/setup_portals.php — developer tool: fills an existing t1_health database without importing the SQL file.
+ *
+ * Run once from the repository root:   php project2/database/setup_portals.php
+ * Needs: the t1_health database and the MySQL user from settings.php already exist.
+ * Does (each step is skipped when already done, so running it twice is safe):
+ *   1. creates users / hr_users and the HR accounts (admin/admin + t1healthhr1..5, passwords stored as hashes)
+ *   2. creates eoi and inserts the 16 sample applications from eoi_seed.php
+ *   3. creates jobs and inserts the 6 jobs from jobs_seed.php
+ *   4. creates about and inserts the 4 members from about_seed.php
+ * app_migrations remembers which sample data was already inserted.
+ * The usual way to set up the database is importing database/t1_health.sql (see README.md).
+ */
 // A browser request gets 404 so this script cannot be opened from the website.
 if (PHP_SAPI !== 'cli') { http_response_code(404); exit; }
 require_once __DIR__ . '/../auth/users.php';
-require_once __DIR__ . '/../eoi_helpers.php';
+require_once __DIR__ . '/eoi_helpers.php';
 require_once __DIR__ . '/jobs_helpers.php';
 require_once __DIR__ . '/about_helpers.php';
 $db = auth_database();
@@ -15,6 +27,7 @@ $hrAccounts = [
     't1healthhr4' => 't1healthhr4',
     't1healthhr5' => 't1healthhr5',
 ];
+// Older databases used the short names hr1..hr5: rename those to t1healthhr1..5 instead of adding duplicates.
 $findHr = $db->prepare('SELECT id FROM hr_users WHERE username = ?');
 $insertHr = $db->prepare('INSERT INTO hr_users (username, password_hash) VALUES (?, ?)');
 $renameHr = $db->prepare('UPDATE hr_users SET username = ?, password_hash = ? WHERE username = ?');
@@ -25,6 +38,9 @@ foreach ($hrAccounts as $username => $password) {
     $findHr->execute([$username]);
     if (!$findHr->fetch()) $insertHr->execute([$username, password_hash($password, PASSWORD_DEFAULT)]);
 }
+// Assignment requirement: the HR account admin / admin (stored as a hash like the others).
+$findHr->execute(['admin']);
+if (!$findHr->fetch()) $insertHr->execute(['admin', password_hash('admin', PASSWORD_DEFAULT)]);
 eoi_ensure_table($db);
 // Seed the sample applications once. Running setup again does not add them a second time.
 $db->exec('CREATE TABLE IF NOT EXISTS app_migrations (name VARCHAR(100) PRIMARY KEY)');
@@ -48,10 +64,7 @@ if (!$db->query("SELECT name FROM app_migrations WHERE name='jobs_seed'")->fetch
     jobs_seed_if_empty($db);
     $db->exec("INSERT IGNORE INTO app_migrations (name) VALUES ('jobs_seed')");
 }
+// Team contributions for about.php (inserted only when the about table is empty).
 about_ensure_table($db);
-// Seed the About page contributions once. Running setup again does not insert duplicates.
-if (!$db->query("SELECT name FROM app_migrations WHERE name='about_seed'")->fetch()) {
-    about_seed_defaults($db);
-    $db->exec("INSERT IGNORE INTO app_migrations (name) VALUES ('about_seed')");
-}
+about_seed_if_empty($db);
 echo "Portal accounts and applications ready.\n";

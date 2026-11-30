@@ -1,9 +1,21 @@
 <?php
+/**
+ * login.php — "choose an account type" page: Job seeker (user_login.php) or HR (hr_login.php).
+ * Pages that need a sign-in (manage.php, hr_cv.php) send visitors here.
+ * When someone is already signed in, the card shows their name, a Continue link and a Log out button instead.
+ */
 require_once __DIR__ . '/auth/session.php';
 auth_start();
-$pageTitle = 'Login - T1'; $pageStylesheet = 'login.css'; $bodyClass = 'login-page'; $currentPage = 'login.php';
-include __DIR__ . '/header.inc'; include __DIR__ . '/nav.inc';
+
+// Values read by header.inc and nav.inc.
+$pageTitle = 'Login - T1';
+$pageStylesheet = 'login.css';
+$bodyClass = 'login-page';
+$currentPage = 'login.php';
+include __DIR__ . '/header.inc';
+include __DIR__ . '/nav.inc';
 ?>
+<!-- Left: welcome text. Right: the account chooser card. Layout comes from styles/login.css. -->
 <main id="main-content" class="login-layout">
 <section class="login-intro" aria-labelledby="chooser-heading">
 <p class="login-eyebrow"><span class="language-en">T1 CAREERS</span><span class="language-vi">TUYỂN DỤNG T1</span></p>
@@ -19,6 +31,7 @@ include __DIR__ . '/header.inc'; include __DIR__ . '/nav.inc';
 </section>
 <section class="login-card" aria-labelledby="portal-heading">
 <div class="login-card-top"><span class="login-lock" aria-hidden="true"><i class="fa-solid fa-right-to-bracket"></i></span><span class="language-en">SIGN IN</span><span class="language-vi">ĐĂNG NHẬP</span></div>
+<!-- Already signed in: show who, where to go next, and a Log out button (POST, see logout.php). -->
 <?php if (auth_logged_in()): ?>
 <h2 id="portal-heading"><span class="language-en">You're signed in</span><span class="language-vi">Bạn đang đăng nhập</span></h2>
 <p class="login-user"><?= auth_escape($_SESSION['username']) ?></p>
@@ -26,6 +39,7 @@ include __DIR__ . '/header.inc'; include __DIR__ . '/nav.inc';
 <form action="logout.php" method="post"><button type="submit"><span class="language-en">Log out</span><span class="language-vi">Đăng xuất</span></button></form>
 <?php else: ?>
 <h2 id="portal-heading"><span class="language-en">Choose an account</span><span class="language-vi">Chọn tài khoản</span></h2>
+<!-- Not signed in: one link card per account type. -->
 <div class="portal-choices">
 <a class="portal-choice" href="user_login.php">
 <span class="portal-icon" aria-hidden="true"><i class="fa-solid fa-user"></i></span>

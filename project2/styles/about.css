@@ -1,12 +1,41 @@
+/* =====================================================================
+   T1 HEALTH & WELLNESS — styles/about.css
+   About page: hero with animated hub, section menu, group info, member contributions (from the about table), team photo, fun facts.
+   Loaded by: about.php ($pageStylesheet = 'about.css')
+
+   CONTENTS (in file order) / MỤC LỤC
+     1. Shared overrides
+     2. Hero & animated hub
+     3. Layout: section menu + cards
+     4. Card 01: group information
+     5. Card 02: member contributions
+     6. Cards 03–04: team photo & fun facts
+     7. Dark mode
+     8. Responsive
+
+   How to read this file:
+     - Every block starts with a banner like the one above; "(continued)" means a later part of the same block.
+     - Rules containing body:has(#dark-toggle:checked) are dark mode (gear menu → Dark mode).
+     - @media (max-width: ...) blocks change the layout for tablets and phones.
+     - .language-en / .language-vi spans: CSS shows one language at a time (gear menu → Language).
+   ===================================================================== */
 /* T1 Health & Wellness — ABOUT STYLES
    Split from the original combined stylesheet without changing declarations. */
+
+/* =====================================================================
+   1. SHARED OVERRIDES
+   Small changes to shared parts (skip link, language spans, nav search) for this page.
+   VI: Chỉnh riêng cho trang About.
+   ===================================================================== */
+
 @media (prefers-reduced-motion: reduce) {
 html:has(body.about-page.about-page){
     scroll-behavior: auto;
   }
 }
 
-body.about-page .skip-link:focus{
+/* "Skip to main content" link, visible only when focused with Tab — keyboard focus. */
+body.about-page .skip-link:focus {
   top: 0.625rem;
   outline: 2px solid #e2231a;
   outline-offset: 2px;
@@ -15,42 +44,61 @@ body.about-page .skip-link:focus{
   z-index: 9999;
 }
 
-body.about-page .language-vi, body.about-page .lang-vi, body.about-page:has(#language-en:checked) .language-vi, body.about-page:has(#language-en:checked) .lang-vi, body.about-page:has(#lang-en:checked) .language-vi, body.about-page:has(#lang-en:checked) .lang-vi{
+/* Vietnamese text span (shown only when Vietnamese is chosen) — when English is chosen in the gear menu. */
+body.about-page .language-vi, body.about-page .lang-vi, body.about-page:has(#language-en:checked) .language-vi, body.about-page:has(#language-en:checked) .lang-vi, body.about-page:has(#lang-en:checked) .language-vi, body.about-page:has(#lang-en:checked) .lang-vi {
   display: none !important;
 }
 
-body.about-page:has(#language-vi:checked) .language-en, body.about-page:has(#language-vi:checked) .lang-en, body.about-page:has(#lang-vi:checked) .language-en, body.about-page:has(#lang-vi:checked) .lang-en{
+/* Language switch: hide the English text when Vietnamese is chosen. */
+body.about-page:has(#language-vi:checked) .language-en, body.about-page:has(#language-vi:checked) .lang-en, body.about-page:has(#lang-vi:checked) .language-en, body.about-page:has(#lang-vi:checked) .lang-en {
   display: none !important;
 }
 
-body.about-page:has(#language-vi:checked) .language-vi, body.about-page:has(#language-vi:checked) .lang-vi, body.about-page:has(#lang-vi:checked) .language-vi, body.about-page:has(#lang-vi:checked) .lang-vi{
+/* Language switch: show the Vietnamese text when Vietnamese is chosen. */
+body.about-page:has(#language-vi:checked) .language-vi, body.about-page:has(#language-vi:checked) .lang-vi, body.about-page:has(#lang-vi:checked) .language-vi, body.about-page:has(#lang-vi:checked) .lang-vi {
   display: revert !important;
 }
 
-body.about-page:has(#language-vi:checked) .nav-search.language-vi, body.about-page:has(#lang-vi:checked) .nav-search.language-vi{
+/* Language switch: show the Vietnamese text when Vietnamese is chosen. */
+body.about-page:has(#language-vi:checked) .nav-search.language-vi, body.about-page:has(#lang-vi:checked) .nav-search.language-vi {
   display: flex !important;
 }
 
-body.about-page .about-step-text > .language-en, body.about-page .about-step-text > .lang-en, body.about-page .about-mock-heading > .language-en, body.about-page .about-mock-heading > .lang-en{
+/* =====================================================================
+   6. CARDS 03–04 — TEAM PHOTO & FUN FACTS
+   Team photo frame and the fun facts table.
+   VI: Ảnh nhóm và bảng Fun Facts.
+   ===================================================================== */
+
+body.about-page .about-step-text > .language-en, body.about-page .about-step-text > .lang-en, body.about-page .about-mock-heading > .language-en, body.about-page .about-mock-heading > .lang-en {
   display: block !important;
 }
 
-body.about-page:has(#language-vi:checked) .about-step-text > .language-en, body.about-page:has(#language-vi:checked) .about-step-text > .lang-en, body.about-page:has(#language-vi:checked) .about-mock-heading > .language-en, body.about-page:has(#language-vi:checked) .about-mock-heading > .lang-en, body.about-page:has(#lang-vi:checked) .about-step-text > .language-en, body.about-page:has(#lang-vi:checked) .about-step-text > .lang-en, body.about-page:has(#lang-vi:checked) .about-mock-heading > .language-en, body.about-page:has(#lang-vi:checked) .about-mock-heading > .lang-en{
+/* Language switch: hide the English text when Vietnamese is chosen. */
+body.about-page:has(#language-vi:checked) .about-step-text > .language-en, body.about-page:has(#language-vi:checked) .about-step-text > .lang-en, body.about-page:has(#language-vi:checked) .about-mock-heading > .language-en, body.about-page:has(#language-vi:checked) .about-mock-heading > .lang-en, body.about-page:has(#lang-vi:checked) .about-step-text > .language-en, body.about-page:has(#lang-vi:checked) .about-step-text > .lang-en, body.about-page:has(#lang-vi:checked) .about-mock-heading > .language-en, body.about-page:has(#lang-vi:checked) .about-mock-heading > .lang-en {
   display: none !important;
 }
 
-body.about-page:has(#language-vi:checked) .about-step-text > .language-vi, body.about-page:has(#language-vi:checked) .about-step-text > .lang-vi, body.about-page:has(#language-vi:checked) .about-mock-heading > .language-vi, body.about-page:has(#language-vi:checked) .about-mock-heading > .lang-vi, body.about-page:has(#lang-vi:checked) .about-step-text > .language-vi, body.about-page:has(#lang-vi:checked) .about-step-text > .lang-vi, body.about-page:has(#lang-vi:checked) .about-mock-heading > .language-vi, body.about-page:has(#lang-vi:checked) .about-mock-heading > .lang-vi{
+/* Language switch: show the Vietnamese text when Vietnamese is chosen. */
+body.about-page:has(#language-vi:checked) .about-step-text > .language-vi, body.about-page:has(#language-vi:checked) .about-step-text > .lang-vi, body.about-page:has(#language-vi:checked) .about-mock-heading > .language-vi, body.about-page:has(#language-vi:checked) .about-mock-heading > .lang-vi, body.about-page:has(#lang-vi:checked) .about-step-text > .language-vi, body.about-page:has(#lang-vi:checked) .about-step-text > .lang-vi, body.about-page:has(#lang-vi:checked) .about-mock-heading > .language-vi, body.about-page:has(#lang-vi:checked) .about-mock-heading > .lang-vi {
   display: block !important;
 }
 
-body.about-page .about-container{
+/* =====================================================================
+   2. HERO & ANIMATED HUB
+   Top banner: text, buttons and the orbiting hub illustration (pure CSS animation).
+   VI: Phần đầu trang và hình minh họa động.
+   ===================================================================== */
+
+body.about-page .about-container {
   width: 100%;
   max-width: 80rem;
   margin: 0 auto;
   padding: 0 clamp(1.25rem, 4vw, 2.5rem);
 }
 
-body.about-page .about-hero{
+/* About hero. */
+body.about-page .about-hero {
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -58,7 +106,8 @@ body.about-page .about-hero{
   background: #f0f1ed;
 }
 
-body.about-page .about-hero-bg{
+/* About hero bg (decorative animation part). */
+body.about-page .about-hero-bg {
   position: absolute;
   inset: 0;
   z-index: -1;
@@ -66,7 +115,8 @@ body.about-page .about-hero-bg{
   pointer-events: none;
 }
 
-body.about-page .about-hero-glow{
+/* About hero glow (decorative animation part). */
+body.about-page .about-hero-glow {
   position: absolute;
   top: -9.375rem;
   right: 5%;
@@ -77,7 +127,8 @@ body.about-page .about-hero-glow{
   filter: blur(60px);
 }
 
-body.about-page .about-hero-layout{
+/* About hero layout. */
+body.about-page .about-hero-layout {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -88,13 +139,15 @@ body.about-page .about-hero-layout{
   padding: 60px 24px;
 }
 
-body.about-page .about-hero-content{
+/* About hero content. */
+body.about-page .about-hero-content {
   flex: 1 1 55%;
   max-width: 620px;
   min-width: 0;
 }
 
-body.about-page .about-tag{
+/* About tag. */
+body.about-page .about-tag {
   display: inline-block;
   margin: 0 0 1.125rem;
   padding: 0.45rem 0.75rem;
@@ -108,7 +161,8 @@ body.about-page .about-tag{
   text-transform: uppercase;
 }
 
-body.about-page .about-hero h1{
+/* About hero. */
+body.about-page .about-hero h1 {
   margin: 0 0 1.25rem;
   color: #151515;
   font-size: clamp(2rem, 3.5vw, 2.75rem);
@@ -117,7 +171,8 @@ body.about-page .about-hero h1{
   letter-spacing: -0.025em;
 }
 
-body.about-page .about-hero-text{
+/* About hero text. */
+body.about-page .about-hero-text {
   max-width: 33.5rem;
   margin: 0 0 2rem;
   color: #4b5563;
@@ -125,7 +180,8 @@ body.about-page .about-hero-text{
   line-height: 1.65;
 }
 
-body.about-page .about-btn{
+/* About button. */
+body.about-page .about-btn {
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
@@ -142,23 +198,27 @@ body.about-page .about-btn{
   transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
 
-body.about-page .about-btn-arrow{
+/* About button arrow. */
+body.about-page .about-btn-arrow {
   font-size: 0.9375rem;
   transition: transform 0.25s ease;
 }
 
-body.about-page .about-btn:hover, body.about-page .about-btn:focus-visible{
+/* About button — hover and keyboard focus. */
+body.about-page .about-btn:hover, body.about-page .about-btn:focus-visible {
   background: #0f0f0f;
   color: #ffffff;
   transform: translateY(-1px);
   box-shadow: 0 10px 24px rgba(15, 15, 15, 0.16);
 }
 
-body.about-page .about-btn:hover .about-btn-arrow, body.about-page .about-btn:focus-visible .about-btn-arrow{
+/* About button arrow — hover and keyboard focus. */
+body.about-page .about-btn:hover .about-btn-arrow, body.about-page .about-btn:focus-visible .about-btn-arrow {
   transform: translateX(5px);
 }
 
-body.about-page .about-hero-visual{
+/* About hero visual. */
+body.about-page .about-hero-visual {
   position: relative;
   isolation: isolate;
   flex: 0 1 520px;
@@ -168,7 +228,8 @@ body.about-page .about-hero-visual{
   place-items: center;
 }
 
-body.about-page .about-hub-orbit{
+/* About hub orbit (decorative animation part). */
+body.about-page .about-hub-orbit {
   position: absolute;
   left: 50%;
   top: 50%;
@@ -178,14 +239,16 @@ body.about-page .about-hub-orbit{
   pointer-events: none;
 }
 
-body.about-page .about-hub-orbit-outer{
+/* About hub orbit outer (decorative animation part). */
+body.about-page .about-hub-orbit-outer {
   width: 390px;
   height: 390px;
   border-style: dashed;
   animation: about-page-about-hub-rotate 42s linear infinite;
 }
 
-body.about-page .about-hub-orbit-inner{
+/* About hub orbit inner (decorative animation part). */
+body.about-page .about-hub-orbit-inner {
   width: 270px;
   height: 270px;
   border-color: rgba(47, 158, 143, .22);
@@ -193,7 +256,8 @@ body.about-page .about-hub-orbit-inner{
   animation: about-page-about-hub-breathe 5s ease-in-out infinite;
 }
 
-body.about-page .about-hub-lines{
+/* About hub lines (decorative animation part). */
+body.about-page .about-hub-lines {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -202,7 +266,8 @@ body.about-page .about-hub-lines{
   z-index: 1;
 }
 
-body.about-page .about-hub-line{
+/* About hub line (decorative animation part). */
+body.about-page .about-hub-line {
   fill: none;
   stroke: url(#about-line-gradient);
   stroke-width: 2;
@@ -211,13 +276,15 @@ body.about-page .about-hub-line{
   animation: about-page-about-hub-dash 18s linear infinite;
 }
 
-body.about-page .about-hub-line-dot{
+/* About hub line dot (decorative animation part). */
+body.about-page .about-hub-line-dot {
   fill: #d92f44;
   filter: drop-shadow(0 0 5px rgba(217, 47, 68, .35));
   animation: about-page-about-hub-dot 2.8s ease-in-out infinite;
 }
 
-body.about-page .about-hub-core{
+/* About hub core (decorative animation part). */
+body.about-page .about-hub-core {
   position: relative;
   z-index: 3;
   width: 154px;
@@ -234,7 +301,8 @@ body.about-page .about-hub-core{
   animation: about-page-about-hub-core-float 5s ease-in-out infinite;
 }
 
-body.about-page .about-hub-core-ring{
+/* About hub core ring (decorative animation part). */
+body.about-page .about-hub-core-ring {
   position: absolute;
   inset: -10px;
   border: 1px solid rgba(217, 47, 68, .25);
@@ -242,7 +310,8 @@ body.about-page .about-hub-core-ring{
   animation: about-page-about-hub-ring 3.2s ease-out infinite;
 }
 
-body.about-page .about-hub-core-mark{
+/* About hub core mark (decorative animation part). */
+body.about-page .about-hub-core-mark {
   color: #d92f44;
   font-size: 2.65rem;
   font-weight: 900;
@@ -250,7 +319,8 @@ body.about-page .about-hub-core-mark{
   letter-spacing: -.09em;
 }
 
-body.about-page .about-hub-core-caption{
+/* About hub core caption (decorative animation part). */
+body.about-page .about-hub-core-caption {
   color: #68717d;
   font-size: .56rem;
   font-weight: 800;
@@ -258,7 +328,8 @@ body.about-page .about-hub-core-caption{
   text-align: center;
 }
 
-body.about-page .about-hub-node{
+/* About hub node (decorative animation part). */
+body.about-page .about-hub-node {
   position: absolute;
   z-index: 4;
   display: flex;
@@ -274,15 +345,20 @@ body.about-page .about-hub-node{
   animation: about-page-about-hub-node-float 4.5s ease-in-out infinite;
 }
 
-body.about-page .about-hub-node-one{ top: 48px; left: 12px; }
+/* About hub node one (decorative animation part). */
+body.about-page .about-hub-node-one { top: 48px; left: 12px; }
 
-body.about-page .about-hub-node-two{ top: 48px; right: 12px; animation-delay: .7s; }
+/* About hub node two (decorative animation part). */
+body.about-page .about-hub-node-two { top: 48px; right: 12px; animation-delay: .7s; }
 
-body.about-page .about-hub-node-three{ bottom: 48px; left: 12px; animation-delay: 1.4s; }
+/* About hub node three (decorative animation part). */
+body.about-page .about-hub-node-three { bottom: 48px; left: 12px; animation-delay: 1.4s; }
 
-body.about-page .about-hub-node-four{ bottom: 48px; right: 12px; animation-delay: 2.1s; }
+/* About hub node four (decorative animation part). */
+body.about-page .about-hub-node-four { bottom: 48px; right: 12px; animation-delay: 2.1s; }
 
-body.about-page .about-hub-node-icon{
+/* About hub node icon (decorative animation part). */
+body.about-page .about-hub-node-icon {
   display: grid;
   flex: 0 0 36px;
   width: 36px;
@@ -293,20 +369,24 @@ body.about-page .about-hub-node-icon{
   color: #d92f44;
 }
 
-body.about-page .about-hub-node-icon svg{ width: 21px; height: 21px; }
+/* About hub node icon (decorative animation part). */
+body.about-page .about-hub-node-icon svg { width: 21px; height: 21px; }
 
-body.about-page .about-hub-node-two .about-hub-node-icon, body.about-page .about-hub-node-four .about-hub-node-icon{
+/* About hub node icon (decorative animation part). */
+body.about-page .about-hub-node-two .about-hub-node-icon, body.about-page .about-hub-node-four .about-hub-node-icon {
   background: #eaf6f4;
   color: #238b7e;
 }
 
-body.about-page .about-hub-node-label{
+/* About hub node label (decorative animation part). */
+body.about-page .about-hub-node-label {
   font-size: .82rem;
   font-weight: 800;
   white-space: nowrap;
 }
 
-body.about-page .about-hub-spark{
+/* About hub spark (decorative animation part). */
+body.about-page .about-hub-spark {
   position: absolute;
   z-index: 2;
   width: 7px;
@@ -317,35 +397,48 @@ body.about-page .about-hub-spark{
   animation: about-page-about-hub-twinkle 3s ease-in-out infinite;
 }
 
-body.about-page .about-hub-spark-one{ top: 20%; left: 47%; }
+/* About hub spark one (decorative animation part). */
+body.about-page .about-hub-spark-one { top: 20%; left: 47%; }
 
-body.about-page .about-hub-spark-two{ right: 8%; top: 48%; background: #2f9e8f; animation-delay: 1s; }
+/* About hub spark two (decorative animation part). */
+body.about-page .about-hub-spark-two { right: 8%; top: 48%; background: #2f9e8f; animation-delay: 1s; }
 
-body.about-page .about-hub-spark-three{ bottom: 17%; left: 46%; background: #e7a84b; animation-delay: 2s; }
+/* About hub spark three (decorative animation part). */
+body.about-page .about-hub-spark-three { bottom: 17%; left: 46%; background: #e7a84b; animation-delay: 2s; }
 
-body.about-page .about-content-section{
+/* =====================================================================
+   3. LAYOUT — SECTION MENU + CARDS
+   Sticky menu on the left, the four cards on the right.
+   VI: Bố cục menu bên trái và các thẻ bên phải.
+   ===================================================================== */
+
+body.about-page .about-content-section {
   padding: 4rem 0 6rem;
   background: #ffffff;
 }
 
-body.about-page .about-split-layout{
+/* About split layout. */
+body.about-page .about-split-layout {
   display: grid;
   grid-template-columns: 17.5rem minmax(0, 1fr);
   align-items: start;
   gap: 3.5rem;
 }
 
-body.about-page .about-sidebar{
+/* About sidebar. */
+body.about-page .about-sidebar {
   position: sticky;
   top: 110px;
   align-self: start;
 }
 
-body.about-page .about-sidebar-content{
+/* About sidebar content. */
+body.about-page .about-sidebar-content {
   padding-top: 0.5rem;
 }
 
-body.about-page .about-eyebrow{
+/* About eyebrow. */
+body.about-page .about-eyebrow {
   margin: 0;
   color: #b4232a;
   font-size: 0.75rem;
@@ -354,34 +447,40 @@ body.about-page .about-eyebrow{
   text-transform: uppercase;
 }
 
-body.about-page .about-sidebar-content h2{
+/* About sidebar content. */
+body.about-page .about-sidebar-content h2 {
   margin: 0.625rem 0 0.75rem;
   color: #111827;
   font-size: 1.5rem;
   line-height: 1.25;
 }
 
-body.about-page .about-sidebar-desc{
+/* About sidebar desc. */
+body.about-page .about-sidebar-desc {
   margin: 0;
   color: #4b5563;
   font-size: 0.9375rem;
 }
 
-body.about-page .about-section-nav{
+/* About section navigation. */
+body.about-page .about-section-nav {
   margin: 1.75rem 0 0;
 }
 
-body.about-page .about-section-nav ol{
+/* About section navigation. */
+body.about-page .about-section-nav ol {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-body.about-page .about-section-nav li+li{
+/* About section navigation. */
+body.about-page .about-section-nav li+li {
   border-top: 1px solid #f0f0f0;
 }
 
-body.about-page .about-section-nav a{
+/* About section navigation. */
+body.about-page .about-section-nav a {
   position: relative;
   display: flex;
   align-items: baseline;
@@ -393,7 +492,8 @@ body.about-page .about-section-nav a{
   transition: color 0.25s ease, background-color 0.25s ease;
 }
 
-body.about-page .about-section-nav a::before{
+/* About section navigation — decorative ::before/::after layer. */
+body.about-page .about-section-nav a::before {
   position: absolute;
   top: 0.55rem;
   bottom: 0.55rem;
@@ -406,7 +506,8 @@ body.about-page .about-section-nav a::before{
   transition: transform 0.25s ease;
 }
 
-body.about-page .about-step-number{
+/* About step number. */
+body.about-page .about-step-number {
   flex: 0 0 1.75rem;
   color: #9ca3af;
   font-size: 0.875rem;
@@ -415,45 +516,63 @@ body.about-page .about-step-number{
   transition: color 0.25s ease;
 }
 
-body.about-page .about-step-text{
+/* About step text. */
+body.about-page .about-step-text {
   font-size: 1rem;
   font-weight: 700;
   line-height: 1.5;
   transition: color 0.25s ease;
 }
 
-body.about-page .about-section-nav small{
+/* About section navigation. */
+body.about-page .about-section-nav small {
   display: block;
   color: #5f5f5a;
   font-size: 0.875rem;
   font-weight: 400;
 }
 
-body.about-page .about-section-nav a:hover, body.about-page .about-section-nav a:focus-visible, body.about-page:has(#group-info:target) .about-section-nav a[href="#group-info"], body.about-page:has(#contributions:target) .about-section-nav a[href="#contributions"], body.about-page:has(#our-team-cards:target) .about-section-nav a[href="#our-team-cards"], body.about-page:has(#fun-facts:target) .about-section-nav a[href="#fun-facts"]{
+/* =====================================================================
+   5. CARD 02 — MEMBER CONTRIBUTIONS
+   One item per row of the about table: name, ID, role badge, Project 1 / Project 2 tasks, quote.
+   VI: Đóng góp của từng thành viên.
+   ===================================================================== */
+
+body.about-page .about-section-nav a:hover, body.about-page .about-section-nav a:focus-visible, body.about-page:has(#group-info:target) .about-section-nav a[href="#group-info"], body.about-page:has(#contributions:target) .about-section-nav a[href="#contributions"], body.about-page:has(#our-team-cards:target) .about-section-nav a[href="#our-team-cards"], body.about-page:has(#fun-facts:target) .about-section-nav a[href="#fun-facts"] {
   background: #fef2f2;
 }
 
-body.about-page .about-section-nav a:hover::before, body.about-page .about-section-nav a:focus-visible::before, body.about-page:has(#group-info:target) .about-section-nav a[href="#group-info"]::before, body.about-page:has(#contributions:target) .about-section-nav a[href="#contributions"]::before, body.about-page:has(#our-team-cards:target) .about-section-nav a[href="#our-team-cards"]::before, body.about-page:has(#fun-facts:target) .about-section-nav a[href="#fun-facts"]::before{
+/* About section navigation — hover and keyboard focus, decorative ::before/::after layer. */
+body.about-page .about-section-nav a:hover::before, body.about-page .about-section-nav a:focus-visible::before, body.about-page:has(#group-info:target) .about-section-nav a[href="#group-info"]::before, body.about-page:has(#contributions:target) .about-section-nav a[href="#contributions"]::before, body.about-page:has(#our-team-cards:target) .about-section-nav a[href="#our-team-cards"]::before, body.about-page:has(#fun-facts:target) .about-section-nav a[href="#fun-facts"]::before {
   transform: scaleY(1);
 }
 
-body.about-page .about-section-nav a:hover .about-step-text, body.about-page .about-section-nav a:hover .about-step-number, body.about-page .about-section-nav a:focus-visible .about-step-text, body.about-page .about-section-nav a:focus-visible .about-step-number, body.about-page:has(#group-info:target) .about-section-nav a[href="#group-info"] .about-step-text, body.about-page:has(#group-info:target) .about-section-nav a[href="#group-info"] .about-step-number, body.about-page:has(#contributions:target) .about-section-nav a[href="#contributions"] .about-step-text, body.about-page:has(#contributions:target) .about-section-nav a[href="#contributions"] .about-step-number, body.about-page:has(#our-team-cards:target) .about-section-nav a[href="#our-team-cards"] .about-step-text, body.about-page:has(#our-team-cards:target) .about-section-nav a[href="#our-team-cards"] .about-step-number, body.about-page:has(#fun-facts:target) .about-section-nav a[href="#fun-facts"] .about-step-text, body.about-page:has(#fun-facts:target) .about-section-nav a[href="#fun-facts"] .about-step-number{
+/* About step text — hover and keyboard focus. */
+body.about-page .about-section-nav a:hover .about-step-text, body.about-page .about-section-nav a:hover .about-step-number, body.about-page .about-section-nav a:focus-visible .about-step-text, body.about-page .about-section-nav a:focus-visible .about-step-number, body.about-page:has(#group-info:target) .about-section-nav a[href="#group-info"] .about-step-text, body.about-page:has(#group-info:target) .about-section-nav a[href="#group-info"] .about-step-number, body.about-page:has(#contributions:target) .about-section-nav a[href="#contributions"] .about-step-text, body.about-page:has(#contributions:target) .about-section-nav a[href="#contributions"] .about-step-number, body.about-page:has(#our-team-cards:target) .about-section-nav a[href="#our-team-cards"] .about-step-text, body.about-page:has(#our-team-cards:target) .about-section-nav a[href="#our-team-cards"] .about-step-number, body.about-page:has(#fun-facts:target) .about-section-nav a[href="#fun-facts"] .about-step-text, body.about-page:has(#fun-facts:target) .about-section-nav a[href="#fun-facts"] .about-step-number {
   color: #b4232a;
 }
 
-body.about-page .about-section-nav a:focus-visible{
+/* =====================================================================
+   3. LAYOUT — SECTION MENU + CARDS  (continued)
+   Sticky menu on the left, the four cards on the right.
+   VI: Bố cục menu bên trái và các thẻ bên phải.
+   ===================================================================== */
+
+body.about-page .about-section-nav a:focus-visible {
   outline: 3px solid #e2231a;
   outline-offset: 2px;
 }
 
-body.about-page .about-cards-area{
+/* About cards area. */
+body.about-page .about-cards-area {
   display: flex;
   flex-direction: column;
   gap: 2rem;
   min-width: 0;
 }
 
-body.about-page .about-card{
+/* About card. */
+body.about-page .about-card {
   overflow: hidden;
   border: 1px solid #f0f0f0;
   border-radius: 16px;
@@ -463,17 +582,20 @@ body.about-page .about-card{
   transition: box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
-body.about-page .about-card:hover{
+/* About card — on hover. */
+body.about-page .about-card:hover {
   border-color: #ebebeb;
   box-shadow: 0 10px 30px rgba(0, 0, 0, 0.07);
 }
 
-body.about-page .about-card:target{
+/* About card. */
+body.about-page .about-card:target {
   border-color: #f6c9cc;
   box-shadow: 0 0 0 4px #fde8e8, 0 10px 30px rgba(0, 0, 0, 0.07);
 }
 
-body.about-page .about-card-header{
+/* About card header. */
+body.about-page .about-card-header {
   display: flex;
   align-items: center;
   gap: 1rem;
@@ -481,7 +603,8 @@ body.about-page .about-card-header{
   border-bottom: 1px solid #f3f4f6;
 }
 
-body.about-page .about-card-badge{
+/* About card badge. */
+body.about-page .about-card-badge {
   display: flex;
   flex: 0 0 2.25rem;
   align-items: center;
@@ -496,7 +619,8 @@ body.about-page .about-card-badge{
   box-shadow: 0 6px 14px rgba(226, 35, 26, 0.25);
 }
 
-body.about-page .about-card-header h2{
+/* About card header. */
+body.about-page .about-card-header h2 {
   margin: 0;
   color: #111827;
   font-size: 1.375rem;
@@ -504,14 +628,21 @@ body.about-page .about-card-header h2{
   letter-spacing: -0.01em;
 }
 
-body.about-page .about-card-body{
+/* About card. */
+body.about-page .about-card-body {
   display: flex;
   flex-direction: column;
   gap: 1.5rem;
   padding: 1.75rem 2rem 2rem;
 }
 
-body.about-page .about-info-block{
+/* =====================================================================
+   4. CARD 01 — GROUP INFORMATION
+   Group name, university, class schedule (nested lists), member list.
+   VI: Thông tin nhóm.
+   ===================================================================== */
+
+body.about-page .about-info-block {
   display: grid;
   grid-template-columns: 11rem minmax(0, 1fr);
   gap: 0.5rem 1.5rem;
@@ -519,12 +650,14 @@ body.about-page .about-info-block{
   border-bottom: 1px solid #f3f4f6;
 }
 
-body.about-page .about-info-block:last-child{
+/* About info block. */
+body.about-page .about-info-block:last-child {
   padding-bottom: 0;
   border-bottom: none;
 }
 
-body.about-page .about-info-label{
+/* About info label. */
+body.about-page .about-info-label {
   display: flex;
   align-items: center;
   gap: 0.6rem;
@@ -538,7 +671,8 @@ body.about-page .about-info-label{
   align-self: start;
 }
 
-body.about-page .about-info-icon{
+/* About info icon. */
+body.about-page .about-info-icon {
   flex: 0 0 auto;
   box-sizing: content-box;
   width: 1rem;
@@ -553,19 +687,22 @@ body.about-page .about-info-icon{
   stroke-linejoin: round;
 }
 
-body.about-page .about-info-value{
+/* About info value. */
+body.about-page .about-info-value {
   margin: 0;
   color: #111827;
   font-size: 1rem;
   line-height: 1.6;
 }
 
-body.about-page .about-uni{
+/* About uni. */
+body.about-page .about-uni {
   color: #4b5563;
   font-size: 0.875rem;
 }
 
-body.about-page .about-schedule-list{
+/* About schedule list. */
+body.about-page .about-schedule-list {
   margin: 0;
   padding: 0;
   list-style: none;
@@ -574,7 +711,8 @@ body.about-page .about-schedule-list{
   line-height: 1.7;
 }
 
-body.about-page .about-schedule-list>li{
+/* About schedule list. */
+body.about-page .about-schedule-list>li {
   padding: 0.75rem 1rem;
   border: 1px solid #f0f0f0;
   border-left: 3px solid #e2231a;
@@ -582,14 +720,16 @@ body.about-page .about-schedule-list>li{
   background: #fcfcfd;
 }
 
-body.about-page .about-schedule-list ul{
+/* About schedule list. */
+body.about-page .about-schedule-list ul {
   margin: 0.25rem 0 0;
   padding-left: 1.25rem;
   list-style: circle;
   color: #4b5563;
 }
 
-body.about-page .about-member-list{
+/* About member list. */
+body.about-page .about-member-list {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.75rem;
@@ -598,7 +738,8 @@ body.about-page .about-member-list{
   list-style: none;
 }
 
-body.about-page .about-member-card{
+/* About member card. */
+body.about-page .about-member-card {
   display: flex;
   align-items: center;
   gap: 0.875rem;
@@ -611,13 +752,15 @@ body.about-page .about-member-card{
   transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
-body.about-page .about-member-card:hover{
+/* About member card — on hover. */
+body.about-page .about-member-card:hover {
   border-color: #f6c9cc;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.06);
   transform: translateY(-2px);
 }
 
-body.about-page .about-member-avatar{
+/* About member avatar. */
+body.about-page .about-member-avatar {
   display: flex;
   flex: 0 0 2.5rem;
   align-items: center;
@@ -631,7 +774,8 @@ body.about-page .about-member-avatar{
   letter-spacing: 0.5px;
 }
 
-body.about-page .about-member-info{
+/* About member info. */
+body.about-page .about-member-info {
   display: flex;
   flex: 1 1 auto;
   flex-direction: column;
@@ -639,14 +783,21 @@ body.about-page .about-member-info{
   min-width: 0;
 }
 
-body.about-page .about-member-name{
+/* About member name. */
+body.about-page .about-member-name {
   color: #111827;
   font-size: 0.9375rem;
   font-weight: 700;
   line-height: 1.3;
 }
 
-body.about-page .about-member-role, body.about-page .contribution-role{
+/* =====================================================================
+   5. CARD 02 — MEMBER CONTRIBUTIONS  (continued)
+   One item per row of the about table: name, ID, role badge, Project 1 / Project 2 tasks, quote.
+   VI: Đóng góp của từng thành viên.
+   ===================================================================== */
+
+body.about-page .about-member-role, body.about-page .contribution-role {
   display: inline-flex;
   align-items: center;
   align-self: flex-start;
@@ -660,32 +811,48 @@ body.about-page .about-member-role, body.about-page .contribution-role{
   text-transform: uppercase;
 }
 
-body.about-page .about-member-role{
+/* =====================================================================
+   4. CARD 01 — GROUP INFORMATION  (continued)
+   Group name, university, class schedule (nested lists), member list.
+   VI: Thông tin nhóm.
+   ===================================================================== */
+
+body.about-page .about-member-role {
   white-space: nowrap;
 }
 
-body.about-page .contribution-role{
+/* =====================================================================
+   5. CARD 02 — MEMBER CONTRIBUTIONS  (continued)
+   One item per row of the about table: name, ID, role badge, Project 1 / Project 2 tasks, quote.
+   VI: Đóng góp của từng thành viên.
+   ===================================================================== */
+
+body.about-page .contribution-role {
   white-space: normal;
   text-align: center;
 }
 
-body.about-page .role-leader{
+/* Role leader. */
+body.about-page .role-leader {
   background: #e2231a;
   color: #ffffff;
 }
 
-body.about-page .role-coordinator{
+/* Role coordinator. */
+body.about-page .role-coordinator {
   border-color: #fed7aa;
   background: #fff7ed;
   color: #9a3412;
 }
 
-body.about-page .role-developer{
+/* Role developer. */
+body.about-page .role-developer {
   background: #111827;
   color: #ffffff;
 }
 
-body.about-page .member-id{
+/* Member id. */
+body.about-page .member-id {
   display: inline-flex;
   flex: 0 0 auto;
   align-items: center;
@@ -701,14 +868,16 @@ body.about-page .member-id{
   white-space: nowrap;
 }
 
-body.about-page .contributions-list{
+/* Contributions list. */
+body.about-page .contributions-list {
   display: grid;
   gap: 1.25rem;
   margin: 0;
   padding: 0;
 }
 
-body.about-page .contribution-item{
+/* Contribution item. */
+body.about-page .contribution-item {
   padding: 1.5rem;
   border: 1px solid #f0f0f0;
   border-radius: 14px;
@@ -716,17 +885,20 @@ body.about-page .contribution-item{
   transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 
-body.about-page .contribution-item:hover{
+/* Contribution item — on hover. */
+body.about-page .contribution-item:hover {
   border-color: #f6c9cc;
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.06);
   transform: translateY(-2px);
 }
 
-body.about-page .contribution-item:has(.role-leader){
+/* Contribution item. */
+body.about-page .contribution-item:has(.role-leader) {
   border-top: 3px solid #e2231a;
 }
 
-body.about-page .contribution-member{
+/* Contribution member. */
+body.about-page .contribution-member {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -736,35 +908,41 @@ body.about-page .contribution-member{
   border-bottom: 1px dashed #e5e7eb;
 }
 
-body.about-page .contribution-name{
+/* Contribution name. */
+body.about-page .contribution-name {
   margin-right: auto;
   color: #111827;
   font-size: 1.125rem;
   font-weight: 700;
 }
 
-body.about-page .contributions-list dd{
+/* Contributions list. */
+body.about-page .contributions-list dd {
   margin: 0 0 1rem;
 }
 
-body.about-page .contributions-list dd:last-child{
+/* Contributions list. */
+body.about-page .contributions-list dd:last-child {
   margin-bottom: 0;
 }
 
-body.about-page .contribution-page{
+/* Contribution page. */
+body.about-page .contribution-page {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: 0.5rem;
 }
 
-body.about-page .contribution-details{
+/* Contribution details. */
+body.about-page .contribution-details {
   display: flex;
   flex-direction: column;
   gap: 0.5rem;
 }
 
-body.about-page .contribution-label{
+/* Contribution label. */
+body.about-page .contribution-label {
   color: #4b5563;
   font-size: 0.6875rem;
   font-weight: 700;
@@ -772,7 +950,8 @@ body.about-page .contribution-label{
   text-transform: uppercase;
 }
 
-body.about-page .contribution-file, body.about-page .contribution-tasks code{
+/* Contribution file. */
+body.about-page .contribution-file, body.about-page .contribution-tasks code {
   padding: 0.125rem 0.4rem;
   border-radius: 0.3rem;
   background: #fdecec;
@@ -782,7 +961,8 @@ body.about-page .contribution-file, body.about-page .contribution-tasks code{
   font-weight: 600;
 }
 
-body.about-page .contribution-tasks{
+/* Contribution tasks. */
+body.about-page .contribution-tasks {
   display: flex;
   flex-direction: column;
   gap: 0.4rem;
@@ -793,15 +973,18 @@ body.about-page .contribution-tasks{
   line-height: 1.6;
 }
 
-body.about-page .contribution-tasks li::marker{
+/* Contribution tasks. */
+body.about-page .contribution-tasks li::marker {
   color: #e2231a;
 }
 
-body.about-page .contribution-quote{
+/* Contribution quote. */
+body.about-page .contribution-quote {
   margin-top: 0.25rem;
 }
 
-body.about-page .contribution-quote blockquote{
+/* Contribution quote. */
+body.about-page .contribution-quote blockquote {
   position: relative;
   margin: 0;
   padding: 1.125rem 1.375rem;
@@ -814,7 +997,8 @@ body.about-page .contribution-quote blockquote{
   line-height: 1.7;
 }
 
-body.about-page .contribution-quote blockquote p, body.about-page .contribution-quote blockquote .contribution-quote-vi{
+/* Contribution quote. */
+body.about-page .contribution-quote blockquote p, body.about-page .contribution-quote blockquote .contribution-quote-vi {
   margin: 0;
   color: #111827;
   font-family: "Lora", "Merriweather", "Times New Roman", Georgia, serif;
@@ -824,7 +1008,8 @@ body.about-page .contribution-quote blockquote p, body.about-page .contribution-
   line-height: 1.7;
 }
 
-body.about-page .contribution-quote blockquote .contribution-quote-en{
+/* Contribution quote English. */
+body.about-page .contribution-quote blockquote .contribution-quote-en {
   margin-top: 6px;
   margin-bottom: 0;
   color: #4b5563;
@@ -835,7 +1020,8 @@ body.about-page .contribution-quote blockquote .contribution-quote-en{
   line-height: 1.65;
 }
 
-body.about-page .contribution-quote-attr{
+/* Contribution quote attr. */
+body.about-page .contribution-quote-attr {
   margin: 0.625rem 0 0;
   color: #b4232a;
   font-family: Arial, Helvetica, sans-serif;
@@ -845,7 +1031,13 @@ body.about-page .contribution-quote-attr{
   letter-spacing: 0.3px;
 }
 
-body.about-page .about-table-container{
+/* =====================================================================
+   6. CARDS 03–04 — TEAM PHOTO & FUN FACTS  (continued)
+   Team photo frame and the fun facts table.
+   VI: Ảnh nhóm và bảng Fun Facts.
+   ===================================================================== */
+
+body.about-page .about-table-container {
   width: 100%;
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
@@ -855,7 +1047,8 @@ body.about-page .about-table-container{
   box-shadow: 0 8px 28px rgba(20, 30, 45, 0.06);
 }
 
-body.about-page .about-fun-facts-table{
+/* About fun facts table. */
+body.about-page .about-fun-facts-table {
   width: 100%;
   min-width: 40rem;
   border-collapse: collapse;
@@ -863,7 +1056,8 @@ body.about-page .about-fun-facts-table{
   text-align: left;
 }
 
-body.about-page .about-fun-facts-table caption{
+/* About fun facts table. */
+body.about-page .about-fun-facts-table caption {
   padding: 1rem 1.25rem;
   border-bottom: 1px solid #e5e7eb;
   color: #111827;
@@ -871,13 +1065,15 @@ body.about-page .about-fun-facts-table caption{
   text-align: left;
 }
 
-body.about-page .about-fun-facts-table th, body.about-page .about-fun-facts-table td{
+/* About fun facts table. */
+body.about-page .about-fun-facts-table th, body.about-page .about-fun-facts-table td {
   padding: 0.95rem 1.25rem;
   border-bottom: 1px solid #eef0f3;
   vertical-align: middle;
 }
 
-body.about-page .about-fun-facts-table thead th{
+/* About fun facts table. */
+body.about-page .about-fun-facts-table thead th {
   background: #171717;
   color: #ffffff;
   font-size: 0.75rem;
@@ -887,35 +1083,42 @@ body.about-page .about-fun-facts-table thead th{
   white-space: nowrap;
 }
 
-body.about-page .about-fun-facts-table tbody th{
+/* About fun facts table. */
+body.about-page .about-fun-facts-table tbody th {
   color: #111827;
   font-weight: 700;
   white-space: nowrap;
   transition: color 0.2s ease, box-shadow 0.2s ease;
 }
 
-body.about-page .about-fun-facts-table tbody td{
+/* About fun facts table. */
+body.about-page .about-fun-facts-table tbody td {
   color: #1f2937;
 }
 
-body.about-page .about-fun-facts-table tbody tr{
+/* About fun facts table. */
+body.about-page .about-fun-facts-table tbody tr {
   transition: background-color 0.2s ease;
 }
 
-body.about-page .about-fun-facts-table tbody tr:nth-child(even){
+/* About fun facts table. */
+body.about-page .about-fun-facts-table tbody tr:nth-child(even) {
   background: #f8f9fb;
 }
 
-body.about-page .about-fun-facts-table tbody tr:hover{
+/* About fun facts table — on hover. */
+body.about-page .about-fun-facts-table tbody tr:hover {
   background: #fff0f2;
 }
 
-body.about-page .about-fun-facts-table tbody tr:hover th{
+/* About fun facts table — on hover. */
+body.about-page .about-fun-facts-table tbody tr:hover th {
   color: #b4232a;
   box-shadow: inset 3px 0 0 #e2231a;
 }
 
-body.about-page .about-fun-facts-table tfoot td{
+/* About fun facts table. */
+body.about-page .about-fun-facts-table tfoot td {
   padding: 1rem;
   border-bottom: 0;
   background: #f0f2f5;
@@ -925,133 +1128,172 @@ body.about-page .about-fun-facts-table tfoot td{
   text-align: center;
 }
 
-body.about-page:has(#dark-toggle:checked){
+/* =====================================================================
+   7. DARK MODE
+   Same layout, dark colours (gear menu → Dark mode).
+   VI: Chế độ tối.
+   ===================================================================== */
+
+body.about-page:has(#dark-toggle:checked) {
   background: #0f0f0f;
   color: #f5f5f5;
 }
 
-body.about-page:has(#dark-toggle:checked) .about-hero{
+/* About hero — dark mode. */
+body.about-page:has(#dark-toggle:checked) .about-hero {
   background: #171717;
 }
 
-body.about-page:has(#dark-toggle:checked) .about-hero-glow{
+/* About hero glow (decorative animation part) — dark mode. */
+body.about-page:has(#dark-toggle:checked) .about-hero-glow {
   background: rgba(117, 174, 188, 0.08);
 }
 
-body.about-page:has(#dark-toggle:checked) .about-btn:hover, body.about-page:has(#dark-toggle:checked) .about-btn:focus-visible{
+/* About button — dark mode, hover and keyboard focus. */
+body.about-page:has(#dark-toggle:checked) .about-btn:hover, body.about-page:has(#dark-toggle:checked) .about-btn:focus-visible {
   background: #b4232a;
   color: #ffffff;
   box-shadow: 0 10px 24px rgba(217, 47, 68, 0.28);
 }
 
-body.about-page:has(#dark-toggle:checked) .about-mock-card, body.about-page:has(#dark-toggle:checked) .about-chip, body.about-page:has(#dark-toggle:checked) .about-chip-pill{
+/* About mock card — dark mode. */
+body.about-page:has(#dark-toggle:checked) .about-mock-card, body.about-page:has(#dark-toggle:checked) .about-chip, body.about-page:has(#dark-toggle:checked) .about-chip-pill {
   border-color: rgba(255, 255, 255, 0.1);
   box-shadow: 0 20px 40px rgba(0, 0, 0, 0.45), 0 1px 3px rgba(0, 0, 0, 0.3);
 }
 
-body.about-page:has(#dark-toggle:checked) .about-hero h1, body.about-page:has(#dark-toggle:checked) .about-sidebar-content h2, body.about-page:has(#dark-toggle:checked) .about-card-header h2, body.about-page:has(#dark-toggle:checked) .about-info-value, body.about-page:has(#dark-toggle:checked) .about-member-name, body.about-page:has(#dark-toggle:checked) .contribution-name, body.about-page:has(#dark-toggle:checked) .about-schedule-list, body.about-page:has(#dark-toggle:checked) .contribution-tasks, body.about-page:has(#dark-toggle:checked) .about-section-nav a{
+/* About hero — dark mode. */
+body.about-page:has(#dark-toggle:checked) .about-hero h1, body.about-page:has(#dark-toggle:checked) .about-sidebar-content h2, body.about-page:has(#dark-toggle:checked) .about-card-header h2, body.about-page:has(#dark-toggle:checked) .about-info-value, body.about-page:has(#dark-toggle:checked) .about-member-name, body.about-page:has(#dark-toggle:checked) .contribution-name, body.about-page:has(#dark-toggle:checked) .about-schedule-list, body.about-page:has(#dark-toggle:checked) .contribution-tasks, body.about-page:has(#dark-toggle:checked) .about-section-nav a {
   color: #f5f5f5;
 }
 
-body.about-page:has(#dark-toggle:checked) .about-hero-text, body.about-page:has(#dark-toggle:checked) .about-sidebar-desc, body.about-page:has(#dark-toggle:checked) .about-section-nav small, body.about-page:has(#dark-toggle:checked) .about-info-label, body.about-page:has(#dark-toggle:checked) .about-uni, body.about-page:has(#dark-toggle:checked) .about-schedule-list ul, body.about-page:has(#dark-toggle:checked) .contribution-label{
+/* About hero text — dark mode. */
+body.about-page:has(#dark-toggle:checked) .about-hero-text, body.about-page:has(#dark-toggle:checked) .about-sidebar-desc, body.about-page:has(#dark-toggle:checked) .about-section-nav small, body.about-page:has(#dark-toggle:checked) .about-info-label, body.about-page:has(#dark-toggle:checked) .about-uni, body.about-page:has(#dark-toggle:checked) .about-schedule-list ul, body.about-page:has(#dark-toggle:checked) .contribution-label {
   color: #c9c9c9;
 }
 
-body.about-page:has(#dark-toggle:checked) .about-eyebrow, body.about-page:has(#dark-toggle:checked) .about-section-nav a:hover .about-step-text, body.about-page:has(#dark-toggle:checked) .about-section-nav a:hover .about-step-number{
+/* About eyebrow — dark mode, on hover. */
+body.about-page:has(#dark-toggle:checked) .about-eyebrow, body.about-page:has(#dark-toggle:checked) .about-section-nav a:hover .about-step-text, body.about-page:has(#dark-toggle:checked) .about-section-nav a:hover .about-step-number {
   color: #ff7a80;
 }
 
-body.about-page:has(#dark-toggle:checked) .about-content-section{
+/* About content section — dark mode. */
+body.about-page:has(#dark-toggle:checked) .about-content-section {
   background: #111111;
 }
 
-body.about-page:has(#dark-toggle:checked) .about-section-nav li+li, body.about-page:has(#dark-toggle:checked) .about-card-header, body.about-page:has(#dark-toggle:checked) .about-info-block, body.about-page:has(#dark-toggle:checked) .contribution-member{
+/* About section navigation — dark mode. */
+body.about-page:has(#dark-toggle:checked) .about-section-nav li+li, body.about-page:has(#dark-toggle:checked) .about-card-header, body.about-page:has(#dark-toggle:checked) .about-info-block, body.about-page:has(#dark-toggle:checked) .contribution-member {
   border-color: #2e2e2e;
 }
 
-body.about-page:has(#dark-toggle:checked) .about-section-nav a:hover, body.about-page:has(#dark-toggle:checked) .about-section-nav a:focus-visible{
+/* About section navigation — dark mode, hover and keyboard focus. */
+body.about-page:has(#dark-toggle:checked) .about-section-nav a:hover, body.about-page:has(#dark-toggle:checked) .about-section-nav a:focus-visible {
   background: #2a1517;
 }
 
-body.about-page:has(#dark-toggle:checked) .about-card, body.about-page:has(#dark-toggle:checked) .about-member-card, body.about-page:has(#dark-toggle:checked) .about-schedule-list>li, body.about-page:has(#dark-toggle:checked) .contribution-item{
+/* About card — dark mode. */
+body.about-page:has(#dark-toggle:checked) .about-card, body.about-page:has(#dark-toggle:checked) .about-member-card, body.about-page:has(#dark-toggle:checked) .about-schedule-list>li, body.about-page:has(#dark-toggle:checked) .contribution-item {
   border-color: #2e2e2e;
   background: #1b1b1b;
   box-shadow: none;
 }
 
-body.about-page:has(#dark-toggle:checked) .about-schedule-list>li{
+/* About schedule list — dark mode. */
+body.about-page:has(#dark-toggle:checked) .about-schedule-list>li {
   border-left-color: #e2231a;
 }
 
-body.about-page:has(#dark-toggle:checked) .contribution-item:has(.role-leader){
+/* Contribution item — dark mode. */
+body.about-page:has(#dark-toggle:checked) .contribution-item:has(.role-leader) {
   border-top-color: #e2231a;
 }
 
-body.about-page:has(#dark-toggle:checked) .about-member-avatar, body.about-page:has(#dark-toggle:checked) .role-developer{
+/* About member avatar — dark mode. */
+body.about-page:has(#dark-toggle:checked) .about-member-avatar, body.about-page:has(#dark-toggle:checked) .role-developer {
   background: #f5f5f5;
   color: #111111;
 }
 
-body.about-page:has(#dark-toggle:checked) .role-coordinator{
+/* Role coordinator — dark mode. */
+body.about-page:has(#dark-toggle:checked) .role-coordinator {
   background: #451a03;
   color: #fed7aa;
   border-color: #78350f;
 }
 
-body.about-page:has(#dark-toggle:checked) .contribution-quote blockquote{
+/* Contribution quote — dark mode. */
+body.about-page:has(#dark-toggle:checked) .contribution-quote blockquote {
   background: #2a1517 !important;
   box-shadow: none !important;
 }
 
-body.about-page:has(#dark-toggle:checked) .contribution-quote blockquote p, body.about-page:has(#dark-toggle:checked) .contribution-quote blockquote .contribution-quote-vi{
+/* Contribution quote — dark mode. */
+body.about-page:has(#dark-toggle:checked) .contribution-quote blockquote p, body.about-page:has(#dark-toggle:checked) .contribution-quote blockquote .contribution-quote-vi {
   color: #f5f5f5;
 }
 
-body.about-page:has(#dark-toggle:checked) .contribution-quote blockquote .contribution-quote-en{
+/* Contribution quote English — dark mode. */
+body.about-page:has(#dark-toggle:checked) .contribution-quote blockquote .contribution-quote-en {
   color: #d4d4d4;
 }
 
-body.about-page:has(#dark-toggle:checked) .contribution-quote-attr{
+/* Contribution quote attr — dark mode. */
+body.about-page:has(#dark-toggle:checked) .contribution-quote-attr {
   color: #ff7a80;
 }
 
-body.about-page:has(#dark-toggle:checked) .team-photo-wrapper, body.about-page:has(#dark-toggle:checked) .team-photo-wrapper figcaption{
+/* Team photo wrapper — dark mode. */
+body.about-page:has(#dark-toggle:checked) .team-photo-wrapper, body.about-page:has(#dark-toggle:checked) .team-photo-wrapper figcaption {
   border-color: #2e2e2e;
   background: #1b1b1b;
   color: #f5f5f5;
 }
 
-body.about-page:has(#dark-toggle:checked) .team-photo-wrapper figcaption span{
+/* Team photo wrapper — dark mode. */
+body.about-page:has(#dark-toggle:checked) .team-photo-wrapper figcaption span {
   color: #c9c9c9;
 }
 
-body.about-page:has(#dark-toggle:checked) .about-table-container{
+/* About table container — dark mode. */
+body.about-page:has(#dark-toggle:checked) .about-table-container {
   border-color: #2e2e2e;
   background: #1b1b1b;
   box-shadow: none;
 }
 
-body.about-page:has(#dark-toggle:checked) .about-fun-facts-table caption, body.about-page:has(#dark-toggle:checked) .about-fun-facts-table tbody th, body.about-page:has(#dark-toggle:checked) .about-fun-facts-table tbody td{
+/* About fun facts table — dark mode. */
+body.about-page:has(#dark-toggle:checked) .about-fun-facts-table caption, body.about-page:has(#dark-toggle:checked) .about-fun-facts-table tbody th, body.about-page:has(#dark-toggle:checked) .about-fun-facts-table tbody td {
   border-color: #2e2e2e;
   color: #f5f5f5;
 }
 
-body.about-page:has(#dark-toggle:checked) .about-fun-facts-table tbody tr:nth-child(even){
+/* About fun facts table — dark mode. */
+body.about-page:has(#dark-toggle:checked) .about-fun-facts-table tbody tr:nth-child(even) {
   background: #202020;
 }
 
-body.about-page:has(#dark-toggle:checked) .about-fun-facts-table tbody tr:hover{
+/* About fun facts table — dark mode, on hover. */
+body.about-page:has(#dark-toggle:checked) .about-fun-facts-table tbody tr:hover {
   background: #2a1517;
 }
 
-body.about-page:has(#dark-toggle:checked) .about-fun-facts-table tbody tr:hover th{
+/* About fun facts table — dark mode, on hover. */
+body.about-page:has(#dark-toggle:checked) .about-fun-facts-table tbody tr:hover th {
   color: #ff7a80;
 }
 
-body.about-page:has(#dark-toggle:checked) .about-fun-facts-table tfoot td{
+/* About fun facts table — dark mode. */
+body.about-page:has(#dark-toggle:checked) .about-fun-facts-table tfoot td {
   background: #222222;
   color: #c9c9c9;
 }
+
+/* =====================================================================
+   3. LAYOUT — SECTION MENU + CARDS  (continued)
+   Sticky menu on the left, the four cards on the right.
+   VI: Bố cục menu bên trái và các thẻ bên phải.
+   ===================================================================== */
 
 @media (max-width: 1024px) {
 body.about-page .about-split-layout{
@@ -1122,6 +1364,12 @@ body.about-page:has(#dark-toggle:checked) .about-section-nav a{
   }
 }
 
+/* =====================================================================
+   2. HERO & ANIMATED HUB  (continued)
+   Top banner: text, buttons and the orbiting hub illustration (pure CSS animation).
+   VI: Phần đầu trang và hình minh họa động.
+   ===================================================================== */
+
 @media (max-width: 991px) {
 body.about-page .about-hero-layout{
     flex-direction: column;
@@ -1161,6 +1409,7 @@ body.about-page .about-chip-pill{
   }
 }
 
+/* Screens up to 767px wide (tablets and small laptops): About hero layout, About hero, About hero text, About hero visual, About mock card …. */
 @media (max-width: 767px) {
 body.about-page .about-hero-layout{
     gap: 2rem;
@@ -1199,6 +1448,7 @@ body.about-page .about-chip-pill{
   }
 }
 
+/* Screens up to 479px wide (phones): About hero visual, About chip, About mock, About team illustration (decorative animation part), About mock footer …. */
 @media (max-width: 479px) {
 body.about-page .about-hero-visual{
     flex-direction: column;
@@ -1230,6 +1480,12 @@ body.about-page .about-chip-pill{
     margin-top: -14px;
   }
 }
+
+/* =====================================================================
+   3. LAYOUT — SECTION MENU + CARDS  (continued)
+   Sticky menu on the left, the four cards on the right.
+   VI: Bố cục menu bên trái và các thẻ bên phải.
+   ===================================================================== */
 
 @media (max-width: 767px) {
 body.about-page .about-content-section{
@@ -1263,6 +1519,12 @@ body.about-page .contribution-quote blockquote{
   }
 }
 
+/* =====================================================================
+   4. CARD 01 — GROUP INFORMATION  (continued)
+   Group name, university, class schedule (nested lists), member list.
+   VI: Thông tin nhóm.
+   ===================================================================== */
+
 @media (max-width: 380px) {
 body.about-page .about-member-card{
     flex-wrap: wrap;
@@ -1272,6 +1534,7 @@ body.about-page .member-id{
   }
 }
 
+/* Visitors who ask for less motion: animations and transitions are turned off. / Giảm chuyển động. */
 @media (prefers-reduced-motion: reduce) {
 body.about-page .about-btn, body.about-page .about-btn-arrow, body.about-page .about-card, body.about-page .about-member-card, body.about-page .contribution-item, body.about-page .about-section-nav a, body.about-page .about-section-nav a::before, body.about-page .about-fun-facts-table tbody tr{
     transition: none;
@@ -1284,7 +1547,13 @@ body.about-page .about-hero-visual, body.about-page .about-hero-visual *, body.a
   }
 }
 
-body.about-page .about-hero-visual{
+/* =====================================================================
+   2. HERO & ANIMATED HUB  (continued)
+   Top banner: text, buttons and the orbiting hub illustration (pure CSS animation).
+   VI: Phần đầu trang và hình minh họa động.
+   ===================================================================== */
+
+body.about-page .about-hero-visual {
   display: grid;
   flex-direction: initial;
   align-items: initial;
@@ -1293,23 +1562,39 @@ body.about-page .about-hero-visual{
   text-align: initial;
 }
 
-body.about-page:has(#dark-toggle:checked) .about-hub-node{
+/* =====================================================================
+   7. DARK MODE  (continued)
+   Same layout, dark colours (gear menu → Dark mode).
+   VI: Chế độ tối.
+   ===================================================================== */
+
+body.about-page:has(#dark-toggle:checked) .about-hub-node {
   border-color: rgba(255, 255, 255, .12);
   background: #22272d;
   color: #f5f5f5;
   box-shadow: 0 14px 32px rgba(0, 0, 0, .35);
 }
 
-body.about-page:has(#dark-toggle:checked) .about-hub-core{
+/* About hub core (decorative animation part) — dark mode. */
+body.about-page:has(#dark-toggle:checked) .about-hub-core {
   background: radial-gradient(circle at 35% 25%, #2b3037 0%, #20252b 100%);
   border-color: rgba(255, 122, 128, .3);
 }
 
-body.about-page:has(#dark-toggle:checked) .about-hub-core-caption{ color: #c9c9c9; }
+/* About hub core caption (decorative animation part) — dark mode. */
+body.about-page:has(#dark-toggle:checked) .about-hub-core-caption { color: #c9c9c9; }
 
-body.about-page:has(#dark-toggle:checked) .about-hub-orbit-outer{ border-color: rgba(255, 122, 128, .16); }
+/* About hub orbit outer (decorative animation part) — dark mode. */
+body.about-page:has(#dark-toggle:checked) .about-hub-orbit-outer { border-color: rgba(255, 122, 128, .16); }
 
-body.about-page:has(#dark-toggle:checked) .about-hub-orbit-inner{ border-color: rgba(80, 190, 174, .22); }
+/* About hub orbit inner (decorative animation part) — dark mode. */
+body.about-page:has(#dark-toggle:checked) .about-hub-orbit-inner { border-color: rgba(80, 190, 174, .22); }
+
+/* =====================================================================
+   2. HERO & ANIMATED HUB  (continued)
+   Top banner: text, buttons and the orbiting hub illustration (pure CSS animation).
+   VI: Phần đầu trang và hình minh họa động.
+   ===================================================================== */
 
 @media (max-width: 991px) {
 body.about-page .about-hero-visual{
@@ -1320,6 +1605,7 @@ body.about-page .about-hero-visual{
   }
 }
 
+/* Screens up to 767px wide (tablets and small laptops): About hero visual, About hub orbit outer (decorative animation part), About hub orbit inner (decorative animation part), About hub node one (decorative animation part), About hub node two (decorative animation part) …. */
 @media (max-width: 767px) {
 body.about-page .about-hero-visual{ min-height: 390px; max-width: 480px; }
 body.about-page .about-hub-orbit-outer{ width: 340px; height: 340px; }
@@ -1330,6 +1616,7 @@ body.about-page .about-hub-node-three{ bottom: 32px; left: 0; }
 body.about-page .about-hub-node-four{ bottom: 32px; right: 0; }
 }
 
+/* Screens up to 479px wide (phones): About hero visual, About hub orbit outer (decorative animation part), About hub orbit inner (decorative animation part), About hub core (decorative animation part), About hub core mark (decorative animation part) …. */
 @media (max-width: 479px) {
 body.about-page .about-hero-visual{ min-height: 330px; max-width: 360px; }
 body.about-page .about-hub-orbit-outer{ width: 280px; height: 280px; }
@@ -1346,6 +1633,7 @@ body.about-page .about-hub-node-three{ bottom: 20px; left: 0; }
 body.about-page .about-hub-node-four{ bottom: 20px; right: 0; }
 }
 
+/* Screens up to 380px wide (phones): About hero visual, About hub orbit outer (decorative animation part), About hub orbit inner (decorative animation part), About hub core (decorative animation part), About hub core mark (decorative animation part) …. */
 @media (max-width: 380px) {
 body.about-page .about-hero-visual{ min-height: 290px; max-width: 320px; }
 body.about-page .about-hub-orbit-outer{ width: 245px; height: 245px; }
@@ -1361,12 +1649,14 @@ body.about-page .about-hub-node-three{ bottom: 16px; left: -2px; }
 body.about-page .about-hub-node-four{ bottom: 16px; right: -2px; }
 }
 
+/* Visitors who ask for less motion: animations and transitions are turned off. / Giảm chuyển động. */
 @media (prefers-reduced-motion: reduce) {
 body.about-page .about-hub-orbit-outer, body.about-page .about-hub-orbit-inner, body.about-page .about-hub-line, body.about-page .about-hub-line-dot, body.about-page .about-hub-core, body.about-page .about-hub-core-ring, body.about-page .about-hub-node, body.about-page .about-hub-spark{
     animation: none !important;
   }
 }
 
+/* Screens from 992px wide: About hero layout, About hero content, About hero visual, About hub core (decorative animation part). */
 @media (min-width: 992px) {
 body.about-page .about-hero-layout{
     max-width: 1720px;
@@ -1394,6 +1684,7 @@ body.about-page .about-hub-core{
   }
 }
 
+/* Screens up to 991px wide (tablets and small laptops): About hero visual, About hub core (decorative animation part). */
 @media (max-width: 991px) {
 body.about-page .about-hero-visual{
     width: 100%;
@@ -1409,34 +1700,40 @@ body.about-page .about-hub-core{
   }
 }
 
+/* Visitors who ask for less motion: animations and transitions are turned off. / Giảm chuyển động. */
 @media (prefers-reduced-motion: reduce) {
 body.about-page .about-hub-core{
     translate: none;
   }
 }
 
-body.about-page .about-hub-line-dot{
+/* About hub line dot (decorative animation part). */
+body.about-page .about-hub-line-dot {
   fill: #d92f44;
   filter: drop-shadow(0 0 5px rgba(217, 47, 68, .4));
   animation: none !important;
 }
 
-body.about-page .about-hub-line-dot.about-hub-dot-teal{
+/* About hub dot teal (decorative animation part). */
+body.about-page .about-hub-line-dot.about-hub-dot-teal {
   fill: #2f9e8f;
   filter: drop-shadow(0 0 5px rgba(47, 158, 143, .4));
 }
 
+/* Visitors who ask for less motion: animations and transitions are turned off. / Giảm chuyển động. */
 @media (prefers-reduced-motion: reduce) {
 body.about-page .about-hub-line-dot animateMotion{
     display: none;
   }
 }
 
+/* About hero. */
 body.about-page .about-hero h1 {
   font-size: clamp(2rem, 3.5vw, 2.75rem);
   line-height: 1.25;
 }
 
+/* About button — hover and keyboard focus. */
 body.about-page .about-hero .about-btn,
 body.about-page .about-hero .about-btn:hover,
 body.about-page .about-hero .about-btn:focus-visible {
@@ -1446,6 +1743,7 @@ body.about-page .about-hero .about-btn:focus-visible {
               color 0.25s ease, box-shadow 0.25s ease;
 }
 
+/* About button arrow — hover and keyboard focus. */
 body.about-page .about-hero .about-btn-arrow,
 body.about-page .about-hero .about-btn:hover .about-btn-arrow,
 body.about-page .about-hero .about-btn:focus-visible .about-btn-arrow {
@@ -1453,13 +1751,16 @@ body.about-page .about-hero .about-btn:focus-visible .about-btn-arrow {
   transition: none !important;
 }
 
-
 /* FINAL HERO MATCH — About page reference typography */
+
+/* About hero. */
 body.about-page #main-content .about-hero h1 {
   font-size: clamp(2.75rem, 3.2vw, 3.25rem);
   line-height: 1.2;
   letter-spacing: -.025em;
 }
+
+/* About tag. */
 body.about-page #main-content .about-tag {
   display: inline-block;
   width: fit-content;
@@ -1470,39 +1771,69 @@ body.about-page #main-content .about-tag {
   font-weight: 700;
 }
 
-
-
 /* FINAL PAGE COMPOSITION — ABOUT (reference screenshot) */
+
+/* About hero. */
 body.about-page #main-content > .about-hero {
   min-height: 39rem; padding: 4.5rem 0 5rem;
   display: flex; align-items: center; background: #eff0ec;
 }
+
+/* About hero layout. */
 body.about-page #main-content > .about-hero .about-hero-layout {
   width: 89%; max-width: 112rem; margin: 0 auto;
   display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   align-items: center; gap: clamp(2rem, 5vw, 5rem);
 }
+
+/* About hero content. */
 body.about-page #main-content > .about-hero .about-hero-content { max-width: 42rem; }
+
+/* About tag. */
 body.about-page #main-content > .about-hero .about-tag {
   display: inline-block; width: fit-content; margin: 0 0 1.25rem;
   padding: .55rem .85rem; background: #d92f44; color: #fff;
   font-size: .82rem; font-weight: 700;
 }
+
+/* About hero. */
 body.about-page #main-content > .about-hero h1 {
   margin: 0 0 1.35rem; color: #151515;
   font-size: clamp(3rem, 3.2vw, 3.5rem); line-height: 1.18;
   letter-spacing: -.03em;
 }
+
+/* About hero text. */
 body.about-page #main-content > .about-hero .about-hero-text {
   max-width: 36rem; margin: 0 0 2.2rem; color: #5f5f5a;
   font-size: 1.2rem; line-height: 1.65;
 }
+
+/* About hero visual. */
 body.about-page #main-content > .about-hero .about-hero-visual {
   width: 100%; max-width: 43rem; justify-self: end;
 }
+
+/* =====================================================================
+   7. DARK MODE  (continued)
+   Same layout, dark colours (gear menu → Dark mode).
+   VI: Chế độ tối.
+   ===================================================================== */
+
 body.about-page:has(#dark-toggle:checked) #main-content > .about-hero { background: #111; }
+
+/* About hero — dark mode. */
 body.about-page:has(#dark-toggle:checked) #main-content > .about-hero h1 { color: #f5f5f5; }
+
+/* About hero text — dark mode. */
 body.about-page:has(#dark-toggle:checked) #main-content > .about-hero .about-hero-text { color: #ddd; }
+
+/* =====================================================================
+   2. HERO & ANIMATED HUB  (continued)
+   Top banner: text, buttons and the orbiting hub illustration (pure CSS animation).
+   VI: Phần đầu trang và hình minh họa động.
+   ===================================================================== */
+
 @media (max-width: 850px) {
   body.about-page #main-content > .about-hero { min-height: auto; padding: 4rem 0; }
   body.about-page #main-content > .about-hero .about-hero-layout { grid-template-columns: 1fr; }
@@ -1513,6 +1844,8 @@ body.about-page:has(#dark-toggle:checked) #main-content > .about-hero .about-her
    HERO ENTRANCE MOTION — ABOUT
    Preserves the orbit, hub, node and moving-dot animations.
    ========================================================= */
+
+/* About tag — shared by several elements. */
 body.about-page #main-content > .about-hero .about-hero-content > .about-tag,
 body.about-page #main-content > .about-hero .about-hero-content > h1,
 body.about-page #main-content > .about-hero .about-hero-content > .about-hero-text,
@@ -1520,21 +1853,37 @@ body.about-page #main-content > .about-hero .about-hero-content > .about-btn {
   opacity: 0;
   animation: about-hero-copy-enter 0.75s cubic-bezier(.2,.7,.2,1) forwards;
 }
+
+/* About tag. */
 body.about-page #main-content > .about-hero .about-hero-content > .about-tag { animation-delay: .08s; }
+
+/* About hero content. */
 body.about-page #main-content > .about-hero .about-hero-content > h1 { animation-delay: .2s; }
+
+/* About hero text. */
 body.about-page #main-content > .about-hero .about-hero-content > .about-hero-text { animation-delay: .34s; }
+
+/* About button. */
 body.about-page #main-content > .about-hero .about-hero-content > .about-btn { animation-delay: .48s; }
+
+/* About hero visual. */
 body.about-page #main-content > .about-hero .about-hero-visual {
   animation: about-hero-visual-enter .95s cubic-bezier(.2,.7,.2,1) .16s both;
 }
+
+/* Animation "about-hero-copy-enter" (used with the animation property above/below). */
 @keyframes about-hero-copy-enter {
   from { opacity: 0; transform: translateY(22px); }
   to { opacity: 1; transform: translateY(0); }
 }
+
+/* Animation "about-hero-visual-enter" (used with the animation property above/below). */
 @keyframes about-hero-visual-enter {
   from { opacity: 0; transform: translateY(20px) scale(.96); }
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
+
+/* Visitors who ask for less motion: animations and transitions are turned off. / Giảm chuyển động. */
 @media (prefers-reduced-motion: reduce) {
   body.about-page #main-content > .about-hero .about-hero-content > .about-tag,
   body.about-page #main-content > .about-hero .about-hero-content > h1,
@@ -1547,8 +1896,6 @@ body.about-page #main-content > .about-hero .about-hero-visual {
   }
 }
 
-
-
 /* =========================================================
    T1 SHARED HERO TYPOGRAPHY — FINAL OVERRIDE
    All four pages use the same family, size, weight, spacing
@@ -1556,6 +1903,7 @@ body.about-page #main-content > .about-hero .about-hero-visual {
    page stylesheet so older declarations cannot override it.
    ========================================================= */
 
+/* About hero content. */
 body.about-page #main-content > .about-hero .about-hero-content > h1 {
   font-family: Arial, Helvetica, sans-serif;
   font-size: clamp(3.6rem, 4.2vw, 4.8rem);
@@ -1563,15 +1911,97 @@ body.about-page #main-content > .about-hero .about-hero-content > h1 {
   line-height: 1.08;
   letter-spacing: -0.035em;
 }
+
+/* About hero text. */
 body.about-page #main-content > .about-hero .about-hero-content > .about-hero-text {
   font-family: Arial, Helvetica, sans-serif;
   font-size: 1.22rem;
   font-weight: 400;
   line-height: 1.65;
 }
+
+/* Screens up to 850px wide (tablets and small laptops): About hero content. */
 @media (max-width: 850px) {
   body.about-page #main-content > .about-hero .about-hero-content > h1 {
     font-size: clamp(2.5rem, 8vw, 3.5rem);
     line-height: 1.08;
   }
+}
+
+/* =========================================================
+   MEMBER CONTRIBUTIONS FROM THE DATABASE (about.php, card 02)
+   Each member now has two task lists: Project 1 and Project 2.
+   VI: Mỗi thành viên có 2 danh sách công việc (Project 1 và Project 2), lấy từ bảng `about`.
+   ========================================================= */
+
+/* "PROJECT 1 — HTML & CSS" / "PROJECT 2 — PHP & MYSQL" label above each task list. */
+
+/* =====================================================================
+   5. CARD 02 — MEMBER CONTRIBUTIONS  (continued)
+   One item per row of the about table: name, ID, role badge, Project 1 / Project 2 tasks, quote.
+   VI: Đóng góp của từng thành viên.
+   ===================================================================== */
+
+body.about-page .contribution-phase {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: #b4232a;
+}
+
+/* Small red bar before the label. */
+
+/* Contribution phase — decorative ::before/::after layer. */
+body.about-page .contribution-phase::before {
+  content: "";
+  width: 1rem;
+  height: 2px;
+  border-radius: 2px;
+  background: #e2231a;
+}
+
+/* "Not added yet." when a member has no tasks for that project. */
+
+/* Contribution empty. */
+body.about-page .contribution-empty {
+  margin: 0;
+  color: #6b7280;
+  font-size: 0.875rem;
+  font-style: italic;
+}
+
+/* Notice shown when MySQL cannot be reached. */
+
+/* Contributions unavailable. */
+body.about-page .contributions-unavailable {
+  margin: 0;
+  padding: 1rem 1.25rem;
+  border: 1px dashed #f3b4b8;
+  border-radius: 12px;
+  background: #fff7f7;
+  color: #7a1c22;
+}
+
+/* Dark mode for the parts above. */
+
+/* =====================================================================
+   7. DARK MODE  (continued)
+   Same layout, dark colours (gear menu → Dark mode).
+   VI: Chế độ tối.
+   ===================================================================== */
+
+body.about-page:has(#dark-toggle:checked) .contribution-phase {
+  color: #ff6b75;
+}
+
+/* Contribution empty — dark mode. */
+body.about-page:has(#dark-toggle:checked) .contribution-empty {
+  color: #a3a3a3;
+}
+
+/* Contributions unavailable — dark mode. */
+body.about-page:has(#dark-toggle:checked) .contributions-unavailable {
+  border-color: #5a2a2e;
+  background: #1f1416;
+  color: #f3c4c7;
 }

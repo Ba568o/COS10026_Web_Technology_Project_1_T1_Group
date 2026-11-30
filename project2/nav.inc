@@ -1,5 +1,14 @@
 <?php
+/**
+ * nav.inc — the top bar of every page: logo, menu links, display settings (gear), search box, Login button.
+ * Included right after header.inc; it closes the <header class="site-header"> that header.inc opened.
+ *
+ * Uses: $currentPage (from the page) to mark the current link with aria-current="page";
+ *       $prefs (from header.inc) to tick the saved display settings;
+ *       the session to show "Login", the user's name, or "Applications" for HR.
+ */
 require_once __DIR__ . '/auth/session.php';
+// '' = visitor, 'applicant' = job seeker, 'manager' = HR. Decides which button appears at the right.
 $navRole = auth_logged_in() ? (string) ($_SESSION['role'] ?? '') : '';
 // Saved display settings from header.inc; the defaults apply if header.inc did not set them.
 $prefsNav = (isset($prefs) && is_array($prefs) ? $prefs : []) + ['theme' => 'light', 'lang' => 'en', 'font' => 'normal'];
@@ -93,8 +102,8 @@ $prefsNav = (isset($prefs) && is_array($prefs) ? $prefs : []) + ['theme' => 'lig
                   <span class="language-vi">Ngôn ngữ</span>
                 </legend>
                 <div class="pref-segment">
-                  <?php foreach (['en' => ['EN', 'English'], 'vi' => ['VI', 'Tiếng Việt']] as $langKey => [$langCode, $langLabel]): ?>
-                  <button type="submit" class="pref-segment-btn" name="language" value="<?= $langKey ?>" aria-pressed="<?= $prefsNav['lang'] === $langKey ? 'true' : 'false' ?>">
+                  <?php foreach (['en' => ['EN', 'English'], 'vi' => ['VI', 'Tiếng Việt']] as $NavlangKey => [$langCode, $langLabel]): ?>
+                  <button type="submit" class="pref-segment-btn" name="language" value="<?= $NavlangKey ?>" aria-pressed="<?= $prefsNav['lang'] === $NavlangKey ? 'true' : 'false' ?>">
                     <span class="pref-code" aria-hidden="true"><?= $langCode ?></span>
                     <?= $langLabel ?>
                   </button>
@@ -148,7 +157,7 @@ $prefsNav = (isset($prefs) && is_array($prefs) ? $prefs : []) + ['theme' => 'lig
             </form>
           </div>
 
-          <!-- Site search (both forms send GET search.php?q=..., which searches the jobs table in MySQL).
+          <!-- Site search (both forms send GET search.php?q=..., which searches the jobs table and the site pages).
                The CSS language switch shows one form at a time; only the visible form can be submitted.
                No "required": every check is done on the server in search.php. -->
           <form class="nav-search language-en" action="search.php" method="get" role="search" novalidate>
@@ -168,6 +177,7 @@ $prefsNav = (isset($prefs) && is_array($prefs) ? $prefs : []) + ['theme' => 'lig
             <input type="search" id="site-search-vi" name="q" placeholder="TÌM KIẾM" maxlength="100" />
           </form>
 
+          <!-- Right-most button: HR → link to manage.php; job seeker → their username; visitor → Login. -->
           <?php if ($navRole === 'manager'): ?>
           <a class="btn-pill" href="manage.php"><span class="language-en">Applications</span><span class="language-vi">Hồ sơ</span></a>
           <?php elseif ($navRole !== ''): ?>

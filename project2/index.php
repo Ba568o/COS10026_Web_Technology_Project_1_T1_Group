@@ -387,7 +387,9 @@ include 'nav.inc';
 
       <!-- SECTION 4: JOB PULSE — the open roles at a glance, drawn with HTML and CSS only (no JavaScript, no images).
            The chart is a real <table>, so screen readers and visitors with CSS turned off still get every number.
-           Figures match the job descriptions on jobs.php (monthly salary in USD). Update both places together. -->
+           Figures match the job descriptions on jobs.php (monthly salary in USD). Update both places together.
+           TODO (team) — KHI ĐỔI LƯƠNG / THÊM VIỆC trong bảng jobs: sửa lại các số ở đây (--min, --max, chữ "$1,800 – $3,000",
+           số vị trí theo thành phố) và dòng số liệu ở hero ("6 open roles", "$720–$3,000"). -->
       <section class="job-pulse" id="job-pulse" aria-labelledby="pulse-heading">
         <div class="home-container">
           <!-- Section heading with a decorative heartbeat line (CSS draws it in once; turned off for reduced motion). -->

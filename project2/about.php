@@ -1,4 +1,18 @@
 <?php
+/**
+ * about.php — the team page: group information, member contributions, team photo, fun facts.
+ *
+ * Requirement A7: the member contributions (Project 1 and Project 2) are read from the `about` table
+ * (database/about_helpers.php → about_fetch_members()). The other cards are fixed HTML.
+ * To change a member's contributions, edit the `about` table (or database/about_seed.php, see the TODO there).
+ */
+require_once __DIR__ . '/database/about_helpers.php';
+
+// Member contributions (Project 1 and Project 2) come from the `about` table in MySQL.
+// null = the database could not be reached; the Contributions card then shows a short notice.
+$aboutMembers = about_fetch_members();
+
+// Values read by header.inc and nav.inc.
 $pageTitle = 'About Us - T1 Health & Wellness';
 $pageDescription = 'Learn about T1 Health & Wellness – our mission, our team, and the values that drive everything we do.';
 $bodyClass = 'about-page';
@@ -193,6 +207,7 @@ include 'nav.inc';
       </section>
 
       <!-- ===== MAIN CONTENT (white area: index sidebar on the left, cards on the right) ===== -->
+      <!-- Main area: sticky section menu on the left, four cards on the right. Styles in styles/about.css. -->
       <section class="about-content-section" id="our-team">
         <div class="about-container">
           <div class="about-split-layout">
@@ -465,7 +480,7 @@ include 'nav.inc';
               </article>
               <!-- /#group-info -->
 
-              <!-- CARD 02: Member Contributions -->
+              <!-- CARD 02: Member Contributions — rows come from the `about` table (database/about_helpers.php). -->
               <article class="about-card" id="contributions">
                 <header class="about-card-header">
                   <span class="about-card-badge" aria-hidden="true">02</span>
@@ -476,21 +491,32 @@ include 'nav.inc';
                 </header>
 
                 <div class="about-card-body">
+                  <?php if ($aboutMembers === null): ?>
+                  <!-- Shown when MySQL is not running or the t1_health database is missing. -->
+                  <p class="contributions-unavailable" role="status">
+                    <span class="language-en">Member contributions are loaded from the database, which is not available right now.</span>
+                    <span class="language-vi">Đóng góp của thành viên được lấy từ cơ sở dữ liệu, hiện chưa kết nối được.</span>
+                  </p>
+                  <?php else: ?>
+                  <!-- One item per row of the `about` table (database/about_helpers.php).
+                       Every value is escaped; task text turns `backticks` into <code> through about_task_html(). -->
                   <dl class="contributions-list">
-                    <!-- ── Thai Bao Nguyen ── -->
+                    <?php foreach ($aboutMembers as $member): ?>
                     <div class="contribution-item">
                       <dt class="contribution-member">
-                        <span class="contribution-name">Thai Bao Nguyen</span>
+                        <span class="contribution-name"><?= auth_escape($member['full_name']) ?></span>
                         <span class="member-id">
                           <span class="visually-hidden">
                             <span class="language-en">Student ID:</span>
                             <span class="language-vi">Mã số sinh viên:</span>
                           </span>
-                          104848806
+                          <?= auth_escape($member['student_id']) ?>
                         </span>
-                        <span class="contribution-role role-leader">
-                          <span class="language-en">Team Leader &amp; Project Manager</span>
-                          <span class="language-vi">Trưởng nhóm &amp; Quản lý dự án</span>
+                        <!-- role_class (e.g. role-leader) only picks the badge colour; it is checked against a fixed list. -->
+                        <?php $roleClass = in_array($member['role_class'], ['role-leader', 'role-coordinator', 'role-developer'], true) ? $member['role_class'] : 'role-developer'; ?>
+                        <span class="contribution-role <?= $roleClass ?>">
+                          <span class="language-en"><?= auth_escape($member['role']['en']) ?></span>
+                          <span class="language-vi"><?= auth_escape($member['role']['vi']) ?></span>
                         </span>
                       </dt>
                       <dd class="contribution-page">
@@ -498,300 +524,44 @@ include 'nav.inc';
                           <span class="language-en">Assigned Page</span>
                           <span class="language-vi">Trang được phân công</span>
                         </span>
-                        <code class="contribution-file">index.php</code>
+                        <code class="contribution-file"><?= auth_escape($member['assigned_page']) ?></code>
                       </dd>
+                      <?php
+                      // Two task lists per member: Project 1 (HTML/CSS) and Project 2 (PHP/MySQL).
+                      $phases = [
+                          'project1' => ['Project 1 — HTML & CSS', 'Project 1 — HTML & CSS'],
+                          'project2' => ['Project 2 — PHP & MySQL', 'Project 2 — PHP & MySQL'],
+                      ];
+                      foreach ($phases as $phaseKey => [$phaseEn, $phaseVi]):
+                          $tasksEn = $member[$phaseKey]['en'] ?? [];
+                          $tasksVi = $member[$phaseKey]['vi'] ?? [];
+                      ?>
                       <dd class="contribution-details">
-                        <span class="contribution-label">
-                          <span class="language-en">Role-Specific Tasks</span>
-                          <span class="language-vi">Nhiệm vụ chuyên trách</span>
+                        <span class="contribution-label contribution-phase">
+                          <span class="language-en"><?= $phaseEn ?></span>
+                          <span class="language-vi"><?= $phaseVi ?></span>
                         </span>
+                        <?php if (!$tasksEn && !$tasksVi): ?>
+                        <p class="contribution-empty">
+                          <span class="language-en">Not added yet.</span>
+                          <span class="language-vi">Chưa cập nhật.</span>
+                        </p>
+                        <?php else: ?>
                         <ul class="contribution-tasks">
+                          <?php foreach (array_keys($tasksEn ?: $tasksVi) as $i): ?>
                           <li>
-                            <span class="language-en">
-                              Designed and developed the Home page (
-                              <code>index.php</code>
-                              ) &mdash; hero section, interactive components, and overall layout.
-                            </span>
-                            <span class="language-vi">
-                              Thiết kế và phát triển trang chủ (
-                              <code>index.php</code>
-                              ) &mdash; khu vực hero, các thành phần tương tác và bố cục tổng thể.
-                            </span>
+                            <!-- A missing translation falls back to the other language. -->
+                            <span class="language-en"><?= about_task_html((string) ($tasksEn[$i] ?? $tasksVi[$i])) ?></span>
+                            <span class="language-vi"><?= about_task_html((string) ($tasksVi[$i] ?? $tasksEn[$i])) ?></span>
                           </li>
-                          <li>
-                            <span class="language-en">Managed project tracking, sprint milestones, and task assignments via Jira.</span>
-                            <span class="language-vi">
-                              Quản lý tiến độ dự án, các mốc sprint và phân công nhiệm vụ cho thành viên thông qua Jira.
-                            </span>
-                          </li>
-                          <li>
-                            <span class="language-en">
-                              Configured and maintained the team GitHub repository, defining the branching model and PR review guidelines.
-                            </span>
-                            <span class="language-vi">
-                              Thiết lập và quản lý kho lưu trữ GitHub của nhóm, xây dựng mô hình phân nhánh và quy chuẩn đánh giá PR.
-                            </span>
-                          </li>
-                          <li>
-                            <span class="language-en">
-                              Deployed and verified the website on GitHub Pages, integrating pull requests into the
-                              <code>develop</code>
-                              branch.
-                            </span>
-                            <span class="language-vi">
-                              Triển khai và kiểm thử website trên GitHub Pages, tích hợp các pull request vào nhánh
-                              <code>develop</code>
-                              .
-                            </span>
-                          </li>
+                          <?php endforeach; ?>
                         </ul>
+                        <?php endif; ?>
                       </dd>
+                      <?php endforeach; ?>
+                      <?php if ($member['quote']['en'] !== '' || $member['quote']['vi'] !== ''): ?>
                       <dd class="contribution-quote">
-                        <blockquote>
-                          <p lang="vi" class="contribution-quote-vi">
-                            “Làm leader không phải là đứng trước chỉ đường, mà là đứng sau đảm bảo không ai bị bỏ lại.”
-                          </p>
-                          <p lang="en" class="contribution-quote-en">
-                            &ldquo;Being a leader isn&rsquo;t about standing in front pointing the way &mdash; it&rsquo;s about standing
-                            behind to ensure no one is left behind.&rdquo;
-                          </p>
-                          <footer class="contribution-quote-attr">&mdash; Thai Bao Nguyen</footer>
-                        </blockquote>
-                      </dd>
-                    </div>
-                    <!-- /.contribution-item (Thai Bao) -->
-
-                    <!-- ── Minh Hoang Bui ── -->
-                    <div class="contribution-item">
-                      <dt class="contribution-member">
-                        <span class="contribution-name">Minh Hoang Bui</span>
-                        <span class="member-id">
-                          <span class="visually-hidden">
-                            <span class="language-en">Student ID:</span>
-                            <span class="language-vi">Mã số sinh viên:</span>
-                          </span>
-                          106208127
-                        </span>
-                        <span class="contribution-role role-coordinator">
-                          <span class="language-en">Project Coordinator &amp; Code Validator</span>
-                          <span class="language-vi">Điều phối viên dự án &amp; Kiểm duyệt mã nguồn</span>
-                        </span>
-                      </dt>
-                      <dd class="contribution-page">
-                        <span class="contribution-label">
-                          <span class="language-en">Assigned Page</span>
-                          <span class="language-vi">Trang được phân công</span>
-                        </span>
-                        <code class="contribution-file">jobs.php</code>
-                      </dd>
-                      <dd class="contribution-details">
-                        <span class="contribution-label">
-                          <span class="language-en">Role-Specific Tasks</span>
-                          <span class="language-vi">Nhiệm vụ chuyên trách</span>
-                        </span>
-                        <ul class="contribution-tasks">
-                          <li>
-                            <span class="language-en">
-                              Researched industry salary benchmarks and engineered the Jobs listing page (
-                              <code>jobs.php</code>
-                              ) with accessible filter layouts.
-                            </span>
-                            <span class="language-vi">
-                              Nghiên cứu khung lương ngành và xây dựng trang danh sách việc làm (
-                              <code>jobs.php</code>
-                              ) với bộ lọc tương tác dễ tiếp cận.
-                            </span>
-                          </li>
-                          <li>
-                            <span class="language-en">
-                              Served as Project Coordinator, facilitating group communication, meeting schedules, and team agreements.
-                            </span>
-                            <span class="language-vi">
-                              Đảm nhiệm vai trò Điều phối viên dự án, duy trì trao đổi nhóm, sắp xếp lịch họp và văn bản thỏa thuận nhóm.
-                            </span>
-                          </li>
-                          <li>
-                            <span class="language-en">
-                              Conducted comprehensive W3C HTML5 and CSS3 code validation across all project files to guarantee compliance.
-                            </span>
-                            <span class="language-vi">
-                              Kiểm thử toàn diện tính hợp lệ W3C HTML5 và CSS3 trên mọi tập tin dự án để đảm bảo chuẩn tuân thủ.
-                            </span>
-                          </li>
-                          <li>
-                            <span class="language-en">Implemented accessible expand/collapse job detail toggles using pure CSS.</span>
-                            <span class="language-vi">
-                              Hiện thực hóa tính năng đóng/mở chi tiết công việc thân thiện tiếp cận hoàn toàn bằng CSS thuần.
-                            </span>
-                          </li>
-                        </ul>
-                      </dd>
-                      <dd class="contribution-quote">
-                        <blockquote>
-                          <p lang="vi" class="contribution-quote-vi">
-                            “Một trang web tốt không chỉ đẹp mắt — nó còn phải đúng và có ý nghĩa với người dùng.”
-                          </p>
-                          <p lang="en" class="contribution-quote-en">
-                            &ldquo;A great website isn&rsquo;t merely beautiful &mdash; it must be accurate and meaningful to the people who
-                            use it.&rdquo;
-                          </p>
-                          <footer class="contribution-quote-attr">&mdash; Minh Hoang Bui</footer>
-                        </blockquote>
-                      </dd>
-                    </div>
-                    <!-- /.contribution-item (Minh Hoang) -->
-
-                    <!-- ── Sy Tho Nguyen ── -->
-                    <div class="contribution-item">
-                      <dt class="contribution-member">
-                        <span class="contribution-name">Sy Tho Nguyen</span>
-                        <span class="member-id">
-                          <span class="visually-hidden">
-                            <span class="language-en">Student ID:</span>
-                            <span class="language-vi">Mã số sinh viên:</span>
-                          </span>
-                          105705546
-                        </span>
-                        <span class="contribution-role role-developer">
-                          <span class="language-en">Accessibility Specialist</span>
-                          <span class="language-vi">Chuyên viên tiếp cận Web (Accessibility)</span>
-                        </span>
-                      </dt>
-                      <dd class="contribution-page">
-                        <span class="contribution-label">
-                          <span class="language-en">Assigned Page</span>
-                          <span class="language-vi">Trang được phân công</span>
-                        </span>
-                        <code class="contribution-file">apply.php</code>
-                      </dd>
-                      <dd class="contribution-details">
-                        <span class="contribution-label">
-                          <span class="language-en">Role-Specific Tasks</span>
-                          <span class="language-vi">Nhiệm vụ chuyên trách</span>
-                        </span>
-                        <ul class="contribution-tasks">
-                          <li>
-                            <span class="language-en">
-                              Engineered the comprehensive job application form structure (
-                              <code>apply.php</code>
-                              ) using semantic HTML5 form controls and fieldsets.
-                            </span>
-                            <span class="language-vi">
-                              Xây dựng biểu mẫu ứng tuyển toàn diện (
-                              <code>apply.php</code>
-                              ) sử dụng các phần tử biểu mẫu ngữ nghĩa HTML5 và fieldset.
-                            </span>
-                          </li>
-                          <li>
-                            <span class="language-en">
-                              Served as Accessibility Specialist, auditing WCAG 2.1 AA compliance, keyboard navigation, and color contrast.
-                            </span>
-                            <span class="language-vi">
-                              Đảm nhận vai trò Chuyên viên tiếp cận Web, kiểm định chuẩn WCAG 2.1 AA, điều hướng bàn phím và độ tương phản
-                              màu sắc.
-                            </span>
-                          </li>
-                          <li>
-                            <span class="language-en">
-                              Configured thorough client-side form validations, including regex pattern matching for phone numbers and
-                              postcodes.
-                            </span>
-                            <span class="language-vi">
-                              Cấu hình kiểm tra tính hợp lệ biểu mẫu phía client chi tiết, bao gồm so khớp regex cho số điện thoại và mã bưu
-                              chính.
-                            </span>
-                          </li>
-                          <li>
-                            <span class="language-en">
-                              Ensured full accessibility support for assistive technologies and screen readers.
-                            </span>
-                            <span class="language-vi">
-                              Đảm bảo khả năng tương thích toàn diện cho công nghệ hỗ trợ và phần mềm đọc màn hình.
-                            </span>
-                          </li>
-                        </ul>
-                      </dd>
-                      <dd class="contribution-quote">
-                        <blockquote>
-                          <p lang="vi" class="contribution-quote-vi">
-                            “Một biểu mẫu chuẩn xác và mượt mà chính là sự tôn trọng thiết thực nhất đối với thời gian của người dùng.”
-                          </p>
-                          <p lang="en" class="contribution-quote-en">
-                            &ldquo;A precise and frictionless form is the most tangible way to respect our users&rsquo; time.&rdquo;
-                          </p>
-                          <footer class="contribution-quote-attr">&mdash; Sy Tho Nguyen</footer>
-                        </blockquote>
-                      </dd>
-                    </div>
-                    <!-- /.contribution-item (Sy Tho) -->
-
-                    <!-- ── Anh Vu Duong ── -->
-                    <div class="contribution-item">
-                      <dt class="contribution-member">
-                        <span class="contribution-name">Anh Vu Duong</span>
-                        <span class="member-id">
-                          <span class="visually-hidden">
-                            <span class="language-en">Student ID:</span>
-                            <span class="language-vi">Mã số sinh viên:</span>
-                          </span>
-                          106404734
-                        </span>
-                        <span class="contribution-role role-developer">
-                          <span class="language-en">Frontend Developer &amp; Responsive Tester</span>
-                          <span class="language-vi">Lập trình viên Frontend &amp; Kiểm thử giao diện</span>
-                        </span>
-                      </dt>
-                      <dd class="contribution-page">
-                        <span class="contribution-label">
-                          <span class="language-en">Assigned Page</span>
-                          <span class="language-vi">Trang được phân công</span>
-                        </span>
-                        <code class="contribution-file">about.php</code>
-                      </dd>
-                      <dd class="contribution-details">
-                        <span class="contribution-label">
-                          <span class="language-en">Role-Specific Tasks</span>
-                          <span class="language-vi">Nhiệm vụ chuyên trách</span>
-                        </span>
-                        <ul class="contribution-tasks">
-                          <li>
-                            <span class="language-en">
-                              Built the Group Information section, class schedule with valid nested lists, and full member roster with
-                              student IDs.
-                            </span>
-                            <span class="language-vi">
-                              Xây dựng phần Thông tin nhóm, lịch học với danh sách lồng hợp lệ và danh sách thành viên kèm mã sinh viên.
-                            </span>
-                          </li>
-                          <li>
-                            <span class="language-en">
-                              Conducted responsive design testing across multiple screen sizes and physical devices to ensure consistent
-                              presentation.
-                            </span>
-                            <span class="language-vi">
-                              Thực hiện kiểm thử responsive đa màn hình và trên thiết bị vật lý để đảm bảo hiển thị đồng nhất.
-                            </span>
-                          </li>
-                          <li>
-                            <span class="language-en">
-                              Sourced, formatted, and optimized team media, member quotes, and the Fun Facts summary data table.
-                            </span>
-                            <span class="language-vi">
-                              Thu thập, định dạng và tối ưu hóa hình ảnh nhóm, trích dẫn thành viên và bảng tổng hợp Fun Facts.
-                            </span>
-                          </li>
-                          <li>
-                            <span class="language-en">
-                              Implemented sticky sidebar navigation, hover micro-interactions, and pure CSS layout refinements.
-                            </span>
-                            <span class="language-vi">
-                              Thiết lập thanh điều hướng sidebar cố định (sticky), các vi tương tác hover và tinh chỉnh layout bằng CSS
-                              thuần.
-                            </span>
-                          </li>
-                        </ul>
-                      </dd>
-                      <dd class="contribution-quote">
+                        <?php if ($member['highlight_quote']): ?>
                         <!-- inline style required by assignment rubric (demonstration of inline CSS) -->
                         <blockquote
                           style="
@@ -806,18 +576,19 @@ include 'nav.inc';
                             line-height: 1.7;
                           "
                         >
-                          <p lang="vi" class="contribution-quote-vi">
-                            “Không có lỗi nào không sửa được, chỉ có code chưa commit đủ nhiều.”
-                          </p>
-                          <p lang="en" class="contribution-quote-en">
-                            &ldquo;There is no unfixable bug &mdash; only code that hasn&rsquo;t been committed enough.&rdquo;
-                          </p>
-                          <footer class="contribution-quote-attr">&mdash; Anh Vu Duong</footer>
+                        <?php else: ?>
+                        <blockquote>
+                        <?php endif; ?>
+                          <p lang="vi" class="contribution-quote-vi"><?= auth_escape($member['quote']['vi']) ?></p>
+                          <p lang="en" class="contribution-quote-en"><?= auth_escape($member['quote']['en']) ?></p>
+                          <footer class="contribution-quote-attr">&mdash; <?= auth_escape($member['full_name']) ?></footer>
                         </blockquote>
                       </dd>
+                      <?php endif; ?>
                     </div>
-                    <!-- /.contribution-item (Anh Vu) -->
+                    <?php endforeach; ?>
                   </dl>
+                  <?php endif; ?>
                 </div>
                 <!-- /.about-card-body -->
               </article>

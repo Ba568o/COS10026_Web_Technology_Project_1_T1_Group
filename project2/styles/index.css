@@ -151,7 +151,7 @@ body.index-page .home-hero {
   align-items: center;
   min-height: min(88vh, 780px);
   overflow: hidden;
-  background: #07090c url("../images/hero-poster.jpg") center / cover no-repeat;  /* shown before the video plays */
+  background: #07090c url("images/hero-poster.jpg") center / cover no-repeat;  /* shown before the video plays; styles/images/ holds images used by CSS */
   color: #ffffff;
   isolation: isolate;
 }
