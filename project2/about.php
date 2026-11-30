@@ -21,6 +21,7 @@ try {
     $pdo = null;
 }
 $members = about_fetch_all($pdo, $activePhase);
+$funFacts = about_fetch_fun_facts($pdo);
 $roleClassMap = [
     'thai-bao' => 'role-leader',
     'minh-hoang' => 'role-coordinator',
@@ -699,70 +700,24 @@ include 'nav.inc';
                         </tr>
                       </thead>
                       <tbody>
+                        <?php foreach ($funFacts as $fact): ?>
                         <tr>
-                          <th scope="row">Thai Bao Nguyen</th>
+                          <th scope="row"><?= htmlspecialchars((string) $fact['member_name'], ENT_QUOTES, 'UTF-8') ?></th>
                           <td>
-                            <span class="language-en">Hai Duong</span>
-                            <span class="language-vi">Hải Dương</span>
+                            <span class="language-en"><?= htmlspecialchars((string) $fact['hometown_en'], ENT_QUOTES, 'UTF-8') ?></span>
+                            <span class="language-vi"><?= htmlspecialchars((string) $fact['hometown_vi'], ENT_QUOTES, 'UTF-8') ?></span>
                           </td>
                           <td>
-                            <span class="language-en">Full-stack Lead</span>
-                            <span class="language-vi">Trưởng nhóm Full-stack</span>
+                            <span class="language-en"><?= htmlspecialchars((string) $fact['dream_role_en'], ENT_QUOTES, 'UTF-8') ?></span>
+                            <span class="language-vi"><?= htmlspecialchars((string) $fact['dream_role_vi'], ENT_QUOTES, 'UTF-8') ?></span>
                           </td>
-                          <td>React &amp; Spring Boot</td>
+                          <td><?= htmlspecialchars((string) $fact['favorite_tech'], ENT_QUOTES, 'UTF-8') ?></td>
                           <td>
-                            <span class="language-en">Gaming &amp; Coding</span>
-                            <span class="language-vi">Chơi game &amp; Lập trình</span>
+                            <span class="language-en"><?= htmlspecialchars((string) $fact['hobbies_en'], ENT_QUOTES, 'UTF-8') ?></span>
+                            <span class="language-vi"><?= htmlspecialchars((string) $fact['hobbies_vi'], ENT_QUOTES, 'UTF-8') ?></span>
                           </td>
                         </tr>
-                        <tr>
-                          <th scope="row">Minh Hoang Bui</th>
-                          <td>
-                            <span class="language-en">Hai Phong</span>
-                            <span class="language-vi">Hải Phòng</span>
-                          </td>
-                          <td>
-                            <span class="language-en">AI Engineer</span>
-                            <span class="language-vi">Kỹ sư Trí tuệ nhân tạo (AI)</span>
-                          </td>
-                          <td>Python &amp; React</td>
-                          <td>
-                            <span class="language-en">Music &amp; Football</span>
-                            <span class="language-vi">Âm nhạc &amp; Bóng đá</span>
-                          </td>
-                        </tr>
-                        <tr>
-                          <th scope="row">Sy Tho Nguyen</th>
-                          <td>
-                            <span class="language-en">Nghe An</span>
-                            <span class="language-vi">Nghệ An</span>
-                          </td>
-                          <td>
-                            <span class="language-en">Backend Engineer</span>
-                            <span class="language-vi">Kỹ sư Backend</span>
-                          </td>
-                          <td>Java &amp; Node.js</td>
-                          <td>
-                            <span class="language-en">Chess &amp; LeetCode</span>
-                            <span class="language-vi">Cờ vua &amp; Thuật toán (LeetCode)</span>
-                          </td>
-                        </tr>
-                        <tr>
-                          <th scope="row">Anh Vu Duong</th>
-                          <td>
-                            <span class="language-en">Ha Tinh</span>
-                            <span class="language-vi">Hà Tĩnh</span>
-                          </td>
-                          <td>
-                            <span class="language-en">UI/UX Developer</span>
-                            <span class="language-vi">Lập trình viên UI/UX</span>
-                          </td>
-                          <td>HTML5/CSS3 &amp; Vite</td>
-                          <td>
-                            <span class="language-en">Gaming &amp; Football</span>
-                            <span class="language-vi">Chơi game &amp; Bóng đá</span>
-                          </td>
-                        </tr>
+                        <?php endforeach; ?>
                       </tbody>
                       <tfoot>
                         <tr>
