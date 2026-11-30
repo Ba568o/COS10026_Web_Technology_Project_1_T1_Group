@@ -6,11 +6,28 @@
  * (database/about_helpers.php → about_fetch_members()). The other cards are fixed HTML.
  * To change a member's contributions, edit the `about` table (or database/about_seed.php, see the TODO there).
  */
+require_once __DIR__ . '/settings.php';
 require_once __DIR__ . '/database/about_helpers.php';
 
-// Member contributions (Project 1 and Project 2) come from the `about` table in MySQL.
-// null = the database could not be reached; the Contributions card then shows a short notice.
-$aboutMembers = about_fetch_members();
+// Validate phase filter against strict allowlist (zero JavaScript, server-side GET filter).
+$rawPhase = $_GET['phase'] ?? 'all';
+$activePhase = is_string($rawPhase) && in_array($rawPhase, ['all', 'P1', 'P2'], true) ? $rawPhase : 'all';
+
+// Member contributions (Project 1 and Project 2) come from the 1NF about_members + about_member_tasks tables.
+try {
+    $pdo = database_connection();
+} catch (Throwable $exception) {
+    error_log('about.php connection: ' . $exception->getMessage());
+    $pdo = null;
+}
+$members = about_fetch_all($pdo, $activePhase);
+$roleClassMap = [
+    'thai-bao' => 'role-leader',
+    'minh-hoang' => 'role-coordinator',
+    'sy-tho' => 'role-developer',
+    'anh-vu' => 'role-developer',
+    'vu' => 'role-developer',
+];
 
 // Values read by header.inc and nav.inc.
 $pageTitle = 'About Us - T1 Health & Wellness';
@@ -491,32 +508,56 @@ include 'nav.inc';
                 </header>
 
                 <div class="about-card-body">
-                  <?php if ($aboutMembers === null): ?>
-                  <!-- Shown when MySQL is not running or the t1_health database is missing. -->
-                  <p class="contributions-unavailable" role="status">
-                    <span class="language-en">Member contributions are loaded from the database, which is not available right now.</span>
-                    <span class="language-vi">Đóng góp của thành viên được lấy từ cơ sở dữ liệu, hiện chưa kết nối được.</span>
-                  </p>
-                  <?php else: ?>
-                  <!-- One item per row of the `about` table (database/about_helpers.php).
-                       Every value is escaped; task text turns `backticks` into <code> through about_task_html(). -->
+                  <!-- Zero-JS server-side phase filter bar -->
+                  <nav class="contribution-filter-bar" aria-label="Filter contributions by project phase">
+                    <a
+                      href="?phase=all#contributions"
+                      class="contribution-filter-pill"<?= $activePhase === 'all' ? ' aria-current="page"' : '' ?>
+                    >
+                      <span class="language-en">All Phases</span>
+                      <span class="language-vi">Tất cả giai đoạn</span>
+                    </a>
+                    <a
+                      href="?phase=P1#contributions"
+                      class="contribution-filter-pill"<?= $activePhase === 'P1' ? ' aria-current="page"' : '' ?>
+                    >
+                      <span class="language-en">Project 1 (HTML &amp; CSS)</span>
+                      <span class="language-vi">Project 1 (HTML &amp; CSS)</span>
+                    </a>
+                    <a
+                      href="?phase=P2#contributions"
+                      class="contribution-filter-pill"<?= $activePhase === 'P2' ? ' aria-current="page"' : '' ?>
+                    >
+                      <span class="language-en">Project 2 (PHP &amp; MySQL)</span>
+                      <span class="language-vi">Project 2 (PHP &amp; MySQL)</span>
+                    </a>
+                  </nav>
+
+                  <!-- One item per row of the 1NF about_members + about_member_tasks tables. -->
                   <dl class="contributions-list">
-                    <?php foreach ($aboutMembers as $member): ?>
+                    <?php foreach ($members as $member): ?>
+                    <?php
+                      $memberKey = (string) ($member['member_key'] ?? '');
+                      $roleClass = $roleClassMap[$memberKey] ?? 'role-developer';
+                      $isHighlighted = !empty($member['is_highlighted']) || in_array($memberKey, ['anh-vu', 'vu'], true);
+                      $phases = [
+                          'p1_tasks' => ['Project 1 (Static Web & Accessibility)', 'Project 1 (Web Tĩnh & Khả năng tiếp cận)'],
+                          'p2_tasks' => ['Project 2 (PHP & MySQL Integration)', 'Project 2 (Tích hợp PHP & MySQL)'],
+                      ];
+                    ?>
                     <div class="contribution-item">
                       <dt class="contribution-member">
-                        <span class="contribution-name"><?= auth_escape($member['full_name']) ?></span>
+                        <span class="contribution-name"><?= auth_escape((string) $member['full_name']) ?></span>
                         <span class="member-id">
                           <span class="visually-hidden">
                             <span class="language-en">Student ID:</span>
                             <span class="language-vi">Mã số sinh viên:</span>
                           </span>
-                          <?= auth_escape($member['student_id']) ?>
+                          <?= auth_escape((string) $member['student_id']) ?>
                         </span>
-                        <!-- role_class (e.g. role-leader) only picks the badge colour; it is checked against a fixed list. -->
-                        <?php $roleClass = in_array($member['role_class'], ['role-leader', 'role-coordinator', 'role-developer'], true) ? $member['role_class'] : 'role-developer'; ?>
-                        <span class="contribution-role <?= $roleClass ?>">
-                          <span class="language-en"><?= auth_escape($member['role']['en']) ?></span>
-                          <span class="language-vi"><?= auth_escape($member['role']['vi']) ?></span>
+                        <span class="contribution-role <?= auth_escape($roleClass) ?>">
+                          <span class="language-en"><?= auth_escape((string) $member['role_en']) ?></span>
+                          <span class="language-vi"><?= auth_escape((string) $member['role_vi']) ?></span>
                         </span>
                       </dt>
                       <dd class="contribution-page">
@@ -524,44 +565,33 @@ include 'nav.inc';
                           <span class="language-en">Assigned Page</span>
                           <span class="language-vi">Trang được phân công</span>
                         </span>
-                        <code class="contribution-file"><?= auth_escape($member['assigned_page']) ?></code>
+                        <code class="contribution-file">
+                          <span class="language-en"><?= auth_escape((string) $member['assigned_page_en']) ?></span>
+                          <span class="language-vi"><?= auth_escape((string) $member['assigned_page_vi']) ?></span>
+                        </code>
                       </dd>
-                      <?php
-                      // Two task lists per member: Project 1 (HTML/CSS) and Project 2 (PHP/MySQL).
-                      $phases = [
-                          'project1' => ['Project 1 — HTML & CSS', 'Project 1 — HTML & CSS'],
-                          'project2' => ['Project 2 — PHP & MySQL', 'Project 2 — PHP & MySQL'],
-                      ];
-                      foreach ($phases as $phaseKey => [$phaseEn, $phaseVi]):
-                          $tasksEn = $member[$phaseKey]['en'] ?? [];
-                          $tasksVi = $member[$phaseKey]['vi'] ?? [];
-                      ?>
-                      <dd class="contribution-details">
-                        <span class="contribution-label contribution-phase">
-                          <span class="language-en"><?= $phaseEn ?></span>
-                          <span class="language-vi"><?= $phaseVi ?></span>
-                        </span>
-                        <?php if (!$tasksEn && !$tasksVi): ?>
-                        <p class="contribution-empty">
-                          <span class="language-en">Not added yet.</span>
-                          <span class="language-vi">Chưa cập nhật.</span>
-                        </p>
-                        <?php else: ?>
-                        <ul class="contribution-tasks">
-                          <?php foreach (array_keys($tasksEn ?: $tasksVi) as $i): ?>
-                          <li>
-                            <!-- A missing translation falls back to the other language. -->
-                            <span class="language-en"><?= about_task_html((string) ($tasksEn[$i] ?? $tasksVi[$i])) ?></span>
-                            <span class="language-vi"><?= about_task_html((string) ($tasksVi[$i] ?? $tasksEn[$i])) ?></span>
-                          </li>
-                          <?php endforeach; ?>
-                        </ul>
+                      <?php foreach ($phases as $taskKey => [$phaseEn, $phaseVi]): ?>
+                        <?php $phaseTasks = $member[$taskKey] ?? []; ?>
+                        <?php if (!empty($phaseTasks)): ?>
+                        <dd class="contribution-details">
+                          <span class="contribution-label contribution-phase">
+                            <span class="language-en"><?= auth_escape($phaseEn) ?></span>
+                            <span class="language-vi"><?= auth_escape($phaseVi) ?></span>
+                          </span>
+                          <ul class="contribution-tasks">
+                            <?php foreach ($phaseTasks as $task): ?>
+                            <li>
+                              <span class="language-en"><?= about_task_html((string) ($task['en'] ?? $task['task_en'] ?? '')) ?></span>
+                              <span class="language-vi"><?= about_task_html((string) ($task['vi'] ?? $task['task_vi'] ?? '')) ?></span>
+                            </li>
+                            <?php endforeach; ?>
+                          </ul>
+                        </dd>
                         <?php endif; ?>
-                      </dd>
                       <?php endforeach; ?>
-                      <?php if ($member['quote']['en'] !== '' || $member['quote']['vi'] !== ''): ?>
+                      <?php if (($member['quote_en'] ?? '') !== '' || ($member['quote_vi'] ?? '') !== ''): ?>
                       <dd class="contribution-quote">
-                        <?php if ($member['highlight_quote']): ?>
+                        <?php if ($isHighlighted): ?>
                         <!-- inline style required by assignment rubric (demonstration of inline CSS) -->
                         <blockquote
                           style="
@@ -579,16 +609,15 @@ include 'nav.inc';
                         <?php else: ?>
                         <blockquote>
                         <?php endif; ?>
-                          <p lang="vi" class="contribution-quote-vi"><?= auth_escape($member['quote']['vi']) ?></p>
-                          <p lang="en" class="contribution-quote-en"><?= auth_escape($member['quote']['en']) ?></p>
-                          <footer class="contribution-quote-attr">&mdash; <?= auth_escape($member['full_name']) ?></footer>
+                          <p lang="vi" class="contribution-quote-vi"><?= auth_escape((string) $member['quote_vi']) ?></p>
+                          <p lang="en" class="contribution-quote-en"><?= auth_escape((string) $member['quote_en']) ?></p>
+                          <footer class="contribution-quote-attr">&mdash; <?= auth_escape((string) $member['full_name']) ?></footer>
                         </blockquote>
                       </dd>
                       <?php endif; ?>
                     </div>
                     <?php endforeach; ?>
                   </dl>
-                  <?php endif; ?>
                 </div>
                 <!-- /.about-card-body -->
               </article>
