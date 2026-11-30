@@ -6,7 +6,7 @@
  */
 require_once __DIR__ . '/users.php';   // auth_database() and the users table
 /** Returns the signup error messages, or an empty list when the input is valid. */
-function registration_errors($username, $password, $confirmation): array
+function registration_errors($username, $password, $confirmation, bool $terms = false): array
 {
     $errors = [];
     // Start with a letter, then letters, digits or underscore. Length is 3–50.
@@ -16,6 +16,7 @@ function registration_errors($username, $password, $confirmation): array
     // More than 8 characters. 72 bytes is the longest password bcrypt will use.
     if (!is_string($password) || strlen($password) <= 8 || strlen($password) > 72 || str_contains($password, "\0")) $errors[] = 'Password: more than 8 characters, up to 72. / Mật khẩu: dài hơn 8 ký tự, tối đa 72.';
     if (!is_string($confirmation) || $password !== $confirmation) $errors[] = 'Passwords do not match. / Mật khẩu không khớp.';
+    if (!$terms) $errors[] = 'Please accept the Terms of Use. / Vui lòng đồng ý với Điều khoản sử dụng.';
     return $errors;
 }
 /** Stores a new job seeker. The password is saved as a hash, not plain text. */
