@@ -9,7 +9,7 @@ Group project for **COS10026 — Web Technology** at Swinburne University of Tec
 | Folder | [`project1/`](project1/) | [`project2/`](project2/) |
 | Technology | HTML5 + CSS3 (static) | PHP 8 + MySQL (PDO), HTML5 + CSS3 |
 | JavaScript | None | None |
-| Data | Written into the pages | `jobs`, `eoi`, `about`, `users`, `hr_users` tables |
+| Data | Written into the pages | `jobs`, `eoi`, `about_members`, `about_member_tasks`, `about_fun_facts`, `users`, `hr_users` tables |
 | Run with | Any static server, or open the file | PHP built-in server + MySQL/MariaDB |
 | Details | [project1/README.md](project1/README.md) | [project2/README.md](project2/README.md) |
 
@@ -25,7 +25,7 @@ GitHub Pages cannot run PHP, so Project 2 only runs locally.
 | Sy Tho Nguyen | 105705546 | Developer | Apply (`apply`) |
 | Anh Vu Duong | 106404734 | Developer | About (`about`) |
 
-The task lists for each member are on the About page of each project. In Project 2 they come from the `about` table.
+The task lists for each member are on the About page of each project. In Project 2 they come from the `about_members` and `about_member_tasks` tables.
 
 ## Repository structure
 
@@ -45,10 +45,10 @@ The task lists for each member are on the About page of each project. In Project
     ├── header.inc  nav.inc  footer.inc
     ├── settings.php        ← MySQL connection settings
     ├── preferences.php     ← saves language / theme / text size in cookies
-    ├── login.php  user_login.php  hr_login.php  signup.php  logout.php  hr_cv.php
+    ├── login.php  user_login.php  hr_login.php  signup.php  logout.php  hr_cv.php  tos.php
     ├── auth/               ← sessions, CSRF, accounts, login lockout
     ├── database/           ← t1_health.sql, table helpers and seed data
-    ├── includes/           ← shared form options and the search index
+    ├── includes/           ← lang.php (EN/VI text), shared form options, the search index
     ├── images/
     ├── styles/             ← style.css (shared) + one CSS file per page
     │   └── images/
@@ -83,7 +83,7 @@ HR login for `manage.php`: **`admin` / `admin`**. More accounts and troubleshoot
 
 ## Features across both projects
 
-- English / Vietnamese language switch, dark mode and five text sizes, all without JavaScript. Project 1 switches with CSS only. Project 2 also saves the choice in cookies, so it stays the same on every page.
+- English / Vietnamese language switch, dark mode and five text sizes, all without JavaScript. Project 1 switches with CSS only. Project 2 saves the choice in cookies, so it stays the same on every page, and PHP (`includes/lang.php`) prints each page in the chosen language.
 - Responsive layout for desktop, tablet and phone.
 - Accessibility: skip link, form labels, visible keyboard focus, ARIA attributes, support for reduced motion.
 - Project 2 adds:
