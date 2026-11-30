@@ -16,11 +16,10 @@ require_once __DIR__ . '/auth/session.php';
 require_once __DIR__ . '/auth/users.php';
 require_once __DIR__ . '/database/eoi_helpers.php';
 
-/** Builds one English and one Vietnamese span for the language switch. */
+/** Returns the English or Vietnamese text for the active language (lang.php), HTML-escaped. */
 function manage_line(string $en, string $vi): string
 {
-    // The stylesheet shows one span at a time from the language switch.
-    return '<span class="language-en">' . auth_escape($en) . '</span><span class="language-vi">' . auth_escape($vi) . '</span>';
+    return auth_escape(t1_text($en, $vi));
 }
 
 // Not signed in as HR → redirect to login.php (auth/session.php).
@@ -255,42 +254,41 @@ include __DIR__ . '/nav.inc';
   <?php if (is_array($error)): ?><p class="manage-error" role="alert"><?= manage_line($error[0], $error[1]) ?></p><?php endif; ?>
 
   <!-- PANEL 1: search and sort (GET form, so the filters stay in the address bar and can be bookmarked).
-       The form is printed twice, once per language; CSS shows the one that matches the language switch. -->
+       The labels come from $copy, picked for the active language with lang.php. -->
   <section class="manage-panel" aria-labelledby="search-heading">
     <h2 id="search-heading"><?= manage_line('Find records', 'Tìm hồ sơ') ?></h2>
-    <?php foreach (['en' => ['Search CV name', 'CV file name', 'Filter', 'Status', 'Any status', 'Job reference', 'First name', 'Last name', 'Sort by', 'Order', 'Ascending', 'Descending', 'Show results'], 'vi' => ['Tìm tên CV', 'Tên tệp CV', 'Lọc', 'Trạng thái', 'Mọi trạng thái', 'Mã việc', 'Tên', 'Họ', 'Sắp xếp theo', 'Thứ tự', 'Tăng dần', 'Giảm dần', 'Xem kết quả']] as $lang => $copy): ?>
-      <form method="get" action="manage.php" class="manage-search language-<?= $lang ?>">
+    <?php $lang = t1_lang(); $copy = ['en' => ['Search CV name', 'CV file name', 'Filter', 'Status', 'Any status', 'Job reference', 'First name', 'Last name', 'Sort by', 'Order', 'Ascending', 'Descending', 'Show results'], 'vi' => ['Tìm tên CV', 'Tên tệp CV', 'Lọc', 'Trạng thái', 'Mọi trạng thái', 'Mã việc', 'Tên', 'Họ', 'Sắp xếp theo', 'Thứ tự', 'Tăng dần', 'Giảm dần', 'Xem kết quả']][$lang]; ?>
+      <form method="get" action="manage.php" class="manage-search">
         <h3><?= auth_escape($copy[0]) ?></h3>
-        <label for="cv-<?= $lang ?>"><?= auth_escape($copy[1]) ?></label>
-        <input id="cv-<?= $lang ?>" name="cv" maxlength="255" value="<?= auth_escape($cvName) ?>" placeholder="cv.pdf">
+        <label for="cv"><?= auth_escape($copy[1]) ?></label>
+        <input id="cv" name="cv" maxlength="255" value="<?= auth_escape($cvName) ?>" placeholder="cv.pdf">
         <h3><?= auth_escape($copy[2]) ?></h3>
-        <label for="status-filter-<?= $lang ?>"><?= auth_escape($copy[3]) ?></label>
-        <select id="status-filter-<?= $lang ?>" name="status">
+        <label for="status-filter"><?= auth_escape($copy[3]) ?></label>
+        <select id="status-filter" name="status">
           <option value=""><?= auth_escape($copy[4]) ?></option>
           <?php foreach ($statuses as $status): ?>
-            <option value="<?= auth_escape($status) ?>" <?= $statusFilter === $status ? 'selected' : '' ?>><?= auth_escape($lang === 'en' ? $status : $statusLabels[$status]) ?></option>
+            <option value="<?= auth_escape($status) ?>" <?= $statusFilter === $status ? 'selected' : '' ?>><?= auth_escape(t1_text($status, $statusLabels[$status])) ?></option>
           <?php endforeach; ?>
         </select>
-        <label for="job-reference-<?= $lang ?>"><?= auth_escape($copy[5]) ?></label>
-        <input id="job-reference-<?= $lang ?>" name="job_reference" maxlength="5" value="<?= auth_escape($jobReference) ?>" placeholder="AB123">
-        <label for="first-name-<?= $lang ?>"><?= auth_escape($copy[6]) ?></label>
-        <input id="first-name-<?= $lang ?>" name="first_name" maxlength="50" value="<?= auth_escape($firstName) ?>">
-        <label for="last-name-<?= $lang ?>"><?= auth_escape($copy[7]) ?></label>
-        <input id="last-name-<?= $lang ?>" name="last_name" maxlength="50" value="<?= auth_escape($lastName) ?>">
-        <label for="sort-<?= $lang ?>"><?= auth_escape($copy[8]) ?></label>
-        <select id="sort-<?= $lang ?>" name="sort">
+        <label for="job-reference"><?= auth_escape($copy[5]) ?></label>
+        <input id="job-reference" name="job_reference" maxlength="5" value="<?= auth_escape($jobReference) ?>" placeholder="AB123">
+        <label for="first-name"><?= auth_escape($copy[6]) ?></label>
+        <input id="first-name" name="first_name" maxlength="50" value="<?= auth_escape($firstName) ?>">
+        <label for="last-name"><?= auth_escape($copy[7]) ?></label>
+        <input id="last-name" name="last_name" maxlength="50" value="<?= auth_escape($lastName) ?>">
+        <label for="sort"><?= auth_escape($copy[8]) ?></label>
+        <select id="sort" name="sort">
           <?php foreach ($sortFields as $field => $label): ?>
-            <option value="<?= auth_escape($field) ?>" <?= $sort === $field ? 'selected' : '' ?>><?= auth_escape($label[$lang === 'en' ? 0 : 1]) ?></option>
+            <option value="<?= auth_escape($field) ?>" <?= $sort === $field ? 'selected' : '' ?>><?= auth_escape(t1_text($label[0], $label[1])) ?></option>
           <?php endforeach; ?>
         </select>
-        <label for="dir-<?= $lang ?>"><?= auth_escape($copy[9]) ?></label>
-        <select id="dir-<?= $lang ?>" name="dir">
+        <label for="dir"><?= auth_escape($copy[9]) ?></label>
+        <select id="dir" name="dir">
           <option value="asc" <?= $dir === 'asc' ? 'selected' : '' ?>><?= auth_escape($copy[10]) ?></option>
           <option value="desc" <?= $dir === 'desc' ? 'selected' : '' ?>><?= auth_escape($copy[11]) ?></option>
         </select>
         <button type="submit"><?= auth_escape($copy[12]) ?></button>
       </form>
-    <?php endforeach; ?>
     <p class="manage-hint"><?= manage_line('Leave search and filters empty to see 15 CVs per page. A name filter matches the exact first name, last name, or both.', 'Để trống ô tìm và bộ lọc để xem 15 CV mỗi trang. Lọc tên khớp đúng tên, họ, hoặc cả hai.') ?></p>
   </section>
 
@@ -343,19 +341,18 @@ include __DIR__ . '/nav.inc';
                 <td><a href="hr_cv.php?eoi=<?= (int) $record['EOInumber'] ?>"><?= auth_escape($record['cv_name']) ?></a></td>
                 <td><?= auth_escape((string) $record['created_at']) ?></td>
                 <td>
-                  <?php foreach (['en' => 'Update', 'vi' => 'Cập nhật'] as $lang => $updateLabel): ?>
-                  <form method="post" action="manage.php?<?= auth_escape(http_build_query($query)) ?>" class="language-<?= $lang ?>"><?= auth_csrf_field() ?>
+                  <?php $updateLabel = t1_text('Update', 'Cập nhật'); ?>
+                  <form method="post" action="manage.php?<?= auth_escape(http_build_query($query)) ?>"><?= auth_csrf_field() ?>
                     <input type="hidden" name="action" value="status">
                     <input type="hidden" name="eoi_number" value="<?= (int) $record['EOInumber'] ?>">
-                    <label class="visually-hidden" for="status-<?= $lang ?>-<?= (int) $record['EOInumber'] ?>"><?= $lang === 'en' ? 'Status for EOI ' . (int) $record['EOInumber'] : 'Trạng thái EOI ' . (int) $record['EOInumber'] ?></label>
-                    <select id="status-<?= $lang ?>-<?= (int) $record['EOInumber'] ?>" name="status">
+                    <label class="visually-hidden" for="status-<?= (int) $record['EOInumber'] ?>"><?= manage_line('Status for EOI ' . (int) $record['EOInumber'], 'Trạng thái EOI ' . (int) $record['EOInumber']) ?></label>
+                    <select id="status-<?= (int) $record['EOInumber'] ?>" name="status">
                       <?php foreach ($statuses as $status): ?>
-                        <option value="<?= auth_escape($status) ?>" <?= $record['status'] === $status ? 'selected' : '' ?>><?= auth_escape($lang === 'en' ? $status : $statusLabels[$status]) ?></option>
+                        <option value="<?= auth_escape($status) ?>" <?= $record['status'] === $status ? 'selected' : '' ?>><?= auth_escape(t1_text($status, $statusLabels[$status])) ?></option>
                       <?php endforeach; ?>
                     </select>
                     <button type="submit"><?= auth_escape($updateLabel) ?></button>
                   </form>
-                  <?php endforeach; ?>
                 </td>
               </tr>
             <?php endforeach; ?>
