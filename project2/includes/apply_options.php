@@ -8,8 +8,8 @@
 
 // (Hoang) Keep the 5 original positions plus the 4 roles linked from jobs.php so validation and the dropdown share one list.
 // value => [English label, Vietnamese label]
-// TODO (team) — KHI THÊM VIỆC MỚI: thêm vị trí vào đây (form và phần kiểm tra trong process_eoi.php dùng chung danh sách này).
-//   Giá trị (bên trái) phải khớp cột apply_position của việc đó trong bảng jobs / database/jobs_seed.php.
+// TODO (team) — WHEN ADDING A JOB: add its position here too (the form and the checks in process_eoi.php share this list).
+//   The key (left) must match that job's apply_position column in the jobs table / database/jobs_seed.php.
 $applyPositionLabels = [
     'president' => ['President', 'Chủ tịch'],
     'vice-president' => ['Vice President', 'Phó chủ tịch'],

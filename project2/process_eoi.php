@@ -92,7 +92,7 @@ $values['terms'] = isset($_POST['terms']);
 // ---------------------------------------------------------------------------
 // 3. Validate formats (all checks run here; the form has novalidate)
 // ---------------------------------------------------------------------------
-// Each message is "English / Tiếng Việt"; apply.php shows the half that matches the language.
+// Each message is "English / Vietnamese"; apply.php shows the half that matches the language.
 $errors = [];
 
 // Names: 1–50 letters. \p{L} accepts accented letters such as "Nguyễn"; spaces, dots, apostrophes and hyphens are allowed.

@@ -3,7 +3,7 @@
    Apply page: hero with team animation, guide sidebar, the application form, result messages.
    Loaded by: apply.php ($pageStylesheet = 'apply.css')
 
-   CONTENTS (in file order) / MỤC LỤC
+   CONTENTS (in file order)
      1. Shared helpers
      2. Hero & team animation
      3. Layout: guide sidebar + form
@@ -19,7 +19,7 @@
      - Every block starts with a banner like the one above; "(continued)" means a later part of the same block.
      - Rules containing body:has(#dark-toggle:checked) are dark mode (gear menu → Dark mode).
      - @media (max-width: ...) blocks change the layout for tablets and phones.
-     - .language-en / .language-vi spans: CSS shows one language at a time (gear menu → Language).
+     - Language: PHP prints the text in the chosen language (includes/lang.php), so no CSS is needed to switch it.
    ===================================================================== */
 /* T1 Health & Wellness — APPLY STYLES
    Split from the original combined stylesheet without changing declarations. */
@@ -27,7 +27,6 @@
 /* =====================================================================
    1. SHARED HELPERS
    Container width, small labels used across the page.
-   VI: Khung nội dung và nhãn dùng chung.
    ===================================================================== */
 
 body.apply-page .container {
@@ -39,7 +38,6 @@ body.apply-page .container {
 /* =====================================================================
    4. FORM SECTIONS & FIELDS
    Fieldsets, labels, inputs, help text, placeholders.
-   VI: Các phần và ô nhập của biểu mẫu.
    ===================================================================== */
 
 body.apply-page .eyebrow {
@@ -67,7 +65,6 @@ body.apply-page .optional {
 /* =====================================================================
    2. HERO & TEAM ANIMATION
    Top banner and the animated team illustration (pure CSS).
-   VI: Phần đầu trang và hình minh họa động.
    ===================================================================== */
 
 body.apply-page .hero {
@@ -147,7 +144,6 @@ body.apply-page .team-caption {
 /* =====================================================================
    3. LAYOUT — GUIDE SIDEBAR + FORM
    Application steps on the left, the form on the right.
-   VI: Bố cục hướng dẫn bên trái, biểu mẫu bên phải.
    ===================================================================== */
 
 body.apply-page .application-section {
@@ -158,7 +154,6 @@ body.apply-page .application-section {
 /* =====================================================================
    4. FORM SECTIONS & FIELDS  (continued)
    Fieldsets, labels, inputs, help text, placeholders.
-   VI: Các phần và ô nhập của biểu mẫu.
    ===================================================================== */
 
 body.apply-page .application-layout {
@@ -178,7 +173,6 @@ body.apply-page .sidebar-content {
 /* =====================================================================
    3. LAYOUT — GUIDE SIDEBAR + FORM  (continued)
    Application steps on the left, the form on the right.
-   VI: Bố cục hướng dẫn bên trái, biểu mẫu bên phải.
    ===================================================================== */
 
 body.apply-page .application-sidebar h2 {
@@ -272,7 +266,6 @@ body.apply-page .application-card {
 /* =====================================================================
    4. FORM SECTIONS & FIELDS  (continued)
    Fieldsets, labels, inputs, help text, placeholders.
-   VI: Các phần và ô nhập của biểu mẫu.
    ===================================================================== */
 
 body.apply-page .form-heading {
@@ -379,7 +372,6 @@ body.apply-page .form-group > label, body.apply-page .field-label {
 /* =====================================================================
    5. RADIO BUTTONS, CHECKBOXES & TERMS
    Gender radios, skill checkboxes, terms agreement.
-   VI: Nút chọn, ô tích và điều khoản.
    ===================================================================== */
 
 body.apply-page .form-group input:not([type="radio"]):not([type="checkbox"]), body.apply-page .form-group select, body.apply-page .form-group textarea {
@@ -397,7 +389,6 @@ body.apply-page .form-group input:not([type="radio"]):not([type="checkbox"]), bo
 /* =====================================================================
    4. FORM SECTIONS & FIELDS  (continued)
    Fieldsets, labels, inputs, help text, placeholders.
-   VI: Các phần và ô nhập của biểu mẫu.
    ===================================================================== */
 
 body.apply-page .form-group textarea {
@@ -435,7 +426,6 @@ body.apply-page .form-help {
 /* =====================================================================
    6. BUTTONS
    Submit and Reset buttons, the CV file button.
-   VI: Các nút bấm.
    ===================================================================== */
 
 body.apply-page .file-note {
@@ -445,7 +435,6 @@ body.apply-page .file-note {
 /* =====================================================================
    4. FORM SECTIONS & FIELDS  (continued)
    Fieldsets, labels, inputs, help text, placeholders.
-   VI: Các phần và ô nhập của biểu mẫu.
    ===================================================================== */
 
 body.apply-page .form-group input[type="file"] {
@@ -455,7 +444,6 @@ body.apply-page .form-group input[type="file"] {
 /* =====================================================================
    6. BUTTONS  (continued)
    Submit and Reset buttons, the CV file button.
-   VI: Các nút bấm.
    ===================================================================== */
 
 body.apply-page .form-group input[type="file"]::file-selector-button {
@@ -479,7 +467,6 @@ body.apply-page .form-group input[type="file"]::file-selector-button:hover {
 /* =====================================================================
    5. RADIO BUTTONS, CHECKBOXES & TERMS  (continued)
    Gender radios, skill checkboxes, terms agreement.
-   VI: Nút chọn, ô tích và điều khoản.
    ===================================================================== */
 
 body.apply-page .radio-group {
@@ -584,7 +571,6 @@ body.apply-page .terms-label a {
 /* =====================================================================
    4. FORM SECTIONS & FIELDS  (continued)
    Fieldsets, labels, inputs, help text, placeholders.
-   VI: Các phần và ô nhập của biểu mẫu.
    ===================================================================== */
 
 body.apply-page .form-buttons {
@@ -600,7 +586,6 @@ body.apply-page .form-buttons {
 /* =====================================================================
    6. BUTTONS  (continued)
    Submit and Reset buttons, the CV file button.
-   VI: Các nút bấm.
    ===================================================================== */
 
 body.apply-page .btn {
@@ -645,7 +630,6 @@ body.apply-page .btn-reset:hover {
 /* =====================================================================
    1. SHARED HELPERS  (continued)
    Container width, small labels used across the page.
-   VI: Khung nội dung và nhãn dùng chung.
    ===================================================================== */
 
 @media (max-width: 900px) {
@@ -700,7 +684,6 @@ body.apply-page .step-text{
 /* =====================================================================
    2. HERO & TEAM ANIMATION  (continued)
    Top banner and the animated team illustration (pure CSS).
-   VI: Phần đầu trang và hình minh họa động.
    ===================================================================== */
 
 @media (max-width: 600px) {
@@ -746,7 +729,6 @@ body.apply-page .btn{
 /* =====================================================================
    9. DARK MODE
    Same layout, dark colours (gear menu → Dark mode).
-   VI: Chế độ tối.
    ===================================================================== */
 
 body.apply-page.apply-page:has(#dark-toggle:checked) {
@@ -811,7 +793,7 @@ body.apply-page.apply-page:has(#dark-toggle:checked) .btn-reset {
   color: #dddddd;
 }
 
-/* Visitors who ask for less motion: animations and transitions are turned off. / Giảm chuyển động. */
+/* Visitors who ask for less motion: animations and transitions are turned off. */
 @media (prefers-reduced-motion: reduce) {
 html:has(body.apply-page.apply-page){
     scroll-behavior: auto;
@@ -821,7 +803,6 @@ html:has(body.apply-page.apply-page){
 /* =====================================================================
    8. FOOTER OVERRIDES
    Footer adjustments on this page.
-   VI: Chỉnh footer cho trang Apply.
    ===================================================================== */
 
 body.apply-page .site-footer {
@@ -1081,7 +1062,7 @@ body.apply-page .footer-status{
   }
 }
 
-/* Visitors who ask for less motion: animations and transitions are turned off. / Giảm chuyển động. */
+/* Visitors who ask for less motion: animations and transitions are turned off. */
 @media (prefers-reduced-motion: reduce) {
 body.apply-page .footer-back-to-top, body.apply-page .footer-back-to-top i, body.apply-page .footer-links a{
     transition: none;
@@ -1118,7 +1099,6 @@ body.apply-page .footer-links a:hover, body.apply-page .footer-links a:focus-vis
 /* =====================================================================
    2. HERO & TEAM ANIMATION  (continued)
    Top banner and the animated team illustration (pure CSS).
-   VI: Phần đầu trang và hình minh họa động.
    ===================================================================== */
 
 body.apply-page .apply-team-animation {
@@ -1399,7 +1379,6 @@ body.apply-page .team-note-two{
 /* =====================================================================
    9. DARK MODE  (continued)
    Same layout, dark colours (gear menu → Dark mode).
-   VI: Chế độ tối.
    ===================================================================== */
 
 body.apply-page.apply-page:has(#dark-toggle:checked) .team-message-card {
@@ -1414,7 +1393,7 @@ body.apply-page.apply-page:has(#dark-toggle:checked) .team-floating-note {
   color: #ff6879;
 }
 
-/* Visitors who ask for less motion: animations and transitions are turned off. / Giảm chuyển động. */
+/* Visitors who ask for less motion: animations and transitions are turned off. */
 @media (prefers-reduced-motion: reduce) {
 body.apply-page .apply-team-animation, body.apply-page .team-orbit, body.apply-page .team-member, body.apply-page .team-message-card, body.apply-page .team-floating-note, body.apply-page .team-spark{
     animation: none;
@@ -1424,7 +1403,6 @@ body.apply-page .apply-team-animation, body.apply-page .team-orbit, body.apply-p
 /* =====================================================================
    2. HERO & TEAM ANIMATION  (continued)
    Top banner and the animated team illustration (pure CSS).
-   VI: Phần đầu trang và hình minh họa động.
    ===================================================================== */
 
 body.apply-page #main-content .hero > .container.hero-layout {
@@ -1485,7 +1463,6 @@ body.apply-page #main-content .hero > .container.hero-layout > .apply-team-anima
 /* =====================================================================
    4. FORM SECTIONS & FIELDS  (continued)
    Fieldsets, labels, inputs, help text, placeholders.
-   VI: Các phần và ô nhập của biểu mẫu.
    ===================================================================== */
 
 body.apply-page .placeholder-field {
@@ -1530,7 +1507,6 @@ body.apply-page .placeholder-field > input:focus ~ .input-placeholder, body.appl
 /* =====================================================================
    9. DARK MODE  (continued)
    Same layout, dark colours (gear menu → Dark mode).
-   VI: Chế độ tối.
    ===================================================================== */
 
 body.apply-page.apply-page:has(#dark-toggle:checked) .placeholder-field .input-placeholder {
@@ -1540,7 +1516,6 @@ body.apply-page.apply-page:has(#dark-toggle:checked) .placeholder-field .input-p
 /* =====================================================================
    4. FORM SECTIONS & FIELDS  (continued)
    Fieldsets, labels, inputs, help text, placeholders.
-   VI: Các phần và ô nhập của biểu mẫu.
    ===================================================================== */
 
 @media (max-width: 600px) {
@@ -1553,7 +1528,6 @@ body.apply-page .placeholder-field .input-placeholder{
 /* =====================================================================
    6. BUTTONS  (continued)
    Submit and Reset buttons, the CV file button.
-   VI: Các nút bấm.
    ===================================================================== */
 
 body.apply-page .file-input-wrap {
@@ -1565,7 +1539,6 @@ body.apply-page .file-input-wrap {
 /* =====================================================================
    4. FORM SECTIONS & FIELDS  (continued)
    Fieldsets, labels, inputs, help text, placeholders.
-   VI: Các phần và ô nhập của biểu mẫu.
    ===================================================================== */
 
 body.apply-page .form-group input[type="file"] {
@@ -1577,7 +1550,6 @@ body.apply-page .form-group input[type="file"] {
 /* =====================================================================
    6. BUTTONS  (continued)
    Submit and Reset buttons, the CV file button.
-   VI: Các nút bấm.
    ===================================================================== */
 
 body.apply-page .form-group input[type="file"]::file-selector-button {
@@ -1625,7 +1597,6 @@ body.apply-page .file-input-wrap:hover .file-button-label {
 /* =====================================================================
    4. FORM SECTIONS & FIELDS  (continued)
    Fieldsets, labels, inputs, help text, placeholders.
-   VI: Các phần và ô nhập của biểu mẫu.
    ===================================================================== */
 
 @media (max-width: 700px) {
@@ -1659,7 +1630,6 @@ body.apply-page .placeholder-field .input-placeholder{
 /* =====================================================================
    6. BUTTONS  (continued)
    Submit and Reset buttons, the CV file button.
-   VI: Các nút bấm.
    ===================================================================== */
 
 body.apply-page #main-content .file-input-wrap .file-button-label {
@@ -1694,7 +1664,6 @@ body.apply-page #main-content .form-buttons .btn-submit:focus-visible {
 /* =====================================================================
    2. HERO & TEAM ANIMATION  (continued)
    Top banner and the animated team illustration (pure CSS).
-   VI: Phần đầu trang và hình minh họa động.
    ===================================================================== */
 
 body.apply-page #main-content .hero h1 {
@@ -1756,7 +1725,6 @@ body.apply-page #main-content > .hero .hero-text {
 /* =====================================================================
    9. DARK MODE  (continued)
    Same layout, dark colours (gear menu → Dark mode).
-   VI: Chế độ tối.
    ===================================================================== */
 
 body.apply-page:has(#dark-toggle:checked) #main-content > .hero { background: #111; }
@@ -1770,7 +1738,6 @@ body.apply-page:has(#dark-toggle:checked) #main-content > .hero .hero-text { col
 /* =====================================================================
    2. HERO & TEAM ANIMATION  (continued)
    Top banner and the animated team illustration (pure CSS).
-   VI: Phần đầu trang và hình minh họa động.
    ===================================================================== */
 
 @media (max-width: 850px) {
@@ -1811,7 +1778,7 @@ body.apply-page #main-content > .hero .hero-content > .btn-submit { animation-de
   to { opacity: 1; transform: translateY(0); }
 }
 
-/* Visitors who ask for less motion: animations and transitions are turned off. / Giảm chuyển động. */
+/* Visitors who ask for less motion: animations and transitions are turned off. */
 @media (prefers-reduced-motion: reduce) {
   body.apply-page #main-content > .hero .hero-content > .tag,
   body.apply-page #main-content > .hero .hero-content > h1,
@@ -1858,7 +1825,6 @@ body.apply-page #main-content > .hero .hero-content > .hero-text {
 /* =====================================================================
    7. RESULT MESSAGES
    Green box with the EOI number, red box with the errors from process_eoi.php.
-   VI: Thông báo kết quả nộp đơn.
    ===================================================================== */
 
 .application-feedback {
@@ -1998,7 +1964,6 @@ body.apply-page .match-pages a {
 /* =====================================================================
    9. DARK MODE  (continued)
    Same layout, dark colours (gear menu → Dark mode).
-   VI: Chế độ tối.
    ===================================================================== */
 
 body:has(#dark-toggle:checked).apply-page .match-intro,
@@ -2025,7 +1990,6 @@ body:has(#dark-toggle:checked).apply-page .match-filters select {
 /* =====================================================================
    7. RESULT MESSAGES  (continued)
    Green box with the EOI number, red box with the errors from process_eoi.php.
-   VI: Thông báo kết quả nộp đơn.
    ===================================================================== */
 
 .apply-result { margin: 0 0 1.25rem; padding: 1rem 1.1rem; border-radius: .375rem; }
@@ -2042,7 +2006,6 @@ body:has(#dark-toggle:checked).apply-page .match-filters select {
 /* =====================================================================
    9. DARK MODE  (continued)
    Same layout, dark colours (gear menu → Dark mode).
-   VI: Chế độ tối.
    ===================================================================== */
 
 body:has(#dark-toggle:checked).apply-page .apply-result.ok { background: #16301f; color: #d7f0df; }

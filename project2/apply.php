@@ -74,30 +74,16 @@ include 'nav.inc';
         <div class="container hero-layout">
           <div class="hero-content">
             <p class="tag">
-              <span class="language-en">YOUR FUTURE AT T1</span>
-              <span class="language-vi">TƯƠNG LAI CỦA BẠN TẠI T1</span>
+              <?= t1_e('YOUR FUTURE AT T1', 'TƯƠNG LAI CỦA BẠN TẠI T1') ?>
             </p>
             <h1 id="apply-heading">
-              <span class="language-en">
-                Great things start
-                <br />
-                with you.
-              </span>
-              <span class="language-vi">
-                Những điều tuyệt vời
-                <br />
-                bắt đầu từ bạn.
-              </span>
+              <?= t1_text('Great things start <br /> with you.', 'Những điều tuyệt vời <br /> bắt đầu từ bạn.') ?>
             </h1>
             <p class="hero-text">
-              <span class="language-en">
-                Bring your curiosity, your ideas, and your ambition. Let&rsquo;s take the next step, together.
-              </span>
-              <span class="language-vi">Hãy mang theo sự tò mò, ý tưởng và khát vọng của bạn. Cùng nhau bước tiếp.</span>
+              <?= t1_e('Bring your curiosity, your ideas, and your ambition. Let’s take the next step, together.', 'Hãy mang theo sự tò mò, ý tưởng và khát vọng của bạn. Cùng nhau bước tiếp.') ?>
             </p>
             <a class="btn btn-submit" href="jobs.php">
-              <span class="language-en">Explore open roles</span>
-              <span class="language-vi">Xem vị trí đang tuyển</span>
+              <?= t1_e('Explore open roles', 'Xem vị trí đang tuyển') ?>
               <i class="fa-solid fa-arrow-right-long" aria-hidden="true"></i>
             </a>
           </div>
@@ -122,20 +108,10 @@ include 'nav.inc';
             <div class="team-message-card">
               <img src="images/logo.png" alt="" class="team-logo" />
               <p>
-                <span class="language-en">
-                  Different strengths.
-                  <br />
-                  <strong>One team.</strong>
-                </span>
-                <span class="language-vi">
-                  Khác biệt về thế mạnh.
-                  <br />
-                  <strong>Một đội ngũ.</strong>
-                </span>
+                <?= t1_text('Different strengths. <br /> <strong>One team.</strong>', 'Khác biệt về thế mạnh. <br /> <strong>Một đội ngũ.</strong>') ?>
               </p>
               <span class="team-caption">
-                <span class="language-en">That&rsquo;s the T1 spirit.</span>
-                <span class="language-vi">Đó chính là tinh thần T1.</span>
+                <?= t1_e('That’s the T1 spirit.', 'Đó chính là tinh thần T1.') ?>
               </span>
             </div>
 
@@ -159,24 +135,13 @@ include 'nav.inc';
             <aside class="application-sidebar" aria-label="Application guide">
               <div class="sidebar-content">
                 <p class="eyebrow">
-                  <span class="language-en">YOUR APPLICATION</span>
-                  <span class="language-vi">HỒ SƠ ỨNG TUYỂN</span>
+                  <?= t1_e('YOUR APPLICATION', 'HỒ SƠ ỨNG TUYỂN') ?>
                 </p>
                 <h2>
-                  <span class="language-en">
-                    A little about you.
-                    <br />
-                    A world of possibility.
-                  </span>
-                  <span class="language-vi">
-                    Một chút về bạn.
-                    <br />
-                    Một thế giới cơ hội.
-                  </span>
+                  <?= t1_text('A little about you. <br /> A world of possibility.', 'Một chút về bạn. <br /> Một thế giới cơ hội.') ?>
                 </h2>
                 <p class="sidebar-description">
-                  <span class="language-en">Have your job reference ready, then tell us what you can bring to the team.</span>
-                  <span class="language-vi">Hãy chuẩn bị mã tham chiếu công việc, rồi cho chúng tôi biết bạn mang đến điều gì.</span>
+                  <?= t1_e('Have your job reference ready, then tell us what you can bring to the team.', 'Hãy chuẩn bị mã tham chiếu công việc, rồi cho chúng tôi biết bạn mang đến điều gì.') ?>
                 </p>
                 <nav class="section-nav" aria-label="Jump to application section">
                   <ol>
@@ -184,11 +149,9 @@ include 'nav.inc';
                       <a href="#personal-info">
                         <span class="step-number">01</span>
                         <span class="step-text">
-                          <span class="language-en">Personal information</span>
-                          <span class="language-vi">Thông tin cá nhân</span>
+                          <?= t1_e('Personal information', 'Thông tin cá nhân') ?>
                           <small>
-                            <span class="language-en">Start with the basics</span>
-                            <span class="language-vi">Bắt đầu từ thông tin cơ bản</span>
+                            <?= t1_e('Start with the basics', 'Bắt đầu từ thông tin cơ bản') ?>
                           </small>
                         </span>
                       </a>
@@ -197,11 +160,9 @@ include 'nav.inc';
                       <a href="#address-info">
                         <span class="step-number">02</span>
                         <span class="step-text">
-                          <span class="language-en">Your address</span>
-                          <span class="language-vi">Địa chỉ của bạn</span>
+                          <?= t1_e('Your address', 'Địa chỉ của bạn') ?>
                           <small>
-                            <span class="language-en">Where you&rsquo;re based</span>
-                            <span class="language-vi">Nơi bạn đang sinh sống</span>
+                            <?= t1_e('Where you’re based', 'Nơi bạn đang sinh sống') ?>
                           </small>
                         </span>
                       </a>
@@ -210,11 +171,9 @@ include 'nav.inc';
                       <a href="#job-details">
                         <span class="step-number">03</span>
                         <span class="step-text">
-                          <span class="language-en">The right fit</span>
-                          <span class="language-vi">Vị trí phù hợp</span>
+                          <?= t1_e('The right fit', 'Vị trí phù hợp') ?>
                           <small>
-                            <span class="language-en">Your role and skills</span>
-                            <span class="language-vi">Vai trò và kỹ năng của bạn</span>
+                            <?= t1_e('Your role and skills', 'Vai trò và kỹ năng của bạn') ?>
                           </small>
                         </span>
                       </a>
@@ -223,11 +182,9 @@ include 'nav.inc';
                       <a href="#submit-section">
                         <span class="step-number">04</span>
                         <span class="step-text">
-                          <span class="language-en">Review &amp; submit</span>
-                          <span class="language-vi">Xem lại &amp; gửi</span>
+                          <?= t1_e('Review & submit', 'Xem lại & gửi') ?>
                           <small>
-                            <span class="language-en">Ready for what&rsquo;s next</span>
-                            <span class="language-vi">Sẵn sàng cho bước tiếp theo</span>
+                            <?= t1_e('Ready for what’s next', 'Sẵn sàng cho bước tiếp theo') ?>
                           </small>
                         </span>
                       </a>
@@ -235,16 +192,7 @@ include 'nav.inc';
                   </ol>
                 </nav>
                 <p class="sidebar-help">
-                  <span class="language-en">
-                    Still finding your fit?
-                    <br />
-                    <a href="jobs.php">Take a look at our open roles</a>
-                  </span>
-                  <span class="language-vi">
-                    Vẫn đang tìm vị trí phù hợp?
-                    <br />
-                    <a href="jobs.php">Xem các vị trí đang tuyển</a>
-                  </span>
+                  <?= t1_text('Still finding your fit? <br /> <a href="jobs.php">Take a look at our open roles</a>', 'Vẫn đang tìm vị trí phù hợp? <br /> <a href="jobs.php">Xem các vị trí đang tuyển</a>') ?>
                 </p>
               </div>
             </aside>
@@ -253,31 +201,28 @@ include 'nav.inc';
               <div class="form-heading">
                 <div>
                   <p class="eyebrow">
-                    <span class="language-en">MAKE YOUR NEXT MOVE</span>
-                    <span class="language-vi">BƯỚC TIẾP THEO CỦA BẠN</span>
+                    <?= t1_e('MAKE YOUR NEXT MOVE', 'BƯỚC TIẾP THEO CỦA BẠN') ?>
                   </p>
                   <h2>
-                    <span class="language-en">Job application</span>
-                    <span class="language-vi">Đơn ứng tuyển</span>
+                    <?= t1_e('Job application', 'Đơn ứng tuyển') ?>
                   </h2>
                 </div>
                 <p class="required-note">
                   <span class="required">*</span>
-                  <span class="language-en">Required fields</span>
-                  <span class="language-vi">Trường bắt buộc</span>
+                  <?= t1_e('Required fields', 'Trường bắt buộc') ?>
                 </p>
               </div>
 
               <!-- Result box: the EOI number after saving, the errors from process_eoi.php,
                    or a note about the job chosen through ?job= (only one is shown). -->
               <?php if ($eoiNumber): ?>
-              <p class="apply-result ok" role="status"><span class="language-en">Application received. Your EOI number is <?= (int) $eoiNumber ?>.</span><span class="language-vi">Đã nhận đơn. Số EOI của bạn là <?= (int) $eoiNumber ?>.</span></p>
+              <p class="apply-result ok" role="status"><?= t1_e('Application received. Your EOI number is ' . (int) $eoiNumber . '.', 'Đã nhận đơn. Số EOI của bạn là ' . (int) $eoiNumber . '.') ?></p>
               <?php elseif ($errors): ?>
               <div class="apply-result bad" role="alert"><?php foreach ($errors as $error): ?><p><?= auth_language_pair($error) ?></p><?php endforeach; ?></div>
               <?php elseif ($selectedJob): /* (Hoang) Show a confirmation badge when ?job= matched an active role. */ ?>
-              <p class="apply-result ok" role="status"><span class="language-en">Applying for <strong><?= auth_escape($selectedJob['reference']) ?></strong> &mdash; <?= auth_escape($selectedJob['title']['en'] ?? '') ?>.</span><span class="language-vi">Đang ứng tuyển <strong><?= auth_escape($selectedJob['reference']) ?></strong> &mdash; <?= auth_escape($selectedJob['title']['vi'] ?? '') ?>.</span></p>
+              <p class="apply-result ok" role="status"><?= t1_e('Applying for', 'Đang ứng tuyển') ?> <strong><?= auth_escape($selectedJob['reference']) ?></strong> &mdash; <?= auth_escape(t1_pick($selectedJob['title'])) ?>.</p>
               <?php elseif ($invalidJobNotice): /* (Hoang) Warn gently without echoing unvalidated query input. */ ?>
-              <p class="apply-result bad" role="status"><span class="language-en">The selected job reference was not found among active openings. Please choose a valid role below.</span><span class="language-vi">Không tìm thấy mã công việc trong danh sách đang tuyển. Vui lòng chọn lại vị trí hợp lệ bên dưới.</span></p>
+              <p class="apply-result bad" role="status"><?= t1_e('The selected job reference was not found among active openings. Please choose a valid role below.', 'Không tìm thấy mã công việc trong danh sách đang tuyển. Vui lòng chọn lại vị trí hợp lệ bên dưới.') ?></p>
               <?php endif; ?>
               <!-- The application form. It posts to process_eoi.php (requirement A4).
                    enctype multipart/form-data is needed to send the CV file; novalidate turns off all browser checks
@@ -293,19 +238,16 @@ include 'nav.inc';
                 <fieldset class="form-section" id="personal-info">
                   <legend>
                     <span class="section-number" aria-hidden="true">01</span>
-                    <span class="language-en">Personal information</span>
-                    <span class="language-vi">Thông tin cá nhân</span>
+                    <?= t1_e('Personal information', 'Thông tin cá nhân') ?>
                   </legend>
                   <p class="section-description">
-                    <span class="language-en">Let&rsquo;s start with your details and how we can reach you.</span>
-                    <span class="language-vi">Hãy bắt đầu với thông tin của bạn và cách chúng tôi có thể liên hệ.</span>
+                    <?= t1_e('Let’s start with your details and how we can reach you.', 'Hãy bắt đầu với thông tin của bạn và cách chúng tôi có thể liên hệ.') ?>
                   </p>
 
                   <div class="form-row">
                     <div class="form-group">
                       <label for="first-name">
-                        <span class="language-en">First Name</span>
-                        <span class="language-vi">Tên</span>
+                        <?= t1_e('First Name', 'Tên') ?>
                         <span class="required">*</span>
                       </label>
                       <span class="placeholder-field">
@@ -316,14 +258,12 @@ include 'nav.inc';
                           name="first_name"
                           placeholder=" "
                         value="<?= auth_escape($values['first_name']) ?>" />
-                        <span class="input-placeholder language-en" aria-hidden="true">e.g. Sy Tho</span>
-                        <span class="input-placeholder language-vi" aria-hidden="true">Ví dụ: Sỹ Thọ</span>
+                        <span class="input-placeholder" aria-hidden="true"><?= t1_e('e.g. Sy Tho', 'Ví dụ: Sỹ Thọ') ?></span>
                       </span>
                     </div>
                     <div class="form-group">
                       <label for="last-name">
-                        <span class="language-en">Last Name</span>
-                        <span class="language-vi">Họ</span>
+                        <?= t1_e('Last Name', 'Họ') ?>
                         <span class="required">*</span>
                       </label>
                       <span class="placeholder-field">
@@ -334,8 +274,7 @@ include 'nav.inc';
                           name="last_name"
                           placeholder=" "
                         value="<?= auth_escape($values['last_name']) ?>" />
-                        <span class="input-placeholder language-en" aria-hidden="true">e.g. Nguyen</span>
-                        <span class="input-placeholder language-vi" aria-hidden="true">Ví dụ: Nguyễn</span>
+                        <span class="input-placeholder" aria-hidden="true"><?= t1_e('e.g. Nguyen', 'Ví dụ: Nguyễn') ?></span>
                       </span>
                     </div>
                   </div>
@@ -343,33 +282,28 @@ include 'nav.inc';
                   <div class="form-row">
                     <div class="form-group">
                       <label for="dob">
-                        <span class="language-en">Date of Birth</span>
-                        <span class="language-vi">Ngày sinh</span>
+                        <?= t1_e('Date of Birth', 'Ngày sinh') ?>
                         <span class="required">*</span>
                       </label>
                       <input type="date" id="dob" autocomplete="bday" name="date_of_birth" value="<?= auth_escape($values['date_of_birth']) ?>" />
                     </div>
                     <div class="form-group">
                       <span class="field-label" id="gender-label">
-                        <span class="language-en">Gender</span>
-                        <span class="language-vi">Giới tính</span>
+                        <?= t1_e('Gender', 'Giới tính') ?>
                         <span class="required">*</span>
                       </span>
                       <div class="radio-group" role="radiogroup" aria-labelledby="gender-label">
                         <label class="radio-label">
                           <input type="radio" name="gender" value="male" <?= $values['gender'] === 'male' ? 'checked' : '' ?> />
-                          <span class="language-en">Male</span>
-                          <span class="language-vi">Nam</span>
+                          <?= t1_e('Male', 'Nam') ?>
                         </label>
                         <label class="radio-label">
                           <input type="radio" name="gender" value="female" <?= $values['gender'] === 'female' ? 'checked' : '' ?> />
-                          <span class="language-en">Female</span>
-                          <span class="language-vi">Nữ</span>
+                          <?= t1_e('Female', 'Nữ') ?>
                         </label>
                         <label class="radio-label">
                           <input type="radio" name="gender" value="other" <?= $values['gender'] === 'other' ? 'checked' : '' ?> />
-                          <span class="language-en">Other</span>
-                          <span class="language-vi">Khác</span>
+                          <?= t1_e('Other', 'Khác') ?>
                         </label>
                       </div>
                     </div>
@@ -378,20 +312,17 @@ include 'nav.inc';
                   <div class="form-row">
                     <div class="form-group">
                       <label for="email">
-                        <span class="language-en">Email Address</span>
-                        <span class="language-vi">Địa chỉ email</span>
+                        <?= t1_e('Email Address', 'Địa chỉ email') ?>
                         <span class="required">*</span>
                       </label>
                       <span class="placeholder-field">
                         <input type="text" id="email" autocomplete="email" name="email" placeholder=" " value="<?= auth_escape($values['email']) ?>" />
-                        <span class="input-placeholder language-en" aria-hidden="true">e.g. example@email.com</span>
-                        <span class="input-placeholder language-vi" aria-hidden="true">Ví dụ: tên_mẫu@email.com</span>
+                        <span class="input-placeholder" aria-hidden="true"><?= t1_e('e.g. example@email.com', 'Ví dụ: tên_mẫu@email.com') ?></span>
                       </span>
                     </div>
                     <div class="form-group">
                       <label for="phone">
-                        <span class="language-en">Phone Number</span>
-                        <span class="language-vi">Số điện thoại</span>
+                        <?= t1_e('Phone Number', 'Số điện thoại') ?>
                         <span class="required">*</span>
                       </label>
                       <span class="placeholder-field">
@@ -402,8 +333,7 @@ include 'nav.inc';
                           name="phone"
                           placeholder=" "
                         value="<?= auth_escape($values['phone']) ?>" />
-                        <span class="input-placeholder language-en" aria-hidden="true">e.g. 0412 345 678</span>
-                        <span class="input-placeholder language-vi" aria-hidden="true">Ví dụ: 0412 345 678</span>
+                        <span class="input-placeholder" aria-hidden="true"><?= t1_e('e.g. 0412 345 678', 'Ví dụ: 0412 345 678') ?></span>
                       </span>
                     </div>
                   </div>
@@ -413,32 +343,27 @@ include 'nav.inc';
                 <fieldset class="form-section" id="address-info">
                   <legend>
                     <span class="section-number" aria-hidden="true">02</span>
-                    <span class="language-en">Your address</span>
-                    <span class="language-vi">Địa chỉ của bạn</span>
+                    <?= t1_e('Your address', 'Địa chỉ của bạn') ?>
                   </legend>
                   <p class="section-description">
-                    <span class="language-en">Tell us where you&rsquo;re currently based.</span>
-                    <span class="language-vi">Cho chúng tôi biết bạn đang sinh sống ở đâu.</span>
+                    <?= t1_e('Tell us where you’re currently based.', 'Cho chúng tôi biết bạn đang sinh sống ở đâu.') ?>
                   </p>
 
                   <div class="form-group form-group-full">
                     <label for="street">
-                      <span class="language-en">Street Address</span>
-                      <span class="language-vi">Địa chỉ đường</span>
+                      <?= t1_e('Street Address', 'Địa chỉ đường') ?>
                       <span class="required">*</span>
                     </label>
                     <span class="placeholder-field">
                       <input type="text" id="street" name="street_address" placeholder=" " value="<?= auth_escape($values['street_address']) ?>" />
-                      <span class="input-placeholder language-en" aria-hidden="true">e.g. 123 Burwood Road</span>
-                      <span class="input-placeholder language-vi" aria-hidden="true">Ví dụ: 123 đường Burwood</span>
+                      <span class="input-placeholder" aria-hidden="true"><?= t1_e('e.g. 123 Burwood Road', 'Ví dụ: 123 đường Burwood') ?></span>
                     </span>
                   </div>
 
                   <div class="form-row">
                     <div class="form-group">
                       <label for="suburb">
-                        <span class="language-en">Suburb/City</span>
-                        <span class="language-vi">Quận/Thành phố</span>
+                        <?= t1_e('Suburb/City', 'Quận/Thành phố') ?>
                         <span class="required">*</span>
                       </label>
                       <span class="placeholder-field">
@@ -449,19 +374,16 @@ include 'nav.inc';
                           name="suburb"
                           placeholder=" "
                         value="<?= auth_escape($values['suburb']) ?>" />
-                        <span class="input-placeholder language-en" aria-hidden="true">e.g. Hawthorn</span>
-                        <span class="input-placeholder language-vi" aria-hidden="true">Ví dụ: Thành phố Hawthorn</span>
+                        <span class="input-placeholder" aria-hidden="true"><?= t1_e('e.g. Hawthorn', 'Ví dụ: Thành phố Hawthorn') ?></span>
                       </span>
                     </div>
                     <div class="form-group">
                       <label id="state-label" for="state-en">
-                        <span class="language-en">State</span>
-                        <span class="language-vi">Bang/Tỉnh</span>
+                        <?= t1_e('State', 'Bang/Tỉnh') ?>
                         <span class="required">*</span>
                       </label>
                       <select id="state-en" aria-labelledby="state-label" autocomplete="address-level1" name="state">
-                        <option value="" disabled <?= $values['state'] === '' ? 'selected' : '' ?> class="language-en">-- Select State --</option>
-                        <option value="" disabled <?= $values['state'] === '' ? 'selected' : '' ?> class="language-vi">-- Chọn bang --</option>
+                        <option value="" disabled <?= $values['state'] === '' ? 'selected' : '' ?>><?= t1_e('-- Select State --', '-- Chọn bang --') ?></option>
                         <?php foreach (['VIC', 'NSW', 'QLD', 'SA', 'WA', 'TAS', 'NT', 'ACT'] as $state): ?>
                         <option value="<?= $state ?>" <?= $values['state'] === $state ? 'selected' : '' ?>><?= $state ?></option>
                         <?php endforeach; ?>
@@ -470,8 +392,7 @@ include 'nav.inc';
                     </div>
                     <div class="form-group">
                       <label for="postcode">
-                        <span class="language-en">Postcode</span>
-                        <span class="language-vi">Mã bưu chính</span>
+                        <?= t1_e('Postcode', 'Mã bưu chính') ?>
                         <span class="required">*</span>
                       </label>
                       <span class="placeholder-field">
@@ -483,8 +404,7 @@ include 'nav.inc';
                           name="postcode"
                           placeholder=" "
                         value="<?= auth_escape($values['postcode']) ?>" />
-                        <span class="input-placeholder language-en" aria-hidden="true">e.g. 3122</span>
-                        <span class="input-placeholder language-vi" aria-hidden="true">Ví dụ: 3122</span>
+                        <span class="input-placeholder" aria-hidden="true"><?= t1_e('e.g. 3122', 'Ví dụ: 3122') ?></span>
                       </span>
                     </div>
                   </div>
@@ -494,19 +414,16 @@ include 'nav.inc';
                 <fieldset class="form-section" id="job-details">
                   <legend>
                     <span class="section-number" aria-hidden="true">03</span>
-                    <span class="language-en">Your role &amp; skills</span>
-                    <span class="language-vi">Vai trò &amp; kỹ năng</span>
+                    <?= t1_e('Your role & skills', 'Vai trò & kỹ năng') ?>
                   </legend>
                   <p class="section-description">
-                    <span class="language-en">Choose your role, the skills you&rsquo;d bring to T1, and upload your CV.</span>
-                    <span class="language-vi">Chọn vị trí, kỹ năng bạn mang đến T1, và tải lên sơ yếu lý lịch của bạn.</span>
+                    <?= t1_e('Choose your role, the skills you’d bring to T1, and upload your CV.', 'Chọn vị trí, kỹ năng bạn mang đến T1, và tải lên sơ yếu lý lịch của bạn.') ?>
                   </p>
 
                   <div class="form-row">
                     <div class="form-group">
                       <label for="job-ref">
-                        <span class="language-en">Job Reference Number</span>
-                        <span class="language-vi">Mã tham chiếu công việc</span>
+                        <?= t1_e('Job Reference Number', 'Mã tham chiếu công việc') ?>
                         <span class="required">*</span>
                       </label>
                       <span class="placeholder-field">
@@ -516,23 +433,19 @@ include 'nav.inc';
                           name="job_reference"
                           placeholder=" "
                         value="<?= auth_escape($values['job_reference']) ?>" />
-                        <span class="input-placeholder language-en" aria-hidden="true">e.g. AB123</span>
-                        <span class="input-placeholder language-vi" aria-hidden="true">Ví dụ: AB123</span>
+                        <span class="input-placeholder" aria-hidden="true"><?= t1_e('e.g. AB123', 'Ví dụ: AB123') ?></span>
                       </span>
                     </div>
                     <div class="form-group">
                       <label id="position-label" for="position-en">
-                        <span class="language-en">Preferred Position</span>
-                        <span class="language-vi">Vị trí mong muốn</span>
+                        <?= t1_e('Preferred Position', 'Vị trí mong muốn') ?>
                         <span class="required">*</span>
                       </label>
                       <select id="position-en" aria-labelledby="position-label" name="position">
-                        <option value="" disabled <?= $values['position'] === '' ? 'selected' : '' ?> class="language-en">-- Select Position --</option>
-                        <option value="" disabled <?= $values['position'] === '' ? 'selected' : '' ?> class="language-vi">-- Chọn vị trí --</option>
-                        <?php /* (Hoang) Render every position defined in $applyPositionLabels in EN and VI. */ ?>
+                        <option value="" disabled <?= $values['position'] === '' ? 'selected' : '' ?>><?= t1_e('-- Select Position --', '-- Chọn vị trí --') ?></option>
+                        <?php /* (Hoang) One option per position in $applyPositionLabels, labelled in the active language. */ ?>
                         <?php foreach ($applyPositionLabels as $position => $label): ?>
-                        <option value="<?= $position ?>" <?= $values['position'] === $position ? 'selected' : '' ?> class="language-en"><?= $label[0] ?></option>
-                        <option value="<?= $position ?>" <?= $values['position'] === $position ? 'selected' : '' ?> class="language-vi"><?= $label[1] ?></option>
+                        <option value="<?= $position ?>" <?= $values['position'] === $position ? 'selected' : '' ?>><?= t1_e($label[0], $label[1]) ?></option>
                         <?php endforeach; ?>
                       </select>
 
@@ -541,11 +454,9 @@ include 'nav.inc';
 
                   <div class="form-group form-group-full">
                     <span class="field-label" id="skills-label">
-                      <span class="language-en">Key Skills</span>
-                      <span class="language-vi">Kỹ năng chính</span>
+                      <?= t1_e('Key Skills', 'Kỹ năng chính') ?>
                       <span class="optional">
-                        <span class="language-en">(optional)</span>
-                        <span class="language-vi">(không bắt buộc)</span>
+                        <?= t1_e('(optional)', '(không bắt buộc)') ?>
                       </span>
                     </span>
                     <div class="checkbox-group" role="group" aria-labelledby="skills-label">
@@ -563,8 +474,7 @@ include 'nav.inc';
                       </label>
                       <label class="checkbox-label">
                         <input type="checkbox" name="skills[]" value="sql" <?= in_array('sql', $values['skills'], true) ? 'checked' : '' ?> />
-                        <span class="language-en">SQL/Database</span>
-                        <span class="language-vi">SQL/Cơ sở dữ liệu</span>
+                        <?= t1_e('SQL/Database', 'SQL/Cơ sở dữ liệu') ?>
                       </label>
                       <label class="checkbox-label">
                         <input type="checkbox" name="skills[]" value="python" <?= in_array('python', $values['skills'], true) ? 'checked' : '' ?> />
@@ -572,16 +482,14 @@ include 'nav.inc';
                       </label>
                       <label class="checkbox-label">
                         <input type="checkbox" name="skills[]" value="project-management" <?= in_array('project-management', $values['skills'], true) ? 'checked' : '' ?> />
-                        <span class="language-en">Project Management</span>
-                        <span class="language-vi">Quản lý dự án</span>
+                        <?= t1_e('Project Management', 'Quản lý dự án') ?>
                       </label>
                     </div>
                   </div>
 
                   <div class="form-group form-group-full">
                     <label for="other-skills">
-                      <span class="language-en">Other Skills &amp; Qualifications</span>
-                      <span class="language-vi">Kỹ năng &amp; bằng cấp khác</span>
+                      <?= t1_e('Other Skills & Qualifications', 'Kỹ năng & bằng cấp khác') ?>
                     </label>
                     <span class="placeholder-field">
                       <textarea
@@ -591,32 +499,24 @@ include 'nav.inc';
                         placeholder=" "
                         aria-describedby="other-skills-help"
                       ><?= auth_escape($values['other_skills']) ?></textarea>
-                      <span class="input-placeholder language-en" aria-hidden="true">
-                        Describe any additional skills, certifications, or relevant experience...
-                      </span>
-                      <span class="input-placeholder language-vi" aria-hidden="true">
-                        Mô tả kỹ năng, chứng chỉ hoặc kinh nghiệm liên quan khác...
-                      </span>
+                      <span class="input-placeholder" aria-hidden="true"><?= t1_e('Describe any additional skills, certifications, or relevant experience...', 'Mô tả kỹ năng, chứng chỉ hoặc kinh nghiệm liên quan khác...') ?></span>
                     </span>
                     <small id="other-skills-help" class="form-help">
-                      <span class="language-en">Maximum 500 characters</span>
-                      <span class="language-vi">Tối đa 500 ký tự</span>
+                      <?= t1_e('Maximum 500 characters', 'Tối đa 500 ký tự') ?>
                     </small>
                   </div>
 
                   <div class="form-group form-group-full">
                     <label for="cv">
-                      <span class="language-en">Upload CV</span>
-                      <span class="language-vi">Tải lên sơ yếu lí lịch</span>
+                      <?= t1_e('Upload CV', 'Tải lên sơ yếu lí lịch') ?>
                       <span class="required">*</span>
                     </label>
                     <span class="file-input-wrap">
                       <input type="file" id="cv" name="cv" aria-describedby="cv-help" />
-                      <label class="file-button-label" for="cv"><span class="language-en">Choose File</span><span class="language-vi">Chọn tệp</span></label>
+                      <label class="file-button-label" for="cv"><?= t1_e('Choose File', 'Chọn tệp') ?></label>
                     </span>
                     <small id="cv-help" class="form-help file-note">
-                      <span class="language-en">PDF, DOC or DOCX, maximum 5 MB</span>
-                      <span class="language-vi">PDF, DOC hoặc DOCX, tối đa 5 MB</span>
+                      <?= t1_e('PDF, DOC or DOCX, maximum 5 MB', 'PDF, DOC hoặc DOCX, tối đa 5 MB') ?>
                     </small>
                   </div>
                 </fieldset>
@@ -625,28 +525,18 @@ include 'nav.inc';
                 <fieldset class="form-section" id="submit-section">
                   <legend>
                     <span class="section-number" aria-hidden="true">04</span>
-                    <span class="language-en">Review &amp; submit</span>
-                    <span class="language-vi">Xem lại &amp; gửi</span>
+                    <?= t1_e('Review & submit', 'Xem lại & gửi') ?>
                   </legend>
                   <p class="section-description">
-                    <span class="language-en">One last look, then you&rsquo;re ready to take the next step.</span>
-                    <span class="language-vi">Xem lại lần cuối, rồi bạn sẵn sàng cho bước tiếp theo.</span>
+                    <?= t1_e('One last look, then you’re ready to take the next step.', 'Xem lại lần cuối, rồi bạn sẵn sàng cho bước tiếp theo.') ?>
                   </p>
 
                   <div class="acknowledgement">
                     <h3>
-                      <span class="language-en">Acknowledgement of Country</span>
-                      <span class="language-vi">Lời tri ân tới Chủ nhân Truyền thống</span>
+                      <?= t1_e('Acknowledgement of Country', 'Lời tri ân tới Chủ nhân Truyền thống') ?>
                     </h3>
                     <p>
-                      <span class="language-en">
-                        We acknowledge the Traditional Owners of the land on which we work and live, and pay our respects to Elders past,
-                        present and emerging.
-                      </span>
-                      <span class="language-vi">
-                        Chúng tôi tri ân các Chủ nhân Truyền thống của vùng đất nơi chúng tôi làm việc và sinh sống, và gửi lời kính trọng
-                        tới các bậc trưởng lão trong quá khứ, hiện tại và tương lai.
-                      </span>
+                      <?= t1_e('We acknowledge the Traditional Owners of the land on which we work and live, and pay our respects to Elders past, present and emerging.', 'Chúng tôi tri ân các Chủ nhân Truyền thống của vùng đất nơi chúng tôi làm việc và sinh sống, và gửi lời kính trọng tới các bậc trưởng lão trong quá khứ, hiện tại và tương lai.') ?>
                     </p>
                   </div>
 
@@ -654,24 +544,15 @@ include 'nav.inc';
                     <label class="checkbox-label terms-label">
                       <input type="checkbox" id="terms" name="terms" <?= $values['terms'] ? 'checked' : '' ?> />
                       <span>
-                        <span class="language-en">
-                          I confirm that all information provided is accurate and I agree to the
-                          <a href="#">terms and conditions</a>
-                          .
-                        </span>
-                        <span class="language-vi">
-                          Tôi xác nhận mọi thông tin đã cung cấp là chính xác và đồng ý với
-                          <a href="#">điều khoản và điều kiện</a>
-                          .
-                        </span>
+                        <?= t1_text('I confirm that all information provided is accurate and I agree to the <a href="#">terms and conditions</a> .', 'Tôi xác nhận mọi thông tin đã cung cấp là chính xác và đồng ý với <a href="#">điều khoản và điều kiện</a> .') ?>
                         <span class="required">*</span>
                       </span>
                     </label>
                   </div>
 
                   <div class="form-buttons">
-                    <button type="reset" class="btn btn-reset"><span class="language-en">Reset Form</span><span class="language-vi">Đặt lại biểu mẫu</span></button>
-                    <button type="submit" class="btn btn-submit"><span class="language-en">Submit Application</span><span class="language-vi">Gửi đơn ứng tuyển</span></button>
+                    <button type="reset" class="btn btn-reset"><?= t1_e('Reset Form', 'Đặt lại biểu mẫu') ?></button>
+                    <button type="submit" class="btn btn-submit"><?= t1_e('Submit Application', 'Gửi đơn ứng tuyển') ?></button>
                   </div>
                 </fieldset>
               </form>
