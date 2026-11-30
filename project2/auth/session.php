@@ -5,12 +5,14 @@
  *   auth_start()          start the PHP session once (HttpOnly, SameSite=Lax cookie)
  *   auth_csrf_*()         one random token per session for forms that change data (manage.php)
  *   auth_escape()         make any text safe to print in HTML
- *   auth_language_pair()  print an "English / Tiếng Việt" message as two language spans
+ *   auth_language_pair()  print the active-language half of an "English / Vietnamese" message
  *   auth_logged_in()      true while someone is signed in (signed out after 30 minutes without activity)
  *   auth_require_login()  send visitors who are not signed in to login.php
  *   auth_require_hr()     allow only HR accounts that still exist in hr_users
  * Session keys used: user_id, username, role ('applicant' | 'manager'), last_active, auth_version, return_to, csrf_token.
  */
+
+require_once __DIR__ . '/../includes/lang.php'; // t1_text(): the language chosen in the gear menu
 
 /** Starts the session once, with a cookie the browser script cannot read. */
 function auth_start(): void
@@ -55,13 +57,14 @@ function auth_escape(string $value): string
     return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
 }
 
-/** Prints one language at a time from an "English / Tiếng Việt" message. */
+/**
+ * Takes an "English / Vietnamese" message (as stored by the form handlers) and returns only the part
+ * for the active language, HTML-escaped. Falls back to the whole text when there is no " / ".
+ */
 function auth_language_pair(string $value): string
 {
     $parts = explode(' / ', $value, 2);
-    $english = auth_escape($parts[0]);
-    $vietnamese = auth_escape($parts[1] ?? $parts[0]);
-    return '<span class="language-en">' . $english . '</span><span class="language-vi">' . $vietnamese . '</span>';
+    return auth_escape(t1_text($parts[0], $parts[1] ?? $parts[0]));
 }
 /** True when a login session exists and has been used within 30 minutes. */
 function auth_logged_in(): bool
