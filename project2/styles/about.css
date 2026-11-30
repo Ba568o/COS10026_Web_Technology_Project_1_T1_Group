@@ -174,11 +174,14 @@ body.about-page #main-content > .about-hero .about-btn i {
 
 body.about-page #main-content > .about-hero .about-btn:hover,
 body.about-page #main-content > .about-hero .about-btn:focus-visible {
-  border-color: #b9243a;
-  background: #b9243a;
+  /* shared hover: primary red button (see the BUTTON HOVER block in style.css) */
+  border-color: var(--btn-hover-bg);
+  background: var(--btn-hover-bg);
   color: #ffffff;
-  box-shadow: 0 10px 24px rgba(217, 47, 68, 0.35);
-  translate: 0 -2px;
+  box-shadow: var(--btn-hover-shadow);
+  transform: none;
+  translate: 0 var(--btn-hover-lift);
+  transition: var(--btn-hover-transition);
 }
 
 body.about-page #main-content > .about-hero .about-btn:hover i,
@@ -873,10 +876,15 @@ body.about-page .contribution-filter-pill {
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
-body.about-page .contribution-filter-pill:hover {
-  border-color: #b4232a;
-  background: #fff5f5;
-  color: #b4232a;
+body.about-page .contribution-filter-pill:not([aria-current="page"]):hover {
+  /* shared hover: secondary / outlined button (see the BUTTON HOVER block in style.css) */
+  border-color: var(--btn2-hover-border);
+  background: var(--btn2-hover-bg);
+  color: var(--btn2-hover-color);
+  box-shadow: var(--btn2-hover-shadow);
+  transform: none;
+  translate: 0 var(--btn-hover-lift);
+  transition: var(--btn-hover-transition);
 }
 
 body.about-page .contribution-filter-pill:focus-visible {
@@ -1248,10 +1256,15 @@ body.about-page:has(#dark-toggle:checked) .contribution-filter-pill {
   color: #f5f5f5;
 }
 
-body.about-page:has(#dark-toggle:checked) .contribution-filter-pill:hover {
-  border-color: #ff7a80;
-  background: #2a1517;
-  color: #ff7a80;
+body.about-page:has(#dark-toggle:checked) .contribution-filter-pill:not([aria-current="page"]):hover {
+  /* shared hover: secondary / outlined button (see the BUTTON HOVER block in style.css) */
+  border-color: var(--btn2-hover-border);
+  background: var(--btn2-hover-bg);
+  color: var(--btn2-hover-color);
+  box-shadow: var(--btn2-hover-shadow);
+  transform: none;
+  translate: 0 var(--btn-hover-lift);
+  transition: var(--btn-hover-transition);
 }
 
 body.about-page:has(#dark-toggle:checked) .contribution-filter-pill:focus-visible {

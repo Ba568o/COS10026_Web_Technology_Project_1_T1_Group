@@ -259,16 +259,26 @@ body.jobs-page .job-card {
   }
 
   .job-apply-button:hover {
-    background: #b82335;
-    /* Hover colour is refined by the page-level Jobs interaction rule. */
-    border-color: #b82335;
-    box-shadow: 0 4px 12px rgba(217, 47, 68, 0.25);
-    transform: translateY(-1px);
+    /* shared hover: primary red button (see the BUTTON HOVER block in style.css) */
+    border-color: var(--btn-hover-bg);
+    background: var(--btn-hover-bg);
+    color: #ffffff;
+    box-shadow: var(--btn-hover-shadow);
+    transform: none;
+    translate: 0 var(--btn-hover-lift);
+    transition: var(--btn-hover-transition);
   }
 
   .job-apply-button:hover,
   .job-apply-button:focus-visible {
-    background: #af1829;
+    /* shared hover: primary red button (see the BUTTON HOVER block in style.css) */
+    border-color: var(--btn-hover-bg);
+    background: var(--btn-hover-bg);
+    color: #ffffff;
+    box-shadow: var(--btn-hover-shadow);
+    transform: none;
+    translate: 0 var(--btn-hover-lift);
+    transition: var(--btn-hover-transition);
   }
 }
 
@@ -343,8 +353,14 @@ body.jobs-page #job-filter {
 
     .apply-filters-btn:hover,
     .apply-filters-btn:focus-visible {
-      background: #af1829;
-      border-color: #af1829;
+      /* shared hover: primary red button (see the BUTTON HOVER block in style.css) */
+      border-color: var(--btn-hover-bg);
+      background: var(--btn-hover-bg);
+      color: #ffffff;
+      box-shadow: var(--btn-hover-shadow);
+      transform: none;
+      translate: 0 var(--btn-hover-lift);
+      transition: var(--btn-hover-transition);
     }
 
     .clear-filters {
@@ -366,8 +382,14 @@ body.jobs-page #job-filter {
 
     .clear-filters:hover,
     .clear-filters:focus-visible {
-      background: #d92f44;
-      color: #ffffff;
+      /* shared hover: secondary / outlined button (see the BUTTON HOVER block in style.css) */
+      border-color: var(--btn2-hover-border);
+      background: var(--btn2-hover-bg);
+      color: var(--btn2-hover-color);
+      box-shadow: var(--btn2-hover-shadow);
+      transform: none;
+      translate: 0 var(--btn-hover-lift);
+      transition: var(--btn-hover-transition);
     }
 
     #job-keyword-search,
@@ -526,7 +548,14 @@ body.jobs-page.dark-mode {
 
   .hero .btn-submit:hover,
   .hero .btn-submit:focus-visible {
-    background: #b9243a;   /* same hover red as the other pages */
+    /* shared hover: primary red button (see the BUTTON HOVER block in style.css) */
+    border-color: var(--btn-hover-bg);
+    background: var(--btn-hover-bg);
+    color: #ffffff;
+    box-shadow: var(--btn-hover-shadow);
+    transform: none;
+    translate: 0 var(--btn-hover-lift);
+    transition: var(--btn-hover-transition);
   }
 
   .team-note {
@@ -708,9 +737,14 @@ body.jobs-page.dark-mode {
 
   #job-filter .apply-filters-btn:hover,
   #job-filter .apply-filters-btn:focus-visible {
-    border-color: #ff5268;
-    background: #ff5268;
-    color: #111111;
+    /* shared hover: primary red button (see the BUTTON HOVER block in style.css) */
+    border-color: var(--btn-hover-bg);
+    background: var(--btn-hover-bg);
+    color: #ffffff;
+    box-shadow: var(--btn-hover-shadow);
+    transform: none;
+    translate: 0 var(--btn-hover-lift);
+    transition: var(--btn-hover-transition);
   }
 
   #job-filter .clear-filters {
@@ -720,8 +754,14 @@ body.jobs-page.dark-mode {
 
   #job-filter .clear-filters:hover,
   #job-filter .clear-filters:focus-visible {
-    background: #e9223e;
-    color: #ffffff;
+    /* shared hover: secondary / outlined button (see the BUTTON HOVER block in style.css) */
+    border-color: var(--btn2-hover-border);
+    background: var(--btn2-hover-bg);
+    color: var(--btn2-hover-color);
+    box-shadow: var(--btn2-hover-shadow);
+    transform: none;
+    translate: 0 var(--btn-hover-lift);
+    transition: var(--btn-hover-transition);
   }
 }
 
@@ -1281,12 +1321,14 @@ body.jobs-page #main-content .job-apply-button:focus-visible {
 /* Job apply button — hover and keyboard focus. */
 body.jobs-page #main-content .job-apply-button:hover,
 body.jobs-page #main-content .job-apply-button:focus-visible {
-  background: #000000 !important;
-  background-color: #000000 !important;
-  border-color: #000000 !important;
+  /* shared hover: primary red button (see the BUTTON HOVER block in style.css) */
+  border-color: var(--btn-hover-bg) !important;
+  background: var(--btn-hover-bg) !important;
   color: #ffffff !important;
-  transform: none;
-  box-shadow: none;
+  box-shadow: var(--btn-hover-shadow) !important;
+  transform: none !important;
+  translate: 0 var(--btn-hover-lift);
+  transition: var(--btn-hover-transition);
 }
 
 /* FINAL HERO MATCH — jobs page uses the same hero scale as the reference design */
@@ -1441,11 +1483,14 @@ body.jobs-page #main-content > .hero .btn-submit i {
 
 body.jobs-page #main-content > .hero .btn-submit:hover,
 body.jobs-page #main-content > .hero .btn-submit:focus-visible {
-  border-color: #b9243a;
-  background: #b9243a;
+  /* shared hover: primary red button (see the BUTTON HOVER block in style.css) */
+  border-color: var(--btn-hover-bg);
+  background: var(--btn-hover-bg);
   color: #ffffff;
-  box-shadow: 0 10px 24px rgba(217, 47, 68, 0.35);
-  translate: 0 -2px;
+  box-shadow: var(--btn-hover-shadow);
+  transform: none;
+  translate: 0 var(--btn-hover-lift);
+  transition: var(--btn-hover-transition);
 }
 
 body.jobs-page #main-content > .hero .btn-submit:hover i,

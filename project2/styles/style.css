@@ -29,6 +29,61 @@ html {
   font-size: clamp(16px, 1vw, 24px);
 }
 
+/* ---------------------------------------------------------------------
+   BUTTON HOVER — the same three hover styles for every button on the site.
+   Each page stylesheet keeps its own button shapes; its hover rules use these values
+   (search for "shared hover" in the styles folder to find them all).
+     Primary (red filled: Login, Apply, Submit, Sign in, Update…)  → darker red, 2px lift, red shadow
+     Secondary (outlined or light: Reset, Clear filters, tabs, page links, Sign out…)
+                                                                 → light red fill, red border and text, 2px lift
+     On a dark background (Meet the team, To the surface)        → light fill, white border, 2px lift
+   Arrows inside a button move 4px to the right. "translate" is used for the lift (not "transform")
+   because several buttons already use transform for their entrance animation.
+   --------------------------------------------------------------------- */
+:root {
+  --btn-hover-bg: #b9243a;
+  --btn-hover-shadow: 0 10px 24px rgba(217, 47, 68, 0.35);
+  --btn-hover-lift: -2px;
+  --btn-hover-transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease, translate 0.2s ease;
+  --btn2-hover-bg: #fdecee;
+  --btn2-hover-border: #d92f44;
+  --btn2-hover-color: #b9243a;
+  --btn2-hover-shadow: 0 8px 18px rgba(17, 20, 24, 0.08);
+}
+
+/* Dark mode: the light-red fill becomes a dark red tint so the text stays readable. */
+body:has(#dark-toggle:checked) {
+  --btn2-hover-bg: rgba(255, 90, 110, 0.14);
+  --btn2-hover-border: #ff5a6e;
+  --btn2-hover-color: #ff8a98;
+  --btn2-hover-shadow: 0 8px 18px rgba(0, 0, 0, 0.35);
+}
+
+/* Smooth hover in and out for every button, and the arrow nudge. */
+.btn-pill, .hero-btn, .careers-button, .pulse-cta, .job-apply-button, .apply-filters-btn, .clear-filters,
+.btn-submit, .btn-reset, .about-btn, .contribution-filter-pill, .search-submit-button, .search-scope-tab,
+.search-result-actions a, .login-card button, .tos-button, .manage button, .manage-pages a, .footer-back-to-top {
+  transition: var(--btn-hover-transition);
+}
+
+a:hover > i.fa-arrow-right-long, a:focus-visible > i.fa-arrow-right-long,
+a:hover > i.fa-arrow-right, a:focus-visible > i.fa-arrow-right,
+button:hover > i.fa-arrow-right-long, button:focus-visible > i.fa-arrow-right-long {
+  translate: 4px 0;
+  transition: translate 0.2s ease;
+}
+
+/* Less motion: colour change only (no lift, no moving arrow). */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --btn-hover-lift: 0px;
+  }
+
+  a:hover > i, a:focus-visible > i, button:hover > i, button:focus-visible > i {
+    translate: 0 0 !important;
+  }
+}
+
 /* Every element: border-box sizing (padding and border are inside the width). */
 * {
   box-sizing: border-box;
@@ -211,7 +266,14 @@ a {
 
 /* Rounded button (Login / username / Applications) — on hover. */
 .btn-pill:hover {
-  background: #d92f44;
+  /* shared hover: primary red button (see the BUTTON HOVER block in style.css) */
+  border-color: var(--btn-hover-bg);
+  background: var(--btn-hover-bg);
+  color: #ffffff;
+  box-shadow: var(--btn-hover-shadow);
+  transform: none;
+  translate: 0 var(--btn-hover-lift);
+  transition: var(--btn-hover-transition);
 }
 
 /* Navigation user. */
@@ -327,8 +389,13 @@ a {
 /* Footer back to top — hover and keyboard focus. */
 .footer-back-to-top:hover,
 .footer-back-to-top:focus-visible {
-  border-color: #f04459;
-  background: #1b1c1e;
+  /* shared hover: outlined button on a dark background (see the BUTTON HOVER block in style.css) */
+  border-color: #ffffff;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+  translate: 0 var(--btn-hover-lift);
+  transition: var(--btn-hover-transition);
 }
 
 /* Footer back to top — on hover. */
@@ -1613,9 +1680,14 @@ body.apply-page .hero .btn-submit:hover,
 body.apply-page .hero .btn-submit:focus-visible,
 body.about-page .about-btn:hover,
 body.about-page .about-btn:focus-visible {
-  border-color: #000000;
-  background-color: #000000;
+  /* shared hover: primary red button (see the BUTTON HOVER block in style.css) */
+  border-color: var(--btn-hover-bg);
+  background: var(--btn-hover-bg);
   color: #ffffff;
+  box-shadow: var(--btn-hover-shadow);
+  transform: none;
+  translate: 0 var(--btn-hover-lift);
+  transition: var(--btn-hover-transition);
 }
 
 /* Hero content. */

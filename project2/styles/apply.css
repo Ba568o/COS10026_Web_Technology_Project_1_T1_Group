@@ -610,8 +610,14 @@ body.apply-page .btn-submit {
 
 /* Button submit — on hover. */
 body.apply-page .btn-submit:hover {
-  border-color: #000000;
-  background: #000000;
+  /* shared hover: primary red button (see the BUTTON HOVER block in style.css) */
+  border-color: var(--btn-hover-bg);
+  background: var(--btn-hover-bg);
+  color: #ffffff;
+  box-shadow: var(--btn-hover-shadow);
+  transform: none;
+  translate: 0 var(--btn-hover-lift);
+  transition: var(--btn-hover-transition);
 }
 
 /* Button reset. */
@@ -623,8 +629,14 @@ body.apply-page .btn-reset {
 
 /* Button reset — on hover. */
 body.apply-page .btn-reset:hover {
-  border-color: #111111;
-  color: #111111;
+  /* shared hover: secondary / outlined button (see the BUTTON HOVER block in style.css) */
+  border-color: var(--btn2-hover-border);
+  background: var(--btn2-hover-bg);
+  color: var(--btn2-hover-color);
+  box-shadow: var(--btn2-hover-shadow);
+  transform: none;
+  translate: 0 var(--btn-hover-lift);
+  transition: var(--btn-hover-transition);
 }
 
 /* =====================================================================
@@ -793,6 +805,14 @@ body.apply-page.apply-page:has(#dark-toggle:checked) .btn-reset {
   color: #dddddd;
 }
 
+/* Button reset — dark mode hover: the shared secondary hover (the rule above is stronger than the normal hover rule). */
+body.apply-page.apply-page:has(#dark-toggle:checked) .btn-reset:hover,
+body.apply-page.apply-page:has(#dark-toggle:checked) .btn-reset:focus-visible {
+  border-color: var(--btn2-hover-border);
+  background: var(--btn2-hover-bg);
+  color: var(--btn2-hover-color);
+}
+
 /* Visitors who ask for less motion: animations and transitions are turned off. */
 @media (prefers-reduced-motion: reduce) {
 html:has(body.apply-page.apply-page){
@@ -906,8 +926,13 @@ body.apply-page .footer-back-to-top i {
 
 /* Footer back to top — hover and keyboard focus. */
 body.apply-page .footer-back-to-top:hover, body.apply-page .footer-back-to-top:focus-visible {
-  border-color: #f04459;
-  background: #1b1c1e;
+  /* shared hover: outlined button on a dark background (see the BUTTON HOVER block in style.css) */
+  border-color: #ffffff;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+  translate: 0 var(--btn-hover-lift);
+  transition: var(--btn-hover-transition);
 }
 
 /* Footer back to top — on hover. */
@@ -1653,10 +1678,14 @@ body.apply-page #main-content .form-buttons .btn-submit {
 /* Button submit — hover and keyboard focus. */
 body.apply-page #main-content .form-buttons .btn-submit:hover,
 body.apply-page #main-content .form-buttons .btn-submit:focus-visible {
-  background: #000000 !important;
-  background-color: #000000 !important;
-  border-color: #000000 !important;
+  /* shared hover: primary red button (see the BUTTON HOVER block in style.css) */
+  border-color: var(--btn-hover-bg) !important;
+  background: var(--btn-hover-bg) !important;
   color: #ffffff !important;
+  box-shadow: var(--btn-hover-shadow) !important;
+  transform: none !important;
+  translate: 0 var(--btn-hover-lift);
+  transition: var(--btn-hover-transition);
 }
 
 /* FINAL HERO MATCH — keep Apply typography aligned with the reference */
@@ -1806,11 +1835,14 @@ body.apply-page #main-content > .hero .btn-submit i {
 
 body.apply-page #main-content > .hero .btn-submit:hover,
 body.apply-page #main-content > .hero .btn-submit:focus-visible {
-  border-color: #b9243a;
-  background: #b9243a;
+  /* shared hover: primary red button (see the BUTTON HOVER block in style.css) */
+  border-color: var(--btn-hover-bg);
+  background: var(--btn-hover-bg);
   color: #ffffff;
-  box-shadow: 0 10px 24px rgba(217, 47, 68, 0.35);
-  translate: 0 -2px;
+  box-shadow: var(--btn-hover-shadow);
+  transform: none;
+  translate: 0 var(--btn-hover-lift);
+  transition: var(--btn-hover-transition);
 }
 
 body.apply-page #main-content > .hero .btn-submit:hover i,

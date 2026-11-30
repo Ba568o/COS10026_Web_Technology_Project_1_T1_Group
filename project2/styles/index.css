@@ -290,9 +290,14 @@ body.index-page .hero-btn-primary {
 
 body.index-page .hero-btn-primary:hover,
 body.index-page .hero-btn-primary:focus-visible {
-  border-color: #b9243a;
-  background: #b9243a;
-  box-shadow: 0 10px 24px rgba(217, 47, 68, 0.35);
+  /* shared hover: primary red button (see the BUTTON HOVER block in style.css) */
+  border-color: var(--btn-hover-bg);
+  background: var(--btn-hover-bg);
+  color: #ffffff;
+  box-shadow: var(--btn-hover-shadow);
+  transform: none;
+  translate: 0 var(--btn-hover-lift);
+  transition: var(--btn-hover-transition);
 }
 
 /* Outlined white button (Meet the team). */
@@ -303,9 +308,13 @@ body.index-page .hero-btn-ghost {
 
 body.index-page .hero-btn-ghost:hover,
 body.index-page .hero-btn-ghost:focus-visible {
+  /* shared hover: outlined button on a dark background (see the BUTTON HOVER block in style.css) */
   border-color: #ffffff;
   background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
   box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+  translate: 0 var(--btn-hover-lift);
+  transition: var(--btn-hover-transition);
 }
 
 body.index-page .hero-btn-ghost:focus-visible {
@@ -1124,8 +1133,14 @@ body.index-page .careers-button {
 }
 
 body.index-page .careers-button:hover {
-    background: #000000;
-    transform: translateY(-2px);
+  /* shared hover: primary red button (see the BUTTON HOVER block in style.css) */
+  border-color: var(--btn-hover-bg);
+  background: var(--btn-hover-bg);
+  color: #ffffff;
+  box-shadow: var(--btn-hover-shadow);
+  transform: none;
+  translate: 0 var(--btn-hover-lift);
+  transition: var(--btn-hover-transition);
 }
 
 /* Photo column, cut with a slanted left edge (clip-path). */
@@ -1180,7 +1195,14 @@ body.index-page:has(#dark-toggle:checked) .careers-button {
 }
 
 body.index-page:has(#dark-toggle:checked) .careers-button:hover {
-    background: #ef454d;
+  /* shared hover: primary red button (see the BUTTON HOVER block in style.css) */
+  border-color: var(--btn-hover-bg);
+  background: var(--btn-hover-bg);
+  color: #ffffff;
+  box-shadow: var(--btn-hover-shadow);
+  transform: none;
+  translate: 0 var(--btn-hover-lift);
+  transition: var(--btn-hover-transition);
 }
 
 /* ---- Responsive (tablet, phone) ---- */
@@ -1625,8 +1647,14 @@ body.index-page .pulse-cta {
 
 body.index-page .pulse-cta:hover,
 body.index-page .pulse-cta:focus-visible {
-  border-color: #000000;
-  background: #000000;
+  /* shared hover: primary red button (see the BUTTON HOVER block in style.css) */
+  border-color: var(--btn-hover-bg);
+  background: var(--btn-hover-bg);
+  color: #ffffff;
+  box-shadow: var(--btn-hover-shadow);
+  transform: none;
+  translate: 0 var(--btn-hover-lift);
+  transition: var(--btn-hover-transition);
 }
 
 /* Outlined button "Apply now". */
@@ -1637,7 +1665,14 @@ body.index-page .pulse-cta-light {
 
 body.index-page .pulse-cta-light:hover,
 body.index-page .pulse-cta-light:focus-visible {
-  color: #ffffff;
+  /* shared hover: secondary / outlined button (see the BUTTON HOVER block in style.css) */
+  border-color: var(--btn2-hover-border);
+  background: var(--btn2-hover-bg);
+  color: var(--btn2-hover-color);
+  box-shadow: var(--btn2-hover-shadow);
+  transform: none;
+  translate: 0 var(--btn-hover-lift);
+  transition: var(--btn-hover-transition);
 }
 
 /* ---- Dark mode (gear menu → Dark mode) ---- */
@@ -1843,8 +1878,13 @@ body.index-page .footer-back-to-top i {
 }
 
 body.index-page .footer-back-to-top:hover, body.index-page .footer-back-to-top:focus-visible {
-  border-color: #f04459;
-  background: #1b1c1e;
+  /* shared hover: outlined button on a dark background (see the BUTTON HOVER block in style.css) */
+  border-color: #ffffff;
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+  translate: 0 var(--btn-hover-lift);
+  transition: var(--btn-hover-transition);
 }
 
 body.index-page .footer-back-to-top:hover i {

@@ -395,8 +395,14 @@ body.tos-page .tos-button {
 
 body.tos-page .tos-button:hover,
 body.tos-page .tos-button:focus-visible {
-  background: #b9243a;
-  border-color: #b9243a;
+  /* shared hover: primary red button (see the BUTTON HOVER block in style.css) */
+  border-color: var(--btn-hover-bg);
+  background: var(--btn-hover-bg);
+  color: #ffffff;
+  box-shadow: var(--btn-hover-shadow);
+  transform: none;
+  translate: 0 var(--btn-hover-lift);
+  transition: var(--btn-hover-transition);
 }
 
 body.tos-page .tos-button-light {
@@ -406,8 +412,14 @@ body.tos-page .tos-button-light {
 
 body.tos-page .tos-button-light:hover,
 body.tos-page .tos-button-light:focus-visible {
-  background: var(--tos-red-soft);
-  color: #b9243a;
+  /* shared hover: secondary / outlined button (see the BUTTON HOVER block in style.css) */
+  border-color: var(--btn2-hover-border);
+  background: var(--btn2-hover-bg);
+  color: var(--btn2-hover-color);
+  box-shadow: var(--btn2-hover-shadow);
+  transform: none;
+  translate: 0 var(--btn-hover-lift);
+  transition: var(--btn-hover-transition);
 }
 
 
@@ -443,14 +455,11 @@ body.tos-page:has(#dark-toggle:checked) .tos-table code {
   color: #ff8a98;
 }
 
-body.tos-page:has(#dark-toggle:checked) .tos-button {
-  color: #111214;
-}
-
-body.tos-page:has(#dark-toggle:checked) .tos-button:hover,
-body.tos-page:has(#dark-toggle:checked) .tos-button:focus-visible {
-  background: #ff7a8a;
-  border-color: #ff7a8a;
+/* Same red as the other primary buttons, so the hover (darker red) matches the rest of the site. */
+body.tos-page:has(#dark-toggle:checked) .tos-button:not(.tos-button-light) {
+  border-color: #d92f44;
+  background: #d92f44;
+  color: #ffffff;
 }
 
 body.tos-page:has(#dark-toggle:checked) .tos-button-light {

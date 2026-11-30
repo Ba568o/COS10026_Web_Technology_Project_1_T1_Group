@@ -104,7 +104,16 @@
 .login-card button { min-height: 48px; padding: .875rem 1rem; margin-top: .5rem; border: 0; border-radius: .25rem; background: #d92f44; color: white; font: inherit; font-weight: 700; cursor: pointer; transition: background .2s; }
 
 /* Login card — on hover. */
-.login-card button:hover { background: #b52335; }
+.login-card button:hover {
+  /* shared hover: primary red button (see the BUTTON HOVER block in style.css) */
+  border-color: var(--btn-hover-bg);
+  background: var(--btn-hover-bg);
+  color: #ffffff;
+  box-shadow: var(--btn-hover-shadow);
+  transform: none;
+  translate: 0 var(--btn-hover-lift);
+  transition: var(--btn-hover-transition);
+}
 
 /* =====================================================================
    3. MESSAGES

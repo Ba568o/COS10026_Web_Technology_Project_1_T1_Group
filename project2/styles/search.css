@@ -213,9 +213,14 @@ body.search-page:is(.dark-mode, :has(#dark-toggle:checked)) {
 
 /* Search submit button — on hover. */
 .search-submit-button:hover {
-  background: var(--search-accent-hover);
-  border-color: var(--search-accent-hover);
-  color: var(--search-accent-hover-ink);
+  /* shared hover: primary red button (see the BUTTON HOVER block in style.css) */
+  border-color: var(--btn-hover-bg);
+  background: var(--btn-hover-bg);
+  color: #ffffff;
+  box-shadow: var(--btn-hover-shadow);
+  transform: none;
+  translate: 0 var(--btn-hover-lift);
+  transition: var(--btn-hover-transition);
 }
 
 /* Search submit button. */
@@ -256,8 +261,14 @@ body.search-page:is(.dark-mode, :has(#dark-toggle:checked)) {
 
 /* Is active — on hover. */
 .search-scope-tab:not(.is-active):hover {
-  border-color: var(--search-accent);
-  color: var(--search-accent-text);
+  /* shared hover: secondary / outlined button (see the BUTTON HOVER block in style.css) */
+  border-color: var(--btn2-hover-border);
+  background: var(--btn2-hover-bg);
+  color: var(--btn2-hover-color);
+  box-shadow: var(--btn2-hover-shadow);
+  transform: none;
+  translate: 0 var(--btn-hover-lift);
+  transition: var(--btn-hover-transition);
 }
 
 /* Search scope tab. */
@@ -591,8 +602,14 @@ body.search-page:is(.dark-mode, :has(#dark-toggle:checked)) {
 
 /* Search result actions — on hover. */
 .search-result-actions a:hover {
-  border-color: var(--search-accent);
-  color: var(--search-accent-text);
+  /* shared hover: secondary / outlined button (see the BUTTON HOVER block in style.css) */
+  border-color: var(--btn2-hover-border);
+  background: var(--btn2-hover-bg);
+  color: var(--btn2-hover-color);
+  box-shadow: var(--btn2-hover-shadow);
+  transform: none;
+  translate: 0 var(--btn-hover-lift);
+  transition: var(--btn-hover-transition);
 }
 
 /* Php. */
@@ -604,9 +621,14 @@ body.search-page:is(.dark-mode, :has(#dark-toggle:checked)) {
 
 /* Php — on hover. */
 .search-result-actions a[href^="apply.php"]:hover {
-  border-color: var(--search-accent-hover);
-  background: var(--search-accent-hover);
-  color: var(--search-accent-hover-ink);
+  /* shared hover: primary red button (see the BUTTON HOVER block in style.css) */
+  border-color: var(--btn-hover-bg);
+  background: var(--btn-hover-bg);
+  color: #ffffff;
+  box-shadow: var(--btn-hover-shadow);
+  transform: none;
+  translate: 0 var(--btn-hover-lift);
+  transition: var(--btn-hover-transition);
 }
 
 /* Search result actions. */
