@@ -336,3 +336,126 @@ function jobs_matches_salary(array $job, string $salaryKey, ?int $customMin = nu
         default => false,
     };
 }
+
+/**
+ * Job Pulse summary for the home page (index.php), built from the same rows as jobs.php.
+ *
+ * When the jobs table changes (new role, new salary, new city), the home page updates by itself.
+ * If MySQL is down, jobs_fetch_all() falls back to jobs_seed.php, so the chart still shows.
+ *
+ * Returns:
+ *   'jobs'        every job as returned by jobs_fetch_all() (for the role ticker)
+ *   'rows'        chart rows: highest salary ceiling first, negotiable salaries last.
+ *                 Each row: reference, title[en/vi], min, max (int|null), hot (bool), city[en/vi],
+ *                 category[en/vi] (from category_heading), experience[en/vi]
+ *   'total'       number of open roles
+ *   'cities'      [['name' => [en, vi], 'count' => n], ...] most roles first
+ *   'city_max'    largest role count in one city (length of the longest city bar)
+ *   'salary_low'  lowest salary_min (null when every salary is negotiable)
+ *   'salary_high' highest salary_max (null when every salary is negotiable)
+ *   'entry'       roles that need no experience
+ *   'scale'       right end of the salary axis: salary_high rounded up to a round step ($1k, $2k, $2.5k, $5k…)
+ *   'ticks'       axis labels in USD, from 0 to scale
+ *   'step'        gap between two ticks (also the gridline spacing in styles/index.css)
+ */
+function jobs_pulse_summary(int $hotCount = 2): array
+{
+    $jobs = jobs_fetch_all();
+
+    // Short city name: drop ", Vietnam" (and ", Việt Nam"); the Vietnamese "Thành phố …" (City of …) becomes "TP. …".
+    $cityName = static function (array $place): array {
+        $en = trim(explode(',', (string) ($place['en'] ?? ''))[0]);
+        $vi = trim(explode(',', (string) ($place['vi'] ?? ''))[0]);
+        $vi = preg_replace('/^Thành phố\s+/u', 'TP. ', $vi);
+        return ['en' => $en, 'vi' => $vi !== '' ? $vi : $en];
+    };
+    // "Software Development | Full-time" → "Software Development".
+    $firstPart = static fn (string $text): string => trim(explode('|', $text)[0]);
+
+    $rows = [];
+    $cities = [];
+    $entry = 0;
+    foreach ($jobs as $job) {
+        $min = isset($job['salary_min']) && is_numeric($job['salary_min']) ? (int) $job['salary_min'] : null;
+        $max = isset($job['salary_max']) && is_numeric($job['salary_max']) ? (int) $job['salary_max'] : null;
+        if ($min === null || $max === null) {
+            $min = $max = null; // only half a range is treated as negotiable
+        } elseif ($min > $max) {
+            [$min, $max] = [$max, $min];
+        }
+        $city = $cityName($job['location_display'] ?? []);
+        $rows[] = [
+            'reference' => (string) $job['reference'],
+            'title' => $job['title'],
+            'min' => $min,
+            'max' => $max,
+            'hot' => false,
+            'city' => $city,
+            'category' => [
+                'en' => $firstPart((string) ($job['category_heading']['en'] ?? '')),
+                'vi' => $firstPart((string) ($job['category_heading']['vi'] ?? '')),
+            ],
+            'experience' => $job['experience_display'] ?? ['en' => '', 'vi' => ''],
+        ];
+
+        $key = $city['en'];
+        if (!isset($cities[$key])) {
+            $cities[$key] = ['name' => $city, 'count' => 0];
+        }
+        $cities[$key]['count']++;
+
+        if ((int) ($job['experience_years'] ?? 0) === 0) {
+            $entry++;
+        }
+    }
+
+    // Highest salary ceiling first; negotiable salaries (null) go to the bottom.
+    usort($rows, static function (array $a, array $b): int {
+        if ($a['max'] === null || $b['max'] === null) {
+            return ($a['max'] === null) <=> ($b['max'] === null);
+        }
+        return [$b['max'], $b['min']] <=> [$a['max'], $a['min']];
+    });
+    // The first $hotCount roles with a salary are marked HOT.
+    $marked = 0;
+    foreach ($rows as &$row) {
+        if ($row['max'] !== null && $marked < $hotCount) {
+            $row['hot'] = true;
+            $marked++;
+        }
+    }
+    unset($row);
+
+    $cities = array_values($cities);
+    usort($cities, static fn (array $a, array $b): int => $b['count'] <=> $a['count']);
+
+    $mins = array_filter(array_column($rows, 'min'), static fn ($v) => $v !== null);
+    $maxs = array_filter(array_column($rows, 'max'), static fn ($v) => $v !== null);
+    $low = $mins ? min($mins) : null;
+    $high = $maxs ? max($maxs) : null;
+
+    // Axis: pick the smallest "round" step that needs at most 5 gaps, then round the top salary up to it.
+    // $3,000 → $0 $1k $2k $3k;  $4,500 → $0 … $5k;  $7,000 → $0 $2k $4k $6k $8k.
+    $top = max(1000, $high ?? 1000);
+    foreach ([1000, 2000, 2500, 5000, 10000, 20000, 25000, 50000] as $step) {
+        $scale = (int) (ceil($top / $step) * $step);
+        if ($scale / $step <= 5) {
+            break;
+        }
+    }
+    $ticks = range(0, $scale, $step);
+
+    return [
+        'jobs' => $jobs,
+        'rows' => $rows,
+        'total' => count($rows),
+        'cities' => $cities,
+        'city_max' => $cities ? max(array_column($cities, 'count')) : 1,
+        'salary_low' => $low,
+        'salary_high' => $high,
+        'entry' => $entry,
+        'scale' => $scale,
+        'step' => $step,
+        'ticks' => $ticks,
+    ];
+}

@@ -3,7 +3,7 @@
    Loaded by header.inc when $pageStylesheet = 'index.css'.
    Every selector starts with body.index-page so nothing here leaks into other pages.
 
-   CONTENTS (same order as the page) / MỤC LỤC (theo thứ tự trên trang)
+   CONTENTS (same order as the page)
      1. Page base
      2. Hero (video background)
      3. Role ticker
@@ -24,10 +24,9 @@
 /* =====================================================================
    1. PAGE BASE
    Page background, the shared container width, heading/paragraph defaults and the section label.
-   VI: Nền trang, độ rộng khung nội dung, kiểu chữ mặc định cho tiêu đề/đoạn văn, nhãn nhỏ trên mỗi section.
    ===================================================================== */
 
-/* ---- Layout and styles / Bố cục và kiểu dáng ---- */
+/* ---- Layout and styles ---- */
 
 /* Home page only: the current-page link in the navigation is not highlighted (the hero already says where you are). */
 body.index-page .site-header .nav-links a[aria-current="page"]:not(:hover):not(:focus-visible) {
@@ -100,7 +99,7 @@ body.index-page .section-label {
   text-transform: uppercase;
 }
 
-/* ---- Dark mode (gear menu → Dark mode) / Chế độ tối ---- */
+/* ---- Dark mode (gear menu → Dark mode) ---- */
 
 /* Dark mode: page background and text colour. */
 body.index-page:has(#dark-toggle:checked) {
@@ -113,7 +112,7 @@ body.index-page:has(#dark-toggle:checked) #main-content h2, body.index-page:has(
   color: #f5f5f5;
 }
 
-/* ---- Responsive (tablet, phone) / Màn hình nhỏ ---- */
+/* ---- Responsive (tablet, phone) ---- */
 
 @media (max-width: 1000px) {
   body.index-page #main-content .home-container {
@@ -127,7 +126,7 @@ body.index-page:has(#dark-toggle:checked) #main-content h2, body.index-page:has(
   }
 }
 
-/* ---- Reduced motion: turn animations off for visitors who ask for it / Giảm chuyển động ---- */
+/* ---- Reduced motion: turn animations off for visitors who ask for it ---- */
 @media (prefers-reduced-motion: reduce) {
   body.index-page \*, body.index-page \*::before, body.index-page \*::after {
       scroll-behavior: auto !important;
@@ -139,10 +138,9 @@ body.index-page:has(#dark-toggle:checked) #main-content h2, body.index-page:has(
 /* =====================================================================
    2. HERO (video background)
    Full-width looping video (images/hero-loop.mp4), dark shade, headline, buttons, facts row, scroll link.
-   VI: Phần đầu trang có video nền chạy lặp, lớp phủ tối, tiêu đề, nút, dòng số liệu và nút cuộn xuống.
    ===================================================================== */
 
-/* ---- Layout and styles / Bố cục và kiểu dáng ---- */
+/* ---- Layout and styles ---- */
 
 /* Hero box: at most 88% of the screen height; the poster image is the background until the video plays. */
 body.index-page .home-hero {
@@ -349,7 +347,7 @@ body.index-page .home-hero-scroll:focus-visible {
   color: #ffffff;
 }
 
-/* ---- Animations / Hiệu ứng ---- */
+/* ---- Animations ---- */
 
 @keyframes live-dot {
   0% { box-shadow: 0 0 0 0 rgba(255, 77, 99, 0.7); }
@@ -362,7 +360,7 @@ body.index-page .home-hero-scroll:focus-visible {
   50% { transform: translateY(5px); }
 }
 
-/* ---- Responsive (tablet, phone) / Màn hình nhỏ ---- */
+/* ---- Responsive (tablet, phone) ---- */
 
 @media (max-width: 640px) {
   body.index-page .home-hero-inner {
@@ -383,7 +381,7 @@ body.index-page .home-hero-scroll:focus-visible {
   }
 }
 
-/* ---- Reduced motion: turn animations off for visitors who ask for it / Giảm chuyển động ---- */
+/* ---- Reduced motion: turn animations off for visitors who ask for it ---- */
 @media (prefers-reduced-motion: reduce) {
   body.index-page .home-hero-video {
       display: none;   /* the poster image behind it stays */
@@ -397,10 +395,9 @@ body.index-page .home-hero-scroll:focus-visible {
 /* =====================================================================
    3. ROLE TICKER
    Red strip under the hero; the role titles slide left forever (the list is printed twice in index.php).
-   VI: Dải đỏ dưới hero, tên các vị trí chạy ngang liên tục; rê chuột thì dừng.
    ===================================================================== */
 
-/* ---- Layout and styles / Bố cục và kiểu dáng ---- */
+/* ---- Layout and styles ---- */
 
 /* Red strip; overflow hidden so the moving list is cut at the screen edges. */
 body.index-page .role-ticker {
@@ -442,13 +439,13 @@ body.index-page .role-ticker:hover .role-ticker-track {
   animation-play-state: paused;
 }
 
-/* ---- Animations / Hiệu ứng ---- */
+/* ---- Animations ---- */
 
 @keyframes role-ticker {
   to { transform: translateX(-50%); }
 }
 
-/* ---- Reduced motion: turn animations off for visitors who ask for it / Giảm chuyển động ---- */
+/* ---- Reduced motion: turn animations off for visitors who ask for it ---- */
 @media (prefers-reduced-motion: reduce) {
   body.index-page .role-ticker-track {
       flex-wrap: wrap;
@@ -465,10 +462,9 @@ body.index-page .role-ticker:hover .role-ticker-track {
 /* =====================================================================
    4. SECTION 1 — WHAT WE BUILD (bento grid)
    Large dark card 01 + cards 02/03 + wide red link card, placed with grid-template-areas.
-   VI: Lưới ô to nhỏ: ô đen lớn (01), hai ô sáng (02, 03) và ô đỏ dẫn sang trang Jobs.
    ===================================================================== */
 
-/* ---- Layout and styles / Bố cục và kiểu dáng ---- */
+/* ---- Layout and styles ---- */
 
 /* Section 1 background and spacing. */
 body.index-page .build {
@@ -736,7 +732,7 @@ body.index-page .build-card-cta:hover .build-cta-link i {
   transform: translateX(6px);
 }
 
-/* ---- Dark mode (gear menu → Dark mode) / Chế độ tối ---- */
+/* ---- Dark mode (gear menu → Dark mode) ---- */
 
 body.index-page:has(#dark-toggle:checked) {
   .build { background: #111111;
@@ -777,14 +773,14 @@ body.index-page:has(#dark-toggle:checked) .build-card:not(.build-card-feature):n
   color: #ff6677;
 }
 
-/* ---- Animations / Hiệu ứng ---- */
+/* ---- Animations ---- */
 
 @keyframes preview-rise {
   from { transform: scaleY(0.1); }
   to { transform: scaleY(1); }
 }
 
-/* ---- Responsive (tablet, phone) / Màn hình nhỏ ---- */
+/* ---- Responsive (tablet, phone) ---- */
 
 @media (max-width: 1000px) {
   body.index-page .build-heading {
@@ -807,7 +803,7 @@ body.index-page:has(#dark-toggle:checked) .build-card:not(.build-card-feature):n
   }
 }
 
-/* ---- Reduced motion: turn animations off for visitors who ask for it / Giảm chuyển động ---- */
+/* ---- Reduced motion: turn animations off for visitors who ask for it ---- */
 @media (prefers-reduced-motion: reduce) {
   body.index-page .preview-chart span {
       animation: none;
@@ -817,10 +813,9 @@ body.index-page:has(#dark-toggle:checked) .build-card:not(.build-card-feature):n
 /* =====================================================================
    5. SECTION 2 — WHY WORK AT T1 (dark band)
    Heading on the left, three value rows on the right; a red layer slides in on hover.
-   VI: Dải nền tối, tiêu đề bên trái, 3 giá trị bên phải; rê chuột có lớp đỏ trượt vào.
    ===================================================================== */
 
-/* ---- Layout and styles / Bố cục và kiểu dáng ---- */
+/* ---- Layout and styles ---- */
 
 /* Section 2: dark band. */
 body.index-page .values {
@@ -955,14 +950,14 @@ body.index-page #main-content .value-item p {
   color: #aab2bd;
 }
 
-/* ---- Dark mode (gear menu → Dark mode) / Chế độ tối ---- */
+/* ---- Dark mode (gear menu → Dark mode) ---- */
 
 body.index-page:has(#dark-toggle:checked) {
   .values { background: #0a0b0e;
   }
 }
 
-/* ---- Responsive (tablet, phone) / Màn hình nhỏ ---- */
+/* ---- Responsive (tablet, phone) ---- */
 
 @media (max-width: 1000px) {
   body.index-page .values-layout {
@@ -985,10 +980,9 @@ body.index-page:has(#dark-toggle:checked) {
 /* =====================================================================
    6. SECTION 3 — CAREERS BANNER (kept from Project 1)
    Grey card with text + two figures on the left and the team photo on the right.
-   VI: Thẻ xám giữ từ Project 1: chữ và 2 con số bên trái, ảnh đội ngũ bên phải.
    ===================================================================== */
 
-/* ---- Layout and styles / Bố cục và kiểu dáng ---- */
+/* ---- Layout and styles ---- */
 
 /* Careers section: no outer spacing, the grey card touches the sections above and below. */
 body.index-page .careers-banner {
@@ -1124,7 +1118,7 @@ body.index-page .careers-image img {
 }
 
 
-/* ---- Dark mode (gear menu → Dark mode) / Chế độ tối ---- */
+/* ---- Dark mode (gear menu → Dark mode) ---- */
 
 /* Dark mode colours for the careers card. */
 body.index-page:has(#dark-toggle:checked) .careers-banner {
@@ -1160,7 +1154,7 @@ body.index-page:has(#dark-toggle:checked) .careers-button:hover {
     background: #ef454d;
 }
 
-/* ---- Responsive (tablet, phone) / Màn hình nhỏ ---- */
+/* ---- Responsive (tablet, phone) ---- */
 
 @media (max-width: 900px) {
   body.index-page .careers-card {
@@ -1221,15 +1215,15 @@ body.index-page:has(#dark-toggle:checked) .careers-button:hover {
 
 /* =====================================================================
    7. SECTION 4 — JOB PULSE (salary chart)
-   A real <table> drawn as a range chart: each bar runs from --min to --max (USD) on a $0–$3,000 scale.
-   VI: Biểu đồ khoảng lương làm từ <table>; vị trí thanh tính từ --min/--max trên thang $0–$3,000.
+   A real <table> drawn as a range chart: each bar runs from --min to --max (USD) on a $0 → --pulse-scale axis (index.php sets it from the top salary in the jobs table).
    ===================================================================== */
 
-/* ---- Layout and styles / Bố cục và kiểu dáng ---- */
+/* ---- Layout and styles ---- */
 
 /* Section 4 colours are variables, so dark mode only changes these values. */
 body.index-page .job-pulse {
-  --pulse-scale: 3000;          /* right end of the salary axis, in USD */
+  --pulse-scale: 3000;          /* right end of the salary axis, in USD (index.php overrides it from the jobs table) */
+  --pulse-step: 1000;           /* gap between axis ticks / gridlines, in USD (also set by index.php) */
   --pulse-red: #d92f44;
   --pulse-ink: #1f2933;
   --pulse-muted: #5f6b76;
@@ -1412,7 +1406,7 @@ body.index-page .pulse-axis {
   span:first-child { transform: none; }
 }
 
-/* Track (full $0–$3,000) and the coloured range bar inside it. */
+/* Track (full axis, $0 → --pulse-scale) and the coloured range bar inside it. */
 body.index-page .pulse-track {
   position: relative;
   display: block;
@@ -1420,13 +1414,14 @@ body.index-page .pulse-track {
   margin-right: 2.5rem;
   border-radius: 999px;
   background:
-    /* faint gridlines at $1k and $2k */
-    linear-gradient(to right, transparent calc(33.333% - 1px), rgba(95, 107, 118, 0.25) calc(33.333% - 1px), rgba(95, 107, 118, 0.25) 33.333%, transparent 33.333%,
-      transparent calc(66.667% - 1px), rgba(95, 107, 118, 0.25) calc(66.667% - 1px), rgba(95, 107, 118, 0.25) 66.667%, transparent 66.667%),
+    /* faint gridline at every axis tick ($1k, $2k, …): one line per --pulse-step, so it follows the axis set by index.php */
+    repeating-linear-gradient(to right,
+      transparent 0 calc(var(--pulse-step) / var(--pulse-scale) * 100% - 1px),
+      rgba(95, 107, 118, 0.25) calc(var(--pulse-step) / var(--pulse-scale) * 100% - 1px) calc(var(--pulse-step) / var(--pulse-scale) * 100%)),
     var(--pulse-track);
 }
 
-/* Coloured bar: left edge = --min, width = --max − --min, both divided by the $3,000 scale. */
+/* Coloured bar: left edge = --min, width = --max − --min, both divided by --pulse-scale. */
 body.index-page .pulse-range {
   position: absolute;
   top: 0;
@@ -1566,12 +1561,12 @@ body.index-page .pulse-city-name {
   font-size: 0.85rem;
 }
 
-/* Bar length = roles in the city / 2 (the largest count). */
+/* Bar length = roles in the city / the largest count (--count-max is set on the list by index.php). */
 body.index-page .pulse-city-bar {
   display: block;
   height: 0.6rem;
   border-radius: 999px;
-  background: linear-gradient(var(--pulse-red), var(--pulse-red)) left / calc(var(--count) / 2 * 100%) 100% no-repeat, var(--pulse-track);
+  background: linear-gradient(var(--pulse-red), var(--pulse-red)) left / calc(var(--count) / var(--count-max, 2) * 100%) 100% no-repeat, var(--pulse-track);
 }
 
 /* Number of roles in the city. */
@@ -1616,7 +1611,7 @@ body.index-page .pulse-cta-light:focus-visible {
   color: #ffffff;
 }
 
-/* ---- Dark mode (gear menu → Dark mode) / Chế độ tối ---- */
+/* ---- Dark mode (gear menu → Dark mode) ---- */
 
 /* Dark mode: new values for the section variables. */
 body.index-page:has(#dark-toggle:checked) .job-pulse {
@@ -1647,7 +1642,7 @@ body.index-page:has(#dark-toggle:checked) .is-negotiable .pulse-track {
   border-color: #5a626b;
 }
 
-/* ---- Animations / Hiệu ứng ---- */
+/* ---- Animations ---- */
 
 @keyframes pulse-draw {
   to { stroke-dashoffset: 0; }
@@ -1658,7 +1653,7 @@ body.index-page:has(#dark-toggle:checked) .is-negotiable .pulse-track {
   to { transform: scaleX(1); }
 }
 
-/* ---- Responsive (tablet, phone) / Màn hình nhỏ ---- */
+/* ---- Responsive (tablet, phone) ---- */
 
 @media (max-width: 1000px) {
   body.index-page .pulse-layout {
@@ -1705,7 +1700,7 @@ body.index-page:has(#dark-toggle:checked) .is-negotiable .pulse-track {
   }
 }
 
-/* ---- Reduced motion: turn animations off for visitors who ask for it / Giảm chuyển động ---- */
+/* ---- Reduced motion: turn animations off for visitors who ask for it ---- */
 @media (prefers-reduced-motion: reduce) {
   body.index-page .pulse-beat polyline,
     body.index-page .pulse-range {
@@ -1717,10 +1712,9 @@ body.index-page:has(#dark-toggle:checked) .is-negotiable .pulse-track {
 /* =====================================================================
    8. FOOTER (home page overrides)
    Footer layout and colours used on this page only (footer.inc is shared by every page).
-   VI: Chỉnh riêng footer cho trang chủ; nội dung footer nằm ở footer.inc dùng chung.
    ===================================================================== */
 
-/* ---- Layout and styles / Bố cục và kiểu dáng ---- */
+/* ---- Layout and styles ---- */
 
 /* Footer background and spacing on the home page. */
 body.index-page .site-footer {
@@ -1924,7 +1918,7 @@ body.index-page .footer-links a:hover, body.index-page .footer-links a:focus-vis
   text-decoration: none;
 }
 
-/* ---- Responsive (tablet, phone) / Màn hình nhỏ ---- */
+/* ---- Responsive (tablet, phone) ---- */
 
 @media (max-width: 900px) {
   body.index-page .site-footer {
@@ -2010,7 +2004,7 @@ body.index-page .footer-links a:hover, body.index-page .footer-links a:focus-vis
   }
 }
 
-/* ---- Reduced motion: turn animations off for visitors who ask for it / Giảm chuyển động ---- */
+/* ---- Reduced motion: turn animations off for visitors who ask for it ---- */
 @media (prefers-reduced-motion: reduce) {
   body.index-page .footer-back-to-top, body.index-page .footer-back-to-top i, body.index-page .footer-links a {
       transition: none;

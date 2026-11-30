@@ -10,7 +10,7 @@
  *   salary (display text + salary_min / salary_max in USD per month; null = negotiable), location_key / job_type_key /
  *   experience_key (the values the filters on jobs.php use), the three bullet lists, apply_position (the matching
  *   option in includes/apply_options.php) and sort_order (display order).
- * Changing a salary or adding a job here? Also update the Job Pulse chart in index.php (see TODO (team) there).
+ * The Job Pulse chart and the hero figures on index.php read the same jobs table, so they update by themselves.
  *
  * Generative AI Acknowledgment: These data are converted from the original jobs on our 1st project using GENERATIVE AI.
  */
