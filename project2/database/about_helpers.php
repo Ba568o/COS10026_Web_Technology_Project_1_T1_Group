@@ -380,44 +380,212 @@ function about_seed_if_empty(PDO $db): void
     about_seed_defaults($db);
 }
 
-/** Turns one flat table row into the nested bilingual array used by about.php (same shape as about_seed.php). */
-function about_row_to_array(array $row): array
+/**
+ * Builds the in-memory fallback member list from about_default_rows(),
+ * honoring the requested project phase filter ('all', 'P1', or 'P2').
+ */
+function about_fallback_members(string $phase): array
 {
-    // A broken or empty JSON value becomes empty EN/VI lists instead of an error.
-    $decode = static fn(?string $json): array =>
-        (is_array($d = json_decode($json ?? '', true)) ? $d : []) + ['en' => [], 'vi' => []];
+    $rows = [];
+    foreach (about_default_rows() as $index => $member) {
+        $p1 = ($phase === 'P2') ? [] : array_map(
+            static fn(array $t, int $i): array => [
+                'en' => $t['en'],
+                'vi' => $t['vi'],
+                'task_en' => $t['en'],
+                'task_vi' => $t['vi'],
+                'project_phase' => 'P1',
+                'sort_order' => $i + 1,
+            ],
+            $member['p1_tasks'],
+            array_keys($member['p1_tasks'])
+        );
+        $p2 = ($phase === 'P1') ? [] : array_map(
+            static fn(array $t, int $i): array => [
+                'en' => $t['en'],
+                'vi' => $t['vi'],
+                'task_en' => $t['en'],
+                'task_vi' => $t['vi'],
+                'project_phase' => 'P2',
+                'sort_order' => $i + 1,
+            ],
+            $member['p2_tasks'],
+            array_keys($member['p2_tasks'])
+        );
 
-    return [
-        'student_id' => (string) $row['student_id'],
-        'full_name' => (string) $row['full_name'],
-        'role' => ['en' => (string) $row['role_en'], 'vi' => (string) $row['role_vi']],
-        'role_class' => (string) $row['role_class'],
-        'assigned_page' => (string) $row['assigned_page'],
-        'project1' => $decode($row['project1_tasks_json']),
-        'project2' => $decode($row['project2_tasks_json']),
-        'quote' => ['en' => (string) $row['quote_en'], 'vi' => (string) $row['quote_vi']],
-        'highlight_quote' => (bool) $row['highlight_quote'],
-        'sort_order' => (int) $row['sort_order'],
-    ];
+        $rows[] = [
+            'id' => $index + 1,
+            'member_key' => $member['member_key'],
+            'full_name' => $member['full_name'],
+            'student_id' => $member['student_id'],
+            'role_en' => $member['role_en'],
+            'role_vi' => $member['role_vi'],
+            'assigned_page_en' => $member['assigned_page_en'],
+            'assigned_page_vi' => $member['assigned_page_vi'],
+            'quote_vi' => $member['quote_vi'],
+            'quote_en' => $member['quote_en'],
+            'is_highlighted' => (int) $member['is_highlighted'],
+            'sort_order' => (int) $member['sort_order'],
+            'p1_tasks' => $p1,
+            'p2_tasks' => $p2,
+        ];
+    }
+    return $rows;
 }
 
 /**
- * Returns every member from MySQL, in display order.
- * Returns null when the database cannot be reached, so about.php can show a short notice
- * instead of contributions that did not come from the database.
+ * Queries about_members and atomic rows from about_member_tasks using a parameterized
+ * query when $phase is 'P1' or 'P2', grouping tasks into p1_tasks and p2_tasks.
+ */
+function about_fetch_all(?PDO $pdo = null, string $phase = 'all'): array
+{
+    $normalizedPhase = strtoupper(trim($phase));
+    if ($normalizedPhase !== 'P1' && $normalizedPhase !== 'P2') {
+        $normalizedPhase = 'all';
+    }
+
+    try {
+        $pdo = $pdo ?? database_connection();
+        about_ensure_table($pdo);
+        about_seed_defaults($pdo);
+
+        $memberStmt = $pdo->query(
+            'SELECT id, member_key, full_name, student_id, role_en, role_vi,
+                    assigned_page_en, assigned_page_vi,
+                    quote_vi, quote_en, is_highlighted, sort_order
+             FROM about_members
+             ORDER BY sort_order ASC, id ASC'
+        );
+
+        $membersById = [];
+        foreach ($memberStmt->fetchAll(PDO::FETCH_ASSOC) as $row) {
+            $id = (int) $row['id'];
+            $row['id'] = $id;
+            $row['is_highlighted'] = (int) $row['is_highlighted'];
+            $row['sort_order'] = (int) $row['sort_order'];
+            $row['p1_tasks'] = [];
+            $row['p2_tasks'] = [];
+            $membersById[$id] = $row;
+        }
+
+        if ($normalizedPhase === 'P1' || $normalizedPhase === 'P2') {
+            $taskStmt = $pdo->prepare(
+                'SELECT id, member_id, project_phase, task_en, task_vi, sort_order
+                 FROM about_member_tasks
+                 WHERE project_phase = :phase
+                 ORDER BY member_id ASC, sort_order ASC, id ASC'
+            );
+            $taskStmt->execute([':phase' => $normalizedPhase]);
+        } else {
+            $taskStmt = $pdo->query(
+                'SELECT id, member_id, project_phase, task_en, task_vi, sort_order
+                 FROM about_member_tasks
+                 ORDER BY member_id ASC, project_phase ASC, sort_order ASC, id ASC'
+            );
+        }
+
+        foreach ($taskStmt->fetchAll(PDO::FETCH_ASSOC) as $task) {
+            $memberId = (int) $task['member_id'];
+            if (!isset($membersById[$memberId])) {
+                continue;
+            }
+            $entry = [
+                'en' => (string) $task['task_en'],
+                'vi' => (string) $task['task_vi'],
+                'task_en' => (string) $task['task_en'],
+                'task_vi' => (string) $task['task_vi'],
+                'project_phase' => (string) $task['project_phase'],
+                'sort_order' => (int) $task['sort_order'],
+            ];
+            if ($task['project_phase'] === 'P1') {
+                $membersById[$memberId]['p1_tasks'][] = $entry;
+            } elseif ($task['project_phase'] === 'P2') {
+                $membersById[$memberId]['p2_tasks'][] = $entry;
+            }
+        }
+
+        return array_values($membersById);
+    } catch (Throwable $exception) {
+        error_log('about_fetch_all: ' . $exception->getMessage());
+        return about_fallback_members($normalizedPhase);
+    }
+}
+
+/**
+ * Fetches all Card 04 rows from about_fun_facts ordered by sort_order ASC, id ASC,
+ * falling back to an in-memory dataset if MySQL is unreachable.
+ */
+function about_fetch_fun_facts(?PDO $pdo = null): array
+{
+    try {
+        $pdo = $pdo ?? database_connection();
+        about_ensure_table($pdo);
+        about_seed_defaults($pdo);
+
+        $stmt = $pdo->query(
+            'SELECT id, member_key, member_name, hometown_en, hometown_vi,
+                    dream_role_en, dream_role_vi, favorite_tech,
+                    hobbies_en, hobbies_vi, sort_order
+             FROM about_fun_facts
+             ORDER BY sort_order ASC, id ASC'
+        );
+        return $stmt->fetchAll(PDO::FETCH_ASSOC);
+    } catch (Throwable $exception) {
+        error_log('about_fetch_fun_facts: ' . $exception->getMessage());
+        $fallback = [];
+        foreach (about_default_rows() as $index => $member) {
+            $fact = $member['fun_fact'];
+            $fallback[] = [
+                'id' => $index + 1,
+                'member_key' => $member['member_key'],
+                'member_name' => $member['full_name'],
+                'hometown_en' => $fact['hometown_en'],
+                'hometown_vi' => $fact['hometown_vi'],
+                'dream_role_en' => $fact['dream_role_en'],
+                'dream_role_vi' => $fact['dream_role_vi'],
+                'favorite_tech' => $fact['favorite_tech'],
+                'hobbies_en' => $fact['hobbies_en'],
+                'hobbies_vi' => $fact['hobbies_vi'],
+                'sort_order' => (int) $member['sort_order'],
+            ];
+        }
+        return $fallback;
+    }
+}
+
+/**
+ * Backwards-compatible wrapper returning the nested bilingual member shape
+ * from the 1NF tables (about_members + about_member_tasks).
  */
 function about_fetch_members(): ?array
 {
-    try {
-        $db = database_connection();
-        about_ensure_table($db);
-        about_seed_if_empty($db);
-        $rows = $db->query('SELECT * FROM about ORDER BY sort_order ASC, full_name ASC')->fetchAll(PDO::FETCH_ASSOC);
-        return array_map('about_row_to_array', $rows);
-    } catch (PDOException $exception) {
-        error_log('about_fetch_members: ' . $exception->getMessage());
-        return null;
-    }
+    $roleClassMap = [
+        'thai-bao' => 'role-leader',
+        'minh-hoang' => 'role-coordinator',
+        'sy-tho' => 'role-developer',
+        'anh-vu' => 'role-developer',
+    ];
+    $members = about_fetch_all(null, 'all');
+    return array_map(static function (array $row) use ($roleClassMap): array {
+        return [
+            'student_id' => (string) $row['student_id'],
+            'full_name' => (string) $row['full_name'],
+            'role' => ['en' => (string) $row['role_en'], 'vi' => (string) $row['role_vi']],
+            'role_class' => $roleClassMap[$row['member_key']] ?? 'role-developer',
+            'assigned_page' => (string) $row['assigned_page_en'],
+            'project1' => [
+                'en' => array_column($row['p1_tasks'], 'en'),
+                'vi' => array_column($row['p1_tasks'], 'vi'),
+            ],
+            'project2' => [
+                'en' => array_column($row['p2_tasks'], 'en'),
+                'vi' => array_column($row['p2_tasks'], 'vi'),
+            ],
+            'quote' => ['en' => (string) $row['quote_en'], 'vi' => (string) $row['quote_vi']],
+            'highlight_quote' => (bool) $row['is_highlighted'],
+            'sort_order' => (int) $row['sort_order'],
+        ];
+    }, $members);
 }
 
 /** Escapes a task for HTML, then turns `backtick` parts into <code> (e.g. `index.php`). */
