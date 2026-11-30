@@ -24,7 +24,8 @@ if (!headers_sent()) {
 
 // Display settings saved by preferences.php (gear menu in nav.inc).
 // Each cookie is checked against its allowed values; a missing or changed cookie uses the default.
-// nav.inc reads $prefs to print "checked" on the saved options, and the CSS does the rest.
+// nav.inc reads $prefs to print "checked" on the saved options (theme and text size are done in CSS);
+// the language is read by includes/lang.php, which every page uses to print its text.
 $prefs = [
     'theme' => ($_COOKIE['t1_theme'] ?? '') === 'dark' ? 'dark' : 'light',
     'lang' => t1_lang(),

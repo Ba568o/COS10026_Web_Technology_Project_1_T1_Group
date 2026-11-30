@@ -17,20 +17,17 @@
             </span>
           </a>
           <h2 class="footer-heading">
-            <span class="language-en">Better health. Smarter care.</span>
-            <span class="language-vi">Sức khỏe tốt hơn. Chăm sóc thông minh hơn.</span>
+            <?= t1_e('Better health. Smarter care.', 'Sức khỏe tốt hơn. Chăm sóc thông minh hơn.') ?>
           </h2>
           <p class="footer-description">
-            <span class="language-en">Accessible digital healthcare and wellness services, designed around you.</span>
-            <span class="language-vi">Dịch vụ chăm sóc sức khỏe và thể chất số dễ tiếp cận, được thiết kế dành riêng cho bạn.</span>
+            <?= t1_e('Accessible digital healthcare and wellness services, designed around you.', 'Dịch vụ chăm sóc sức khỏe và thể chất số dễ tiếp cận, được thiết kế dành riêng cho bạn.') ?>
           </p>
         </div>
 
         <!-- Back-to-top link -->
         <a class="footer-back-to-top" href="#top">
           <span>
-            <span class="language-en">TO THE SURFACE</span>
-            <span class="language-vi">LÊN ĐẦU TRANG</span>
+            <?= t1_e('TO THE SURFACE', 'LÊN ĐẦU TRANG') ?>
           </span>
           <i class="fa-solid fa-caret-up" aria-hidden="true"></i>
         </a>
@@ -39,21 +36,18 @@
       <!-- Copyright and project resources -->
       <div class="footer-bottom">
         <p class="footer-copy">
-          <span class="language-en">&copy; 2026 T1 Health &amp; Wellness. All rights reserved.</span>
-          <span class="language-vi">&copy; 2026 T1 Health &amp; Wellness. Đã đăng ký bản quyền.</span>
+          <?= t1_e('© 2026 T1 Health & Wellness. All rights reserved.', '© 2026 T1 Health & Wellness. Đã đăng ký bản quyền.') ?>
         </p>
         <nav class="footer-links" aria-label="Footer resources">
           <a href="mailto:104848806@student.swin.edu.au" title="T1W&H@mail.com">
             <i class="fa-solid fa-envelope" aria-hidden="true"></i>
             <span>
-              <span class="language-en">Email us</span>
-              <span class="language-vi">Liên hệ qua email</span>
+              <?= t1_e('Email us', 'Liên hệ qua email') ?>
             </span>
           </a>
           <span class="footer-separator" aria-hidden="true">·</span>
-          <!-- TODO (team) — KIỂM TRA: tên chủ repo trong 2 link GitHub dưới đây là "Ba568o" (chữ o).
-               Nếu tên tài khoản GitHub thật là "Ba5680" (số 0) thì sửa ở cả 2 link (dòng href).
-               Rubric yêu cầu link GitHub có trên trang chủ: link hỏng = mất điểm Submission Quality. -->
+          <!-- GitHub links: the repository owner is "Ba568o" (letter o), the same name as in project1/LICENSE.
+               The rubric needs a working GitHub link on the site, so keep both links below in sync. -->
           <!-- Part 2 runs on PHP + MySQL, which GitHub Pages cannot host, so this links to the project2 source folder. -->
           <a
             href="https://github.com/Ba568o/COS10026_Web_Technology_Project_1_T1_Group/tree/main/project2"
@@ -63,8 +57,7 @@
           >
             <i class="fa-brands fa-github" aria-hidden="true"></i>
             <span>
-              <span class="language-en">Project 2 on GitHub</span>
-              <span class="language-vi">Project 2 trên GitHub</span>
+              <?= t1_e('Project 2 on GitHub', 'Project 2 trên GitHub') ?>
             </span>
           </a>
           <span class="footer-separator" aria-hidden="true">·</span>
@@ -76,8 +69,7 @@
           >
             <i class="fa-brands fa-github" aria-hidden="true"></i>
             <span>
-              <span class="language-en">GitHub Repository</span>
-              <span class="language-vi">Kho lưu trữ GitHub</span>
+              <?= t1_e('GitHub Repository', 'Kho lưu trữ GitHub') ?>
             </span>
           </a>
           <span class="footer-separator" aria-hidden="true">·</span>
@@ -89,8 +81,7 @@
           >
             <i class="fa-brands fa-jira" aria-hidden="true"></i>
             <span>
-              <span class="language-en">Jira Project</span>
-              <span class="language-vi">Dự án Jira</span>
+              <?= t1_e('Jira Project', 'Dự án Jira') ?>
             </span>
           </a>
         </nav>
@@ -99,18 +90,15 @@
       <!-- Website standards and deployment status -->
       <p class="footer-status">
         <span>
-          <span class="language-en">Valid HTML5 &amp; CSS3</span>
-          <span class="language-vi">HTML5 &amp; CSS3 hợp lệ</span>
+          <?= t1_e('Valid HTML5 & CSS3', 'HTML5 & CSS3 hợp lệ') ?>
         </span>
         <span aria-hidden="true">·</span>
         <span>
-          <span class="language-en">WCAG 2.1 AA</span>
-          <span class="language-vi">Đạt chuẩn tiếp cận web WCAG 2.1 AA</span>
+          <?= t1_e('WCAG 2.1 AA', 'Đạt chuẩn tiếp cận web WCAG 2.1 AA') ?>
         </span>
         <span aria-hidden="true">·</span>
         <span>
-          <span class="language-en">PHP &amp; MySQL</span>
-          <span class="language-vi">PHP &amp; MySQL</span>
+          <?= t1_e('PHP & MySQL', 'PHP & MySQL') ?>
         </span>
       </p>
     </footer>

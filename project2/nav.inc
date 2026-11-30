@@ -27,26 +27,22 @@ $prefsNav = (isset($prefs) && is_array($prefs) ? $prefs : []) + ['theme' => 'lig
         <ul class="nav-links">
           <li>
             <a href="index.php" <?php echo $currentPage === 'index.php' ? 'aria-current="page"' : ''; ?>>
-              <span class="language-en">Home</span>
-              <span class="language-vi">Trang chủ</span>
+              <?= t1_e('Home', 'Trang chủ') ?>
             </a>
           </li>
           <li>
             <a href="jobs.php" <?php echo $currentPage === 'jobs.php' ? 'aria-current="page"' : ''; ?>>
-              <span class="language-en">Jobs</span>
-              <span class="language-vi">Tuyển dụng</span>
+              <?= t1_e('Jobs', 'Tuyển dụng') ?>
             </a>
           </li>
           <li>
             <a href="apply.php" <?php echo $currentPage === 'apply.php' ? 'aria-current="page"' : ''; ?>>
-              <span class="language-en">Apply</span>
-              <span class="language-vi">Ứng tuyển</span>
+              <?= t1_e('Apply', 'Ứng tuyển') ?>
             </a>
           </li>
           <li>
             <a href="about.php" <?php echo $currentPage === 'about.php' ? 'aria-current="page"' : ''; ?>>
-              <span class="language-en">About</span>
-              <span class="language-vi">Giới thiệu</span>
+              <?= t1_e('About', 'Giới thiệu') ?>
             </a>
           </li>
         </ul>
@@ -66,9 +62,10 @@ $prefsNav = (isset($prefs) && is_array($prefs) ? $prefs : []) + ['theme' => 'lig
             <!-- Page to return to after saving (checked again in preferences.php). -->
             <input type="hidden" name="return" value="<?= htmlspecialchars(basename($_SERVER['SCRIPT_NAME'] ?? 'index.php') . (($_SERVER['QUERY_STRING'] ?? '') !== '' ? '?' . $_SERVER['QUERY_STRING'] : ''), ENT_QUOTES, 'UTF-8') ?>" />
 
-            <!-- State inputs for the existing CSS. The stylesheets switch theme, language and text size with
-                 :has(#dark-toggle:checked), #language-vi:checked and #font-large:checked, so these inputs keep
-                 their ids and PHP ticks the saved ones. They have no name (never sent) and are disabled
+            <!-- State inputs for the CSS. The stylesheets switch the theme and text size with
+                 :has(#dark-toggle:checked) and #font-large:checked, and adjust the menu layout for the longer
+                 Vietnamese labels with #language-vi:checked; PHP ticks the saved ones. (The text itself is printed
+                 in the chosen language by includes/lang.php.) They have no name (never sent) and are disabled
                  (not clickable); the buttons below are what the visitor uses. -->
             <input class="visually-hidden" type="checkbox" id="dark-toggle" tabindex="-1" aria-hidden="true" disabled <?= $prefsNav['theme'] === 'dark' ? 'checked' : '' ?> />
             <input class="visually-hidden" type="radio" id="language-en" tabindex="-1" aria-hidden="true" disabled <?= $prefsNav['lang'] === 'en' ? 'checked' : '' ?> />
@@ -86,20 +83,17 @@ $prefsNav = (isset($prefs) && is_array($prefs) ? $prefs : []) + ['theme' => 'lig
             <div class="settings-dropdown">
               <div class="settings-head">
                 <p class="settings-title">
-                  <span class="language-en">Display settings</span>
-                  <span class="language-vi">Cài đặt hiển thị</span>
+                  <?= t1_e('Display settings', 'Cài đặt hiển thị') ?>
                 </p>
                 <p class="settings-sub">
-                  <span class="language-en">Saved for every page</span>
-                  <span class="language-vi">Áp dụng cho mọi trang</span>
+                  <?= t1_e('Saved for every page', 'Áp dụng cho mọi trang') ?>
                 </p>
               </div>
 
               <!-- Language: segmented control. aria-pressed marks the active language. -->
               <fieldset class="settings-group language-options">
                 <legend>
-                  <span class="language-en">Language</span>
-                  <span class="language-vi">Ngôn ngữ</span>
+                  <?= t1_e('Language', 'Ngôn ngữ') ?>
                 </legend>
                 <div class="pref-segment">
                   <?php foreach (['en' => ['EN', 'English'], 'vi' => ['VI', 'Tiếng Việt']] as $NavlangKey => [$langCode, $langLabel]): ?>
@@ -118,11 +112,9 @@ $prefsNav = (isset($prefs) && is_array($prefs) ? $prefs : []) + ['theme' => 'lig
                     <i class="fa-solid <?= $prefsNav['theme'] === 'dark' ? 'fa-moon' : 'fa-sun' ?>"></i>
                   </span>
                   <span class="pref-theme-text">
-                    <span class="language-en">Dark mode</span>
-                    <span class="language-vi">Chế độ tối</span>
+                    <?= t1_e('Dark mode', 'Chế độ tối') ?>
                     <small>
-                      <span class="language-en"><?= $prefsNav['theme'] === 'dark' ? 'On' : 'Off' ?></span>
-                      <span class="language-vi"><?= $prefsNav['theme'] === 'dark' ? 'Đang bật' : 'Đang tắt' ?></span>
+                      <?= $prefsNav['theme'] === 'dark' ? t1_e('On', 'Đang bật') : t1_e('Off', 'Đang tắt') ?>
                     </small>
                   </span>
                   <span class="pref-switch" aria-hidden="true"><span class="pref-switch-knob"></span></span>
@@ -132,8 +124,7 @@ $prefsNav = (isset($prefs) && is_array($prefs) ? $prefs : []) + ['theme' => 'lig
               <!-- Text size: five "A" buttons growing in size; the visually hidden text names each size for screen readers. -->
               <fieldset class="settings-group font-size-options">
                 <legend>
-                  <span class="language-en">Text size</span>
-                  <span class="language-vi">Cỡ chữ</span>
+                  <?= t1_e('Text size', 'Cỡ chữ') ?>
                 </legend>
                 <?php $fontNames = ['super-small' => ['Super small', 'Rất nhỏ'], 'small' => ['Small', 'Nhỏ'], 'normal' => ['Normal', 'Bình thường'], 'large' => ['Large', 'Lớn'], 'super-large' => ['Super large', 'Rất lớn']]; // [English, Vietnamese] ?>
                 <div class="pref-sizes">
@@ -141,49 +132,38 @@ $prefsNav = (isset($prefs) && is_array($prefs) ? $prefs : []) + ['theme' => 'lig
                   <button type="submit" class="pref-size pref-size-<?= $fontKey ?>" name="font_size" value="<?= $fontKey ?>" aria-pressed="<?= $prefsNav['font'] === $fontKey ? 'true' : 'false' ?>" title="<?= $fontLabel[0] ?>">
                     <span aria-hidden="true">A</span>
                     <span class="visually-hidden">
-                      <span class="language-en"><?= $fontLabel[0] ?></span>
-                      <span class="language-vi"><?= $fontLabel[1] ?></span>
+                      <?= t1_text($fontLabel[0], $fontLabel[1]) ?>
                     </span>
                   </button>
                   <?php endforeach; ?>
                 </div>
                 <!-- Name of the current size under the buttons. -->
                 <p class="pref-size-current">
-                  <span class="language-en"><?= $fontNames[$prefsNav['font']][0] ?></span>
-                  <span class="language-vi"><?= $fontNames[$prefsNav['font']][1] ?></span>
+                  <?= t1_text($fontNames[$prefsNav['font']][0], $fontNames[$prefsNav['font']][1]) ?>
                 </p>
               </fieldset>
             </div>
             </form>
           </div>
 
-          <!-- Site search (both forms send GET search.php?q=..., which searches the jobs table and the site pages).
-               The CSS language switch shows one form at a time; only the visible form can be submitted.
+          <!-- Site search: GET search.php?q=..., which searches the jobs table and the site pages.
+               Labels and placeholder come from lang.php in the active language.
                No "required": every check is done on the server in search.php. -->
-          <form class="nav-search language-en" action="search.php" method="get" role="search" novalidate>
-            <label class="visually-hidden" for="site-search-en">Search jobs</label>
-            <button type="submit" class="nav-search-submit" aria-label="Submit search">
+          <form class="nav-search" action="search.php" method="get" role="search" novalidate>
+            <label class="visually-hidden" for="site-search"><?= t1_e('Search jobs', 'Tìm kiếm việc làm') ?></label>
+            <button type="submit" class="nav-search-submit" aria-label="<?= t1_e('Submit search', 'Gửi tìm kiếm') ?>">
               <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
             </button>
-            <input type="search" id="site-search-en" name="q" placeholder="SEARCH" maxlength="100" />
-          </form>
-
-          <!-- Vietnamese search form. Same target as the English form. -->
-          <form class="nav-search language-vi" action="search.php" method="get" role="search" novalidate>
-            <label class="visually-hidden" for="site-search-vi">Tìm kiếm việc làm</label>
-            <button type="submit" class="nav-search-submit" aria-label="Gửi tìm kiếm">
-              <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-            </button>
-            <input type="search" id="site-search-vi" name="q" placeholder="TÌM KIẾM" maxlength="100" />
+            <input type="search" id="site-search" name="q" placeholder="<?= t1_e('SEARCH', 'TÌM KIẾM') ?>" maxlength="100" />
           </form>
 
           <!-- Right-most button: HR → link to manage.php; job seeker → their username; visitor → Login. -->
           <?php if ($navRole === 'manager'): ?>
-          <a class="btn-pill" href="manage.php"><span class="language-en">Applications</span><span class="language-vi">Hồ sơ</span></a>
+          <a class="btn-pill" href="manage.php"><?= t1_e('Applications', 'Hồ sơ') ?></a>
           <?php elseif ($navRole !== ''): ?>
           <a class="btn-pill nav-user" href="login.php"><?= auth_escape((string) $_SESSION['username']) ?></a>
           <?php else: ?>
-          <a class="btn-pill" href="login.php"><span class="language-en">Login</span><span class="language-vi">Đăng nhập</span></a>
+          <a class="btn-pill" href="login.php"><?= t1_e('Login', 'Đăng nhập') ?></a>
           <?php endif; ?>
         </div>
       </nav>

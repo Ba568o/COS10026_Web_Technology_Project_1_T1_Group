@@ -5,9 +5,9 @@
  *
  * Flow (no JavaScript):
  *   click an option in nav.inc --POST (one setting)--> preferences.php --303 redirect--> the same page
- *   header.inc reads the cookies on every page and nav.inc prints "checked" on the saved options.
- *   The existing CSS (:has(#dark-toggle:checked), #language-vi:checked, #font-large:checked ...)
- *   then shows the right theme, language and text size without any change.
+ *   header.inc reads the cookies on every page; includes/lang.php prints every text in the saved language,
+ *   and nav.inc ticks hidden inputs that the CSS uses for the theme and text size
+ *   (:has(#dark-toggle:checked), #font-large:checked ...).
  *
  * Storage: three cookies (t1_theme, t1_lang, t1_font), kept for one year.
  * Cookies are used instead of the session so the choice survives closing the browser
