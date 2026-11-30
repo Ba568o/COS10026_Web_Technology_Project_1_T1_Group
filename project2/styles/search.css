@@ -3,7 +3,7 @@
    Search page search.php: hero with the search box, tabs, examples, results (jobs and pages).
    Loaded by: search.php ($pageStylesheet = 'search.css')
 
-   CONTENTS (in file order) / MỤC LỤC
+   CONTENTS (in file order)
      1. Page base
      2. Hero & search box
      3. Tabs (All / Jobs / Pages)
@@ -15,7 +15,7 @@
      - Every block starts with a banner like the one above; "(continued)" means a later part of the same block.
      - Rules containing body:has(#dark-toggle:checked) are dark mode (gear menu → Dark mode).
      - @media (max-width: ...) blocks change the layout for tablets and phones.
-     - .language-en / .language-vi spans: CSS shows one language at a time (gear menu → Language).
+     - Language: PHP prints the text in the chosen language (includes/lang.php), so no CSS is needed to switch it.
    ===================================================================== */
 /* =========================================================
    T1 Health & Wellness — SEARCH PAGE STYLES
@@ -28,7 +28,6 @@
 /* =====================================================================
    5. RESULT CARDS
    One card per job or page: badge, title, meta, excerpt, actions.
-   VI: Thẻ kết quả.
    ===================================================================== */
 
 html:has(body.search-page.light-mode) {
@@ -94,7 +93,6 @@ body.search-page:is(.dark-mode, :has(#dark-toggle:checked)) {
 /* =====================================================================
    2. HERO & SEARCH BOX
    Title, subtitle and the search form.
-   VI: Phần đầu trang và ô tìm kiếm.
    ===================================================================== */
 
 .search-main {
@@ -155,7 +153,6 @@ body.search-page:is(.dark-mode, :has(#dark-toggle:checked)) {
 /* =====================================================================
    5. RESULT CARDS  (continued)
    One card per job or page: badge, title, meta, excerpt, actions.
-   VI: Thẻ kết quả.
    ===================================================================== */
 
 .search-page-form {
@@ -167,7 +164,6 @@ body.search-page:is(.dark-mode, :has(#dark-toggle:checked)) {
 /* =====================================================================
    2. HERO & SEARCH BOX  (continued)
    Title, subtitle and the search form.
-   VI: Phần đầu trang và ô tìm kiếm.
    ===================================================================== */
 
 #page-search-input {
@@ -232,7 +228,6 @@ body.search-page:is(.dark-mode, :has(#dark-toggle:checked)) {
 /* =====================================================================
    3. TABS (ALL / JOBS / PAGES)
    Links that change the scope of the results.
-   VI: Các tab lọc kết quả.
    ===================================================================== */
 
 .search-scope-tabs {
@@ -289,7 +284,6 @@ body.search-page:is(.dark-mode, :has(#dark-toggle:checked)) {
 /* =====================================================================
    5. RESULT CARDS  (continued)
    One card per job or page: badge, title, meta, excerpt, actions.
-   VI: Thẻ kết quả.
    ===================================================================== */
 
 .search-results-section {
@@ -301,7 +295,6 @@ body.search-page:is(.dark-mode, :has(#dark-toggle:checked)) {
 /* =====================================================================
    4. EMPTY STATE & SUGGESTIONS
    Examples before searching, "did you mean", no-results help.
-   VI: Gợi ý và trạng thái không có kết quả.
    ===================================================================== */
 
 .search-guide-box,
@@ -454,7 +447,6 @@ body.search-page:is(.dark-mode, :has(#dark-toggle:checked)) {
 /* =====================================================================
    5. RESULT CARDS  (continued)
    One card per job or page: badge, title, meta, excerpt, actions.
-   VI: Thẻ kết quả.
    ===================================================================== */
 
 .search-group + .search-group {
@@ -640,7 +632,7 @@ body.search-page:is(.dark-mode, :has(#dark-toggle:checked)) {
   }
 }
 
-/* Visitors who ask for less motion: animations and transitions are turned off. / Giảm chuyển động. */
+/* Visitors who ask for less motion: animations and transitions are turned off. */
 @media (prefers-reduced-motion: reduce) {
   body.search-page *,
   body.search-page *::before,
@@ -662,7 +654,6 @@ body.search-page:is(.dark-mode, :has(#dark-toggle:checked)) {
 /* =====================================================================
    3. TABS (ALL / JOBS / PAGES)  (continued)
    Links that change the scope of the results.
-   VI: Các tab lọc kết quả.
    ===================================================================== */
 
 @media (forced-colors: active) {

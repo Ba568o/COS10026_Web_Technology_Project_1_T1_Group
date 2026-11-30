@@ -3,7 +3,7 @@
    Base styles, header + navigation, footer, display settings (gear menu), language/text-size/dark-mode switches.
    Loaded by: header.inc on every page, before the page stylesheet ($pageStylesheet)
 
-   CONTENTS (in file order) / MỤC LỤC
+   CONTENTS (in file order)
      1. Base & accessibility
      2. Header & navigation
      3. Footer
@@ -15,7 +15,7 @@
      - Every block starts with a banner like the one above; "(continued)" means a later part of the same block.
      - Rules containing body:has(#dark-toggle:checked) are dark mode (gear menu → Dark mode).
      - @media (max-width: ...) blocks change the layout for tablets and phones.
-     - .language-en / .language-vi spans: CSS shows one language at a time (gear menu → Language).
+     - Language: PHP prints the text in the chosen language (includes/lang.php), so no CSS is needed to switch it.
    ===================================================================== */
 /* T1 Health & Wellness — SHARED STYLES
    Split from the original combined stylesheet without changing declarations. */
@@ -23,7 +23,6 @@
 /* =====================================================================
    1. BASE & ACCESSIBILITY
    Page defaults, links, keyboard focus ring, visually-hidden text, skip link.
-   VI: Kiểu mặc định và hỗ trợ tiếp cận.
    ===================================================================== */
 
 html {
@@ -86,7 +85,6 @@ a {
 /* =====================================================================
    2. HEADER & NAVIGATION
    Black top bar: logo, menu links, search box, Login button (nav.inc).
-   VI: Thanh điều hướng trên cùng.
    ===================================================================== */
 
 .site-header {
@@ -224,7 +222,6 @@ a {
 /* =====================================================================
    3. FOOTER
    Brand block, back-to-top link, contact and GitHub links, copyright line (footer.inc).
-   VI: Chân trang.
    ===================================================================== */
 
 .site-footer {
@@ -421,7 +418,6 @@ a {
 /* =====================================================================
    2. HEADER & NAVIGATION  (continued)
    Black top bar: logo, menu links, search box, Login button (nav.inc).
-   VI: Thanh điều hướng trên cùng.
    ===================================================================== */
 
 @media (max-width: 900px) {
@@ -437,16 +433,11 @@ a {
     padding-top: 0.375rem;
     border-top: 1px solid #333333;
   }
-.nav-search {
-    display: none;
-    /* hide the search box to save space */
-  }
 }
 
 /* =====================================================================
    3. FOOTER  (continued)
    Brand block, back-to-top link, contact and GitHub links, copyright line (footer.inc).
-   VI: Chân trang.
    ===================================================================== */
 
 @media (max-width: 900px) {
@@ -520,7 +511,7 @@ a {
   }
 }
 
-/* Visitors who ask for less motion: animations and transitions are turned off. / Giảm chuyển động. */
+/* Visitors who ask for less motion: animations and transitions are turned off. */
 @media (prefers-reduced-motion: reduce) {
 .footer-back-to-top,
   .footer-back-to-top i,
@@ -559,7 +550,6 @@ a {
 /* =====================================================================
    4. DISPLAY SETTINGS (GEAR MENU)
    The gear button and the panel with language, dark mode and text size.
-   VI: Nút bánh răng và bảng cài đặt hiển thị.
    ===================================================================== */
 
 #setting-container {
@@ -702,7 +692,6 @@ a {
 /* =====================================================================
    5. LANGUAGE, TEXT SIZE & DARK MODE SWITCHES
    html/body rules that react to the hidden inputs ticked by PHP: #language-vi, #font-*, #dark-toggle.
-   VI: Đổi ngôn ngữ, cỡ chữ, chế độ tối cho cả trang.
    ===================================================================== */
 
 html {
@@ -729,24 +718,6 @@ html {
 
 /* Page body: font, colours, background. */
 body {
-  .language-vi {
-    display: none;
-  }
-
-  &:has(#language-vi:checked) {
-    .language-en {
-      display: none;
-    }
-
-    .language-vi {
-      display: revert;
-    }
-
-    select option.language-vi {
-      display: block;
-    }
-  }
-
   /* Dark-mode colour overrides for shared header and settings components. */
   &:has(#dark-toggle:checked) {
 
@@ -790,7 +761,6 @@ body {
 /* =====================================================================
    2. HEADER & NAVIGATION  (continued)
    Black top bar: logo, menu links, search box, Login button (nav.inc).
-   VI: Thanh điều hướng trên cùng.
    ===================================================================== */
 
 .site-header .navbar {
@@ -831,7 +801,6 @@ body {
 /* =====================================================================
    4. DISPLAY SETTINGS (GEAR MENU)  (continued)
    The gear button and the panel with language, dark mode and text size.
-   VI: Nút bánh răng và bảng cài đặt hiển thị.
    ===================================================================== */
 
 .site-header #setting-container {
@@ -879,7 +848,6 @@ body {
 /* =====================================================================
    2. HEADER & NAVIGATION  (continued)
    Black top bar: logo, menu links, search box, Login button (nav.inc).
-   VI: Thanh điều hướng trên cùng.
    ===================================================================== */
 
 .site-header .nav-search {
@@ -993,12 +961,6 @@ body {
   }
 }
 
-/* Screens up to 480px wide (phones): Search box in the bar. */
-@media (max-width: 480px) {
-.site-header .nav-search {
-    display: none;
-  }
-}
 
 /* Main menu links. */
 .site-header .nav-links a {
@@ -1101,24 +1063,86 @@ body {
   }
 }
 
-/* English text span (hidden when Vietnamese is chosen). */
-body .nav-search.language-en {
-  display: flex;
+/* ---------------------------------------------------------------------
+   Long menu fix (Vietnamese / large text).
+   Vietnamese labels ("Trang chủ", "Tuyển dụng", "Ứng tuyển", "Giới thiệu") and the
+   large text sizes make the menu wider than the space between the logo and the
+   search box, so the last link was cut off on laptop screens.
+   1) Vietnamese: slightly smaller side padding on each link.
+   2) Below the width each case needs, the menu moves to its own second row
+      (the same layout tablets already use below 1050px).
+   --------------------------------------------------------------------- */
+body:has(#language-vi:checked) .site-header .nav-links a {
+  padding-right: clamp(0.6rem, 0.8vw, 1.1rem);
+  padding-left: clamp(0.6rem, 0.8vw, 1.1rem);
 }
 
-/* Vietnamese text span (shown only when Vietnamese is chosen). */
-body .nav-search.language-vi {
-  display: none;
+/* English, normal text: the menu needs about 1100px; the tablet layout above starts at 1050px. */
+@media (min-width: 701px) and (max-width: 1100px) {
+  body .site-header .navbar {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.75rem 1rem;
+  }
+  body .site-header .nav-links {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    flex-wrap: wrap;
+  }
+  body .site-header .nav-actions {
+    grid-column: 2;
+    grid-row: 1;
+  }
 }
 
-/* Language switch: hide the English text when Vietnamese is chosen. */
-body:has(#language-vi:checked) .nav-search.language-en {
-  display: none;
+/* Vietnamese, normal text: needs about 1320px. */
+@media (min-width: 701px) and (max-width: 1320px) {
+  body:has(#language-vi:checked) .site-header .navbar {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.75rem 1rem;
+  }
+  body:has(#language-vi:checked) .site-header .nav-links {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    flex-wrap: wrap;
+  }
+  body:has(#language-vi:checked) .site-header .nav-actions {
+    grid-column: 2;
+    grid-row: 1;
+  }
 }
 
-/* Language switch: show the Vietnamese text when Vietnamese is chosen. */
-body:has(#language-vi:checked) .nav-search.language-vi {
-  display: flex;
+/* Large text: needs about 1750px. */
+@media (min-width: 701px) and (max-width: 1750px) {
+  html:has(#font-large:checked) .site-header .navbar {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.75rem 1rem;
+  }
+  html:has(#font-large:checked) .site-header .nav-links {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    flex-wrap: wrap;
+  }
+  html:has(#font-large:checked) .site-header .nav-actions {
+    grid-column: 2;
+    grid-row: 1;
+  }
+}
+
+/* Extra-large text: needs about 2000px; links may wrap onto two lines on smaller screens. */
+@media (min-width: 701px) and (max-width: 2000px) {
+  html:has(#font-super-large:checked) .site-header .navbar {
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.75rem 1rem;
+  }
+  html:has(#font-super-large:checked) .site-header .nav-links {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    flex-wrap: wrap;
+  }
+  html:has(#font-super-large:checked) .site-header .nav-actions {
+    grid-column: 2;
+    grid-row: 1;
+  }
 }
 
 /* Screens up to 480px wide (phones): Rounded button (Login / username / Applications). */
@@ -1131,14 +1155,13 @@ body:has(#language-vi:checked) .nav-search.language-vi {
 /* =====================================================================
    1. BASE & ACCESSIBILITY  (continued)
    Page defaults, links, keyboard focus ring, visually-hidden text, skip link.
-   VI: Kiểu mặc định và hỗ trợ tiếp cận.
    ===================================================================== */
 
 html {
   scroll-behavior: smooth;
 }
 
-/* Visitors who ask for less motion: animations and transitions are turned off. / Giảm chuyển động. */
+/* Visitors who ask for less motion: animations and transitions are turned off. */
 @media (prefers-reduced-motion: reduce) {
 html {
     scroll-behavior: auto;
@@ -1499,7 +1522,6 @@ html {
 /* =====================================================================
    6. SHARED PAGE HERO
    Hero (top banner) styles shared by the inner pages.
-   VI: Phần đầu trang dùng chung.
    ===================================================================== */
 
 body.index-page .hero,
@@ -1634,7 +1656,7 @@ body.index-page .hero h1,
   }
 }
 
-/* Visitors who ask for less motion: animations and transitions are turned off. / Giảm chuyển động. */
+/* Visitors who ask for less motion: animations and transitions are turned off. */
 @media (prefers-reduced-motion: reduce) {
 body.index-page .hero .btn-submit,
   body.jobs-page .hero .btn-submit,
@@ -1696,7 +1718,6 @@ body.about-page .about-hero-text {
    DISPLAY SETTINGS PANEL — gear menu in nav.inc
    Every option is a submit button that posts one setting to preferences.php (saved in a cookie).
    The ".site-header #setting-container" prefix makes these rules win over the older menu styles above.
-   VI: Bảng cài đặt hiển thị (ngôn ngữ, chế độ tối, cỡ chữ) mở ra khi bấm bánh răng.
    ========================================================= */
 
 /* The form only groups the buttons for sending; display: contents keeps the menu layout unchanged. */
@@ -1704,7 +1725,6 @@ body.about-page .about-hero-text {
 /* =====================================================================
    4. DISPLAY SETTINGS (GEAR MENU)  (continued)
    The gear button and the panel with language, dark mode and text size.
-   VI: Nút bánh răng và bảng cài đặt hiển thị.
    ===================================================================== */
 
 #setting-container .settings-form {

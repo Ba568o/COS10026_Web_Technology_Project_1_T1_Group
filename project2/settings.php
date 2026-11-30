@@ -2,10 +2,10 @@
 // Shared local MySQL settings for every Project 2 page.
 // Keep the password empty as required by the assignment.
 // Create the t1_health database once before using database_connection().
-// TODO (team) — CHỈ SỬA NẾU CẦN: tài khoản MySQL mà website dùng.
-//   't1_local' được tạo khi import database/t1_health.sql (mật khẩu rỗng).
-//   Nếu MySQL của bạn không cho tạo user, đổi thành 'root' (XAMPP mặc định: root, mật khẩu rỗng).
-//   Không đặt mật khẩu: đề bài yêu cầu $password = ''.
+// TODO (team) — ONLY IF NEEDED: the MySQL account the website uses.
+//   't1_local' is created when database/t1_health.sql is imported (empty password).
+//   If your MySQL does not allow creating users, change it to 'root' (XAMPP default: root, empty password).
+//   Do not set a password: the assignment requires $password = ''.
 $host = 'localhost';
 $user = 't1_local';
 $password = '';
