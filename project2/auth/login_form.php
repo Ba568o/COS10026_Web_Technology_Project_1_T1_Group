@@ -76,68 +76,68 @@ include dirname(__DIR__) . '/nav.inc';
 <main id="main-content" class="login-layout">
     <section class="login-intro" aria-labelledby="login-heading">
         <?php if ($isHr): ?>
-        <p class="login-eyebrow"><span class="language-en">HR WORKSPACE</span><span class="language-vi">KHU VỰC NHÂN SỰ</span></p>
-        <h1 id="login-heading"><span class="language-en">HR sign in.</span><span class="language-vi">Đăng nhập HR.</span></h1>
-        <p><span class="language-en">Use the account assigned to you. HR registration is not available.</span><span class="language-vi">Dùng tài khoản được cấp. HR không có phần đăng ký.</span></p>
+        <p class="login-eyebrow"><?= t1_e('HR WORKSPACE', 'KHU VỰC NHÂN SỰ') ?></p>
+        <h1 id="login-heading"><?= t1_e('HR sign in.', 'Đăng nhập HR.') ?></h1>
+        <p><?= t1_e('Use the account assigned to you. HR registration is not available.', 'Dùng tài khoản được cấp. HR không có phần đăng ký.') ?></p>
         <?php else: ?>
-        <p class="login-eyebrow"><span class="language-en">PEOPLE BEHIND BETTER CARE</span><span class="language-vi">CON NGƯỜI LÀM NÊN SỰ KHÁC BIỆT</span></p>
-        <h1 id="login-heading"><span class="language-en">Welcome back.</span><span class="language-vi">Chào mừng trở lại.</span></h1>
-        <p><span class="language-en">Sign in to your job seeker account.</span><span class="language-vi">Đăng nhập vào tài khoản tìm việc của bạn.</span></p>
+        <p class="login-eyebrow"><?= t1_e('PEOPLE BEHIND BETTER CARE', 'CON NGƯỜI LÀM NÊN SỰ KHÁC BIỆT') ?></p>
+        <h1 id="login-heading"><?= t1_e('Welcome back.', 'Chào mừng trở lại.') ?></h1>
+        <p><?= t1_e('Sign in to your job seeker account.', 'Đăng nhập vào tài khoản tìm việc của bạn.') ?></p>
         <?php endif; ?>
         <div class="login-team-note">
             <img src="images/logo.png" alt="T1" width="72" height="40">
             <div>
-                <strong><span class="language-en">Great care starts with great people.</span><span class="language-vi">Chăm sóc tận tâm bắt đầu từ con người.</span></strong>
-                <p><span class="language-en">Together, we build a healthier tomorrow.</span><span class="language-vi">Cùng nhau xây dựng một ngày mai khỏe mạnh hơn.</span></p>
+                <strong><?= t1_e('Great care starts with great people.', 'Chăm sóc tận tâm bắt đầu từ con người.') ?></strong>
+                <p><?= t1_e('Together, we build a healthier tomorrow.', 'Cùng nhau xây dựng một ngày mai khỏe mạnh hơn.') ?></p>
             </div>
         </div>
         <?php if ($isHr): ?>
-        <a class="login-jobs-link" href="login.php"><span class="language-en">Choose a different account →</span><span class="language-vi">Chọn loại tài khoản khác →</span></a>
+        <a class="login-jobs-link" href="login.php"><?= t1_e('Choose a different account →', 'Chọn loại tài khoản khác →') ?></a>
         <?php else: ?>
-        <a class="login-jobs-link" href="jobs.php"><span class="language-en">Looking for a role? Explore jobs →</span><span class="language-vi">Bạn đang tìm việc? Xem các vị trí →</span></a>
+        <a class="login-jobs-link" href="jobs.php"><?= t1_e('Looking for a role? Explore jobs →', 'Bạn đang tìm việc? Xem các vị trí →') ?></a>
         <?php endif; ?>
     </section>
     <section class="login-card" aria-labelledby="form-heading">
-        <div class="login-card-top"><span class="login-lock" aria-hidden="true"><i class="fa-solid fa-lock"></i></span><span class="language-en"><?= $isHr ? 'HR PORTAL' : 'CAREER PORTAL' ?></span><span class="language-vi"><?= $isHr ? 'CỔNG NHÂN SỰ' : 'CỔNG VIỆC LÀM' ?></span></div>
+        <div class="login-card-top"><span class="login-lock" aria-hidden="true"><i class="fa-solid fa-lock"></i></span><?= $isHr ? t1_e('HR PORTAL', 'CỔNG NHÂN SỰ') : t1_e('CAREER PORTAL', 'CỔNG VIỆC LÀM') ?></div>
         <!-- Four cases: job seeker on the HR page / HR on the job seeker page / already signed in / the sign-in form. -->
         <?php if ($loggedIn && $isHr && ($_SESSION['role'] ?? '') !== 'manager'): ?>
-            <h2 id="form-heading"><span class="language-en">Job seeker session</span><span class="language-vi">Đang đăng nhập người tìm việc</span></h2>
-            <p class="login-description"><span class="language-en">Sign out before using an HR account.</span><span class="language-vi">Hãy đăng xuất trước khi dùng tài khoản HR.</span></p>
+            <h2 id="form-heading"><?= t1_e('Job seeker session', 'Đang đăng nhập người tìm việc') ?></h2>
+            <p class="login-description"><?= t1_e('Sign out before using an HR account.', 'Hãy đăng xuất trước khi dùng tài khoản HR.') ?></p>
             <p class="login-user"><?= auth_escape((string) $_SESSION['username']) ?></p>
             <form action="logout.php" method="post">
-                <button type="submit"><span class="language-en">Sign out</span><span class="language-vi">Đăng xuất</span></button>
+                <button type="submit"><?= t1_e('Sign out', 'Đăng xuất') ?></button>
             </form>
         <?php elseif ($loggedIn && !$isHr && ($_SESSION['role'] ?? '') === 'manager'): ?>
-            <h2 id="form-heading"><span class="language-en">You're signed in as HR</span><span class="language-vi">Đang đăng nhập HR</span></h2>
-            <p class="login-actions"><a href="manage.php"><span class="language-en">EOIs and CVs</span><span class="language-vi">Hồ sơ và CV</span></a></p>
+            <h2 id="form-heading"><?= t1_e('You\'re signed in as HR', 'Đang đăng nhập HR') ?></h2>
+            <p class="login-actions"><a href="manage.php"><?= t1_e('EOIs and CVs', 'Hồ sơ và CV') ?></a></p>
             <p class="login-user"><?= auth_escape((string) $_SESSION['username']) ?></p>
             <form action="logout.php" method="post">
-                <button type="submit"><span class="language-en">Sign out</span><span class="language-vi">Đăng xuất</span></button>
+                <button type="submit"><?= t1_e('Sign out', 'Đăng xuất') ?></button>
             </form>
         <?php elseif ($loggedIn): ?>
-            <h2 id="form-heading"><span class="language-en">You're signed in</span><span class="language-vi">Đăng nhập thành công</span></h2>
-            <p class="login-actions"><?php if (($_SESSION['role'] ?? '') === 'manager'): ?><a href="manage.php"><span class="language-en">EOIs and CVs</span><span class="language-vi">Hồ sơ và CV</span></a><?php else: ?><a href="jobs.php"><span class="language-en">Find jobs</span><span class="language-vi">Tìm việc</span></a><a href="apply.php"><span class="language-en">Apply with CV</span><span class="language-vi">Ứng tuyển kèm CV</span></a><?php endif; ?></p>
+            <h2 id="form-heading"><?= t1_e('You\'re signed in', 'Đăng nhập thành công') ?></h2>
+            <p class="login-actions"><?php if (($_SESSION['role'] ?? '') === 'manager'): ?><a href="manage.php"><?= t1_e('EOIs and CVs', 'Hồ sơ và CV') ?></a><?php else: ?><a href="jobs.php"><?= t1_e('Find jobs', 'Tìm việc') ?></a><a href="apply.php"><?= t1_e('Apply with CV', 'Ứng tuyển kèm CV') ?></a><?php endif; ?></p>
             <p class="login-user"><?= auth_escape((string) $_SESSION['username']) ?></p>
-            <p><span class="language-en">Your session is active.</span><span class="language-vi">Phiên đăng nhập đang hoạt động.</span></p>
+            <p><?= t1_e('Your session is active.', 'Phiên đăng nhập đang hoạt động.') ?></p>
             <form action="logout.php" method="post">
-                <button type="submit"><span class="language-en">Sign out</span><span class="language-vi">Đăng xuất</span></button>
+                <button type="submit"><?= t1_e('Sign out', 'Đăng xuất') ?></button>
             </form>
         <?php else: ?>
-            <h2 id="form-heading"><?php if ($isHr): ?><span class="language-en">HR sign in</span><span class="language-vi">Đăng nhập HR</span><?php else: ?><span class="language-en">Job seeker sign in</span><span class="language-vi">Đăng nhập người tìm việc</span><?php endif; ?></h2>
-            <p class="login-description"><?php if ($isHr): ?><span class="language-en">Enter the username and password assigned to you.</span><span class="language-vi">Nhập tên và mật khẩu đã được cấp.</span><?php else: ?><span class="language-en">Enter your details to continue.</span><span class="language-vi">Nhập thông tin để tiếp tục.</span><?php endif; ?></p>
-            <?php if ($registered): ?><p class="login-success" role="status"><span class="language-en">Account created. Please sign in.</span><span class="language-vi">Đã tạo tài khoản. Vui lòng đăng nhập.</span></p><?php endif; ?>
-            <?php if (!$isHr): ?><p class="login-switch"><a href="signup.php"><span class="language-en">Create an account</span><span class="language-vi">Tạo tài khoản mới</span></a></p><?php else: ?><p class="login-description"><span class="language-en">There is no registration on this page.</span><span class="language-vi">Trang này không có phần đăng ký.</span></p><?php endif; ?>
+            <h2 id="form-heading"><?php if ($isHr): ?><?= t1_e('HR sign in', 'Đăng nhập HR') ?><?php else: ?><?= t1_e('Job seeker sign in', 'Đăng nhập người tìm việc') ?><?php endif; ?></h2>
+            <p class="login-description"><?php if ($isHr): ?><?= t1_e('Enter the username and password assigned to you.', 'Nhập tên và mật khẩu đã được cấp.') ?><?php else: ?><?= t1_e('Enter your details to continue.', 'Nhập thông tin để tiếp tục.') ?><?php endif; ?></p>
+            <?php if ($registered): ?><p class="login-success" role="status"><?= t1_e('Account created. Please sign in.', 'Đã tạo tài khoản. Vui lòng đăng nhập.') ?></p><?php endif; ?>
+            <?php if (!$isHr): ?><p class="login-switch"><a href="signup.php"><?= t1_e('Create an account', 'Tạo tài khoản mới') ?></a></p><?php else: ?><p class="login-description"><?= t1_e('There is no registration on this page.', 'Trang này không có phần đăng ký.') ?></p><?php endif; ?>
             <?php if ($error): ?><p class="login-error" id="login-error" role="alert"><?= auth_language_pair($error) ?></p><?php endif; ?>
             <!-- novalidate: the server checks the input (assignment requirement). aria-describedby links the error to the form. -->
             <form action="<?= auth_escape($loginPath) ?>" method="post" novalidate <?= $error ? 'aria-describedby="login-error"' : '' ?>>
-                <label for="username"><span class="language-en">Username</span><span class="language-vi">Tên đăng nhập</span></label>
+                <label for="username"><?= t1_e('Username', 'Tên đăng nhập') ?></label>
                 <input id="username" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" value="<?= auth_escape($username) ?>" aria-required="true">
-                <label for="password"><span class="language-en">Password</span><span class="language-vi">Mật khẩu</span></label>
+                <label for="password"><?= t1_e('Password', 'Mật khẩu') ?></label>
                 <input id="password" name="password" type="password" autocomplete="current-password" aria-required="true">
-                <button type="submit"><span class="language-en">Sign in</span><span class="language-vi">Đăng nhập</span></button>
+                <button type="submit"><?= t1_e('Sign in', 'Đăng nhập') ?></button>
             </form>
         <?php endif; ?>
-        <p class="login-footnote"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> <?php if ($isHr): ?><span class="language-en">Assigned HR access only</span><span class="language-vi">Chỉ tài khoản HR được cấp</span><?php else: ?><span class="language-en">Find your next opportunity with T1</span><span class="language-vi">Tìm cơ hội tiếp theo cùng T1</span><?php endif; ?></p>
+        <p class="login-footnote"><i class="fa-solid fa-shield-halved" aria-hidden="true"></i> <?php if ($isHr): ?><?= t1_e('Assigned HR access only', 'Chỉ tài khoản HR được cấp') ?><?php else: ?><?= t1_e('Find your next opportunity with T1', 'Tìm cơ hội tiếp theo cùng T1') ?><?php endif; ?></p>
     </section>
 </main>
 <?php include dirname(__DIR__) . '/footer.inc'; ?>

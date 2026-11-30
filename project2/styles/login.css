@@ -3,7 +3,7 @@
    Login chooser, job seeker / HR sign-in and sign-up pages.
    Loaded by: login.php, user_login.php, hr_login.php, signup.php ($pageStylesheet = 'login.css')
 
-   CONTENTS (in file order) / MỤC LỤC
+   CONTENTS (in file order)
      1. Two-column layout & welcome text
      2. Sign-in card & form
      3. Messages
@@ -15,14 +15,13 @@
      - Every block starts with a banner like the one above; "(continued)" means a later part of the same block.
      - Rules containing body:has(#dark-toggle:checked) are dark mode (gear menu → Dark mode).
      - @media (max-width: ...) blocks change the layout for tablets and phones.
-     - .language-en / .language-vi spans: CSS shows one language at a time (gear menu → Language).
+     - Language: PHP prints the text in the chosen language (includes/lang.php), so no CSS is needed to switch it.
    ===================================================================== */
 /* HR login follows the shared T1 cream, black and coral palette. */
 
 /* =====================================================================
    2. SIGN-IN CARD & FORM
    White card with the form: labels, inputs, button.
-   VI: Thẻ đăng nhập và biểu mẫu.
    ===================================================================== */
 
 .login-layout {
@@ -110,7 +109,6 @@
 /* =====================================================================
    3. MESSAGES
    Error, success, signed-in user and action links.
-   VI: Thông báo lỗi / thành công.
    ===================================================================== */
 
 .login-footnote { display: flex; justify-content: center; align-items: baseline; gap: .5rem; border-top: 1px solid #e6e6df; padding-top: 1.25rem; margin: 1.75rem 0 0; color: #686861; font-size: .75rem; text-align: center; }
@@ -142,7 +140,6 @@
 /* =====================================================================
    2. SIGN-IN CARD & FORM  (continued)
    White card with the form: labels, inputs, button.
-   VI: Thẻ đăng nhập và biểu mẫu.
    ===================================================================== */
 
 .login-card button { width: 100%; }
@@ -150,7 +147,6 @@
 /* =====================================================================
    4. DARK MODE
    Same layout, dark colours.
-   VI: Chế độ tối.
    ===================================================================== */
 
 body.login-page:has(#dark-toggle:checked) .login-card { background: #1c1c1c; color: #f4f4f0; border-color: #555; border-top-color: #d92f44; }
@@ -185,7 +181,6 @@ body.login-page:has(#dark-toggle:checked) .login-footnote { border-color: #555; 
 /* =====================================================================
    2. SIGN-IN CARD & FORM  (continued)
    White card with the form: labels, inputs, button.
-   VI: Thẻ đăng nhập và biểu mẫu.
    ===================================================================== */
 
 @media (max-width: 800px) {
@@ -195,13 +190,12 @@ body.login-page:has(#dark-toggle:checked) .login-footnote { border-color: #555; 
   .login-intro h1 { font-size: 3rem; }
 }
 
-/* Visitors who ask for less motion: animations and transitions are turned off. / Giảm chuyển động. */
+/* Visitors who ask for less motion: animations and transitions are turned off. */
 @media (prefers-reduced-motion: reduce) { .login-card button { transition: none; } }
 
 /* =====================================================================
    5. ACCOUNT CHOOSER CARDS (login.php)
    The Job seeker / HR cards.
-   VI: Hai thẻ chọn loại tài khoản.
    ===================================================================== */
 
 .portal-choices { display: grid; gap: .85rem; margin-top: 1.25rem; }
@@ -230,5 +224,5 @@ body.login-page:has(#dark-toggle:checked) .login-footnote { border-color: #555; 
 /* Portal arrow. */
 .portal-arrow { color: #d92f44; }
 
-/* Visitors who ask for less motion: animations and transitions are turned off. / Giảm chuyển động. */
+/* Visitors who ask for less motion: animations and transitions are turned off. */
 @media (prefers-reduced-motion: reduce) { .portal-choice { transition: none; } }

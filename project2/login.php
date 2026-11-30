@@ -18,37 +18,37 @@ include __DIR__ . '/nav.inc';
 <!-- Left: welcome text. Right: the account chooser card. Layout comes from styles/login.css. -->
 <main id="main-content" class="login-layout">
 <section class="login-intro" aria-labelledby="chooser-heading">
-<p class="login-eyebrow"><span class="language-en">T1 CAREERS</span><span class="language-vi">TUYỂN DỤNG T1</span></p>
-<h1 id="chooser-heading"><span class="language-en">Welcome back.</span><span class="language-vi">Chào mừng trở lại.</span></h1>
-<p><span class="language-en">Choose the account that matches what you came here to do.</span><span class="language-vi">Chọn loại tài khoản phù hợp với việc bạn cần làm.</span></p>
+<p class="login-eyebrow"><?= t1_e('T1 CAREERS', 'TUYỂN DỤNG T1') ?></p>
+<h1 id="chooser-heading"><?= t1_e('Welcome back.', 'Chào mừng trở lại.') ?></h1>
+<p><?= t1_e('Choose the account that matches what you came here to do.', 'Chọn loại tài khoản phù hợp với việc bạn cần làm.') ?></p>
 <div class="login-team-note">
 <img src="images/logo.png" alt="T1" width="72" height="40">
 <div>
-<strong><span class="language-en">One team. Two ways in.</span><span class="language-vi">Một đội ngũ. Hai cách vào.</span></strong>
-<p><span class="language-en">Job seekers can create an account. HR uses an account that is already assigned.</span><span class="language-vi">Người tìm việc có thể tạo tài khoản. HR dùng tài khoản đã được cấp.</span></p>
+<strong><?= t1_e('One team. Two ways in.', 'Một đội ngũ. Hai cách vào.') ?></strong>
+<p><?= t1_e('Job seekers can create an account. HR uses an account that is already assigned.', 'Người tìm việc có thể tạo tài khoản. HR dùng tài khoản đã được cấp.') ?></p>
 </div>
 </div>
 </section>
 <section class="login-card" aria-labelledby="portal-heading">
-<div class="login-card-top"><span class="login-lock" aria-hidden="true"><i class="fa-solid fa-right-to-bracket"></i></span><span class="language-en">SIGN IN</span><span class="language-vi">ĐĂNG NHẬP</span></div>
+<div class="login-card-top"><span class="login-lock" aria-hidden="true"><i class="fa-solid fa-right-to-bracket"></i></span><?= t1_e('SIGN IN', 'ĐĂNG NHẬP') ?></div>
 <!-- Already signed in: show who, where to go next, and a Log out button (POST, see logout.php). -->
 <?php if (auth_logged_in()): ?>
-<h2 id="portal-heading"><span class="language-en">You're signed in</span><span class="language-vi">Bạn đang đăng nhập</span></h2>
+<h2 id="portal-heading"><?= t1_e('You\'re signed in', 'Bạn đang đăng nhập') ?></h2>
 <p class="login-user"><?= auth_escape($_SESSION['username']) ?></p>
-<p class="login-actions"><a href="<?= $_SESSION['role'] === 'manager' ? 'manage.php' : 'index.php' ?>"><span class="language-en">Continue</span><span class="language-vi">Tiếp tục</span> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></p>
-<form action="logout.php" method="post"><button type="submit"><span class="language-en">Log out</span><span class="language-vi">Đăng xuất</span></button></form>
+<p class="login-actions"><a href="<?= $_SESSION['role'] === 'manager' ? 'manage.php' : 'index.php' ?>"><?= t1_e('Continue', 'Tiếp tục') ?> <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></p>
+<form action="logout.php" method="post"><button type="submit"><?= t1_e('Log out', 'Đăng xuất') ?></button></form>
 <?php else: ?>
-<h2 id="portal-heading"><span class="language-en">Choose an account</span><span class="language-vi">Chọn tài khoản</span></h2>
+<h2 id="portal-heading"><?= t1_e('Choose an account', 'Chọn tài khoản') ?></h2>
 <!-- Not signed in: one link card per account type. -->
 <div class="portal-choices">
 <a class="portal-choice" href="user_login.php">
 <span class="portal-icon" aria-hidden="true"><i class="fa-solid fa-user"></i></span>
-<span class="portal-copy"><strong><span class="language-en">Job seeker</span><span class="language-vi">Người tìm việc</span></strong><span><span class="language-en">Sign in or create an account, then browse roles as usual.</span><span class="language-vi">Đăng nhập hoặc tạo tài khoản, rồi xem việc như bình thường.</span></span></span>
+<span class="portal-copy"><strong><?= t1_e('Job seeker', 'Người tìm việc') ?></strong><span><?= t1_e('Sign in or create an account, then browse roles as usual.', 'Đăng nhập hoặc tạo tài khoản, rồi xem việc như bình thường.') ?></span></span>
 <i class="fa-solid fa-arrow-right portal-arrow" aria-hidden="true"></i>
 </a>
 <a class="portal-choice portal-choice-hr" href="hr_login.php">
 <span class="portal-icon" aria-hidden="true"><i class="fa-solid fa-briefcase"></i></span>
-<span class="portal-copy"><strong><span class="language-en">HR</span><span class="language-vi">Nhà tuyển dụng</span></strong><span><span class="language-en">For assigned accounts. Review applications and open CVs.</span><span class="language-vi">Dành cho tài khoản được cấp. Xem hồ sơ và mở CV.</span></span></span>
+<span class="portal-copy"><strong><?= t1_e('HR', 'Nhà tuyển dụng') ?></strong><span><?= t1_e('For assigned accounts. Review applications and open CVs.', 'Dành cho tài khoản được cấp. Xem hồ sơ và mở CV.') ?></span></span>
 <i class="fa-solid fa-arrow-right portal-arrow" aria-hidden="true"></i>
 </a>
 </div>
