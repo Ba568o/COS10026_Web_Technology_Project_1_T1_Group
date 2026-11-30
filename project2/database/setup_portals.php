@@ -8,7 +8,7 @@
  *   1. creates users / hr_users and the HR accounts (admin/admin + t1healthhr1..5, passwords stored as hashes)
  *   2. creates eoi and inserts the 16 sample applications from eoi_seed.php
  *   3. creates jobs and inserts the 6 jobs from jobs_seed.php
- *   4. creates about and inserts the 4 members from about_seed.php
+ *   4. creates about_members / about_member_tasks / about_fun_facts and inserts the 4 members (about_default_rows())
  * app_migrations remembers which sample data was already inserted.
  * The usual way to set up the database is importing database/t1_health.sql (see README.md).
  */

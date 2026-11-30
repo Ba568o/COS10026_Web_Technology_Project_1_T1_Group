@@ -104,16 +104,16 @@ function about_default_rows(): array
             ],
             'p2_tasks' => [
                 [
-                    'en' => 'Modularized Project 1 into project2/ using reusable PHP templates (.php & .inc includes).',
-                    'vi' => 'Mô-đun hóa Project 1 sang thư mục project2/ bằng các mẫu PHP tái sử dụng (.php và .inc).',
+                    'en' => 'Converted Project 1 into reusable PHP templates (header.inc, nav.inc, footer.inc), split the stylesheet into a shared style.css plus one file per page, and restructured and commented the project with READMEs and a commit plan.',
+                    'vi' => 'Chuyển Project 1 thành các mẫu PHP tái sử dụng (header.inc, nav.inc, footer.inc), tách stylesheet thành style.css dùng chung và một file cho mỗi trang, đồng thời sắp xếp lại, viết comment, README và kế hoạch commit cho dự án.',
                 ],
                 [
-                    'en' => 'Built cookie-backed display settings persistence across all pages via preferences.php, header.inc, and nav.inc.',
-                    'vi' => 'Xây dựng cơ chế lưu cài đặt hiển thị bằng cookie xuyên suốt mọi trang qua preferences.php, header.inc và nav.inc.',
+                    'en' => 'Redesigned index.php and styles/index.css with a looping hero video and a Job Pulse chart that reads the jobs table, and built cookie-based display settings (preferences.php, header.inc, nav.inc) that stay the same on every page.',
+                    'vi' => 'Thiết kế lại index.php và styles/index.css với video hero lặp vòng và biểu đồ Job Pulse lấy dữ liệu từ bảng jobs, đồng thời xây dựng cài đặt hiển thị lưu bằng cookie (preferences.php, header.inc, nav.inc) giữ nguyên trên mọi trang.',
                 ],
                 [
-                    'en' => 'Refactored index.php and styles/index.css with the Job Pulse component and looping hero video assets.',
-                    'vi' => 'Tái cấu trúc index.php và styles/index.css với thành phần Job Pulse cùng video nền hero lặp vòng.',
+                    'en' => 'Built process_eoi.php (blocks direct access, sanitises and validates input, saves the EOI) and the site search in search.php, and secured manage.php with CSRF tokens, the admin/admin account and a 10-minute lockout after 5 wrong passwords.',
+                    'vi' => 'Xây dựng process_eoi.php (chặn truy cập trực tiếp, làm sạch và kiểm tra dữ liệu, lưu EOI) và chức năng tìm kiếm search.php, đồng thời bảo mật manage.php bằng CSRF token, tài khoản admin/admin và khóa 10 phút sau 5 lần sai mật khẩu.',
                 ],
             ],
             'fun_fact' => [
@@ -224,8 +224,8 @@ function about_default_rows(): array
                     'vi' => 'Triển khai trang quản trị nhân sự và xem CV ứng viên tại manage.php và hr_cv.php.',
                 ],
                 [
-                    'en' => 'Configured database setup and seeding scripts via settings.php, database/local_setup.sql, and database/setup_portals.php.',
-                    'vi' => 'Cấu hình kết nối cơ sở dữ liệu và kịch bản khởi tạo qua settings.php, database/local_setup.sql và database/setup_portals.php.',
+                    'en' => 'Configured database setup and seeding scripts via settings.php and database/setup_portals.php.',
+                    'vi' => 'Cấu hình kết nối cơ sở dữ liệu và kịch bản khởi tạo qua settings.php và database/setup_portals.php.',
                 ],
             ],
             'fun_fact' => [

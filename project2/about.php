@@ -12,8 +12,8 @@
  * - Zero-JS State Management:
  *   - Phase filtering uses server-side GET allowlist validation (`all`, `P1`, `P2`) with plain
  *     anchor pills (`?phase=...#contributions`) and `aria-current="page"`.
- *   - Language (EN/VI), dark mode, and font size persist via `preferences.php` cookies and
- *     pure CSS `:checked` / `:has()` rules with zero client-side JavaScript.
+ *   - Language (EN/VI), dark mode, and font size persist via `preferences.php` cookies. The text is printed
+ *     in the chosen language by `includes/lang.php` (t1_e / t1_text); theme and font size use CSS `:has()` rules.
  */
 require_once __DIR__ . '/settings.php';
 require_once __DIR__ . '/database/about_helpers.php';
@@ -61,34 +61,17 @@ include 'nav.inc';
           <!-- Left: pill tag, H1 heading, description, and CTA -->
           <div class="about-hero-content">
             <p class="about-tag">
-              <span class="language-en">T1 GROUP &middot; ABOUT US</span>
-              <span class="language-vi">NHÓM T1 &middot; VỀ CHÚNG TÔI</span>
+              <?= t1_e('T1 GROUP · ABOUT US', 'NHÓM T1 · VỀ CHÚNG TÔI') ?>
             </p>
             <h1 id="about-heading">
-              <span class="language-en">
-                Great things start
-                <br />
-                with our team.
-              </span>
-              <span class="language-vi">
-                Những điều tuyệt vời
-                <br />
-                bắt đầu từ đội ngũ chúng tôi.
-              </span>
+              <?= t1_text('Great things start <br /> with our team.', 'Những điều tuyệt vời <br /> bắt đầu từ đội ngũ chúng tôi.') ?>
             </h1>
             <p class="about-hero-text">
-              <span class="language-en">
-                We are a passionate group of health &amp; wellness professionals united by one goal: helping people live better every day.
-              </span>
-              <span class="language-vi">
-                Chúng tôi là tập thể đầy nhiệt huyết trong lĩnh vực y tế và chăm sóc sức khỏe số, cùng chung một mục tiêu: giúp mọi người
-                sống khỏe hơn mỗi ngày.
-              </span>
+              <?= t1_e('We are a passionate group of health & wellness professionals united by one goal: helping people live better every day.', 'Chúng tôi là tập thể đầy nhiệt huyết trong lĩnh vực y tế và chăm sóc sức khỏe số, cùng chung một mục tiêu: giúp mọi người sống khỏe hơn mỗi ngày.') ?>
             </p>
             <a class="about-btn" href="#our-team">
               <span>
-                <span class="language-en">EXPLORE OUR TEAM</span>
-                <span class="language-vi">KHÁM PHÁ ĐỘI NGŨ</span>
+                <?= t1_e('EXPLORE OUR TEAM', 'KHÁM PHÁ ĐỘI NGŨ') ?>
               </span>
               <i class="fa-solid fa-arrow-right-long about-btn-arrow" aria-hidden="true"></i>
             </a>
@@ -140,8 +123,7 @@ include 'nav.inc';
               <span class="about-hub-core-ring" aria-hidden="true"></span>
               <span class="about-hub-core-mark">T1</span>
               <span class="about-hub-core-caption">
-                <span class="language-en">ONE SHARED VISION</span>
-                <span class="language-vi">CHUNG MỘT TẦM NHÌN</span>
+                <?= t1_e('ONE SHARED VISION', 'CHUNG MỘT TẦM NHÌN') ?>
               </span>
             </div>
 
@@ -160,8 +142,7 @@ include 'nav.inc';
                 </svg>
               </span>
               <span class="about-hub-node-label">
-                <span class="language-en">People</span>
-                <span class="language-vi">Con người</span>
+                <?= t1_e('People', 'Con người') ?>
               </span>
             </div>
 
@@ -181,8 +162,7 @@ include 'nav.inc';
                 </svg>
               </span>
               <span class="about-hub-node-label">
-                <span class="language-en">Growth</span>
-                <span class="language-vi">Phát triển</span>
+                <?= t1_e('Growth', 'Phát triển') ?>
               </span>
             </div>
 
@@ -201,8 +181,7 @@ include 'nav.inc';
                 </svg>
               </span>
               <span class="about-hub-node-label">
-                <span class="language-en">Trust</span>
-                <span class="language-vi">Tin cậy</span>
+                <?= t1_e('Trust', 'Tin cậy') ?>
               </span>
             </div>
 
@@ -221,8 +200,7 @@ include 'nav.inc';
                 </svg>
               </span>
               <span class="about-hub-node-label">
-                <span class="language-en">Impact</span>
-                <span class="language-vi">Tác động</span>
+                <?= t1_e('Impact', 'Tác động') ?>
               </span>
             </div>
 
@@ -242,26 +220,13 @@ include 'nav.inc';
             <aside class="about-sidebar" aria-label="About page sections">
               <div class="about-sidebar-content">
                 <p class="about-eyebrow">
-                  <span class="language-en">IN THIS PAGE</span>
-                  <span class="language-vi">TRONG TRANG NÀY</span>
+                  <?= t1_e('IN THIS PAGE', 'TRONG TRANG NÀY') ?>
                 </p>
                 <h2>
-                  <span class="language-en">
-                    About
-                    <br />
-                    our group.
-                  </span>
-                  <span class="language-vi">
-                    Giới thiệu
-                    <br />
-                    về nhóm.
-                  </span>
+                  <?= t1_text('About <br /> our group.', 'Giới thiệu <br /> về nhóm.') ?>
                 </h2>
                 <p class="about-sidebar-desc">
-                  <span class="language-en">Get to know T1 &mdash; who we are, what we built, and the people behind it.</span>
-                  <span class="language-vi">
-                    Khám phá T1 &mdash; chúng tôi là ai, những gì chúng tôi đã tạo dựng và các thành viên phía sau dự án.
-                  </span>
+                  <?= t1_e('Get to know T1 — who we are, what we built, and the people behind it.', 'Khám phá T1 — chúng tôi là ai, những gì chúng tôi đã tạo dựng và các thành viên phía sau dự án.') ?>
                 </p>
                 <nav class="about-section-nav" aria-label="Jump to section">
                   <ol>
@@ -269,14 +234,7 @@ include 'nav.inc';
                       <a href="#group-info" aria-label="Section 01: Group Information">
                         <span class="about-step-number" aria-hidden="true">01</span>
                         <span class="about-step-text">
-                          <span class="language-en">
-                            Group Information
-                            <small>Who we are</small>
-                          </span>
-                          <span class="language-vi">
-                            Thông tin nhóm
-                            <small>Chúng tôi là ai</small>
-                          </span>
+                          <?= t1_text('Group Information <small>Who we are</small>', 'Thông tin nhóm <small>Chúng tôi là ai</small>') ?>
                         </span>
                       </a>
                     </li>
@@ -284,14 +242,7 @@ include 'nav.inc';
                       <a href="#contributions" aria-label="Section 02: Member Contributions">
                         <span class="about-step-number" aria-hidden="true">02</span>
                         <span class="about-step-text">
-                          <span class="language-en">
-                            Member Contributions
-                            <small>What each of us built</small>
-                          </span>
-                          <span class="language-vi">
-                            Đóng góp thành viên
-                            <small>Phần việc từng cá nhân</small>
-                          </span>
+                          <?= t1_text('Member Contributions <small>What each of us built</small>', 'Đóng góp thành viên <small>Phần việc từng cá nhân</small>') ?>
                         </span>
                       </a>
                     </li>
@@ -299,14 +250,7 @@ include 'nav.inc';
                       <a href="#our-team-cards" aria-label="Section 03: Our Team">
                         <span class="about-step-number" aria-hidden="true">03</span>
                         <span class="about-step-text">
-                          <span class="language-en">
-                            Our Team
-                            <small>Faces behind T1</small>
-                          </span>
-                          <span class="language-vi">
-                            Đội ngũ của chúng tôi
-                            <small>Gương mặt phía sau T1</small>
-                          </span>
+                          <?= t1_text('Our Team <small>Faces behind T1</small>', 'Đội ngũ của chúng tôi <small>Gương mặt phía sau T1</small>') ?>
                         </span>
                       </a>
                     </li>
@@ -314,14 +258,7 @@ include 'nav.inc';
                       <a href="#fun-facts" aria-label="Section 04: Fun Facts">
                         <span class="about-step-number" aria-hidden="true">04</span>
                         <span class="about-step-text">
-                          <span class="language-en">
-                            Fun Facts
-                            <small>The lighter side of us</small>
-                          </span>
-                          <span class="language-vi">
-                            Thông tin thú vị
-                            <small>Những điều thú vị về thành viên</small>
-                          </span>
+                          <?= t1_text('Fun Facts <small>The lighter side of us</small>', 'Thông tin thú vị <small>Những điều thú vị về thành viên</small>') ?>
                         </span>
                       </a>
                     </li>
@@ -337,8 +274,7 @@ include 'nav.inc';
                 <header class="about-card-header">
                   <span class="about-card-badge" aria-hidden="true">01</span>
                   <h2>
-                    <span class="language-en">Group Information</span>
-                    <span class="language-vi">Thông tin nhóm</span>
+                    <?= t1_e('Group Information', 'Thông tin nhóm') ?>
                   </h2>
                 </header>
 
@@ -351,15 +287,13 @@ include 'nav.inc';
                         <line x1="4" y1="22" x2="4" y2="15" />
                       </svg>
                       <span>
-                        <span class="language-en">Group Name</span>
-                        <span class="language-vi">Tên nhóm</span>
+                        <?= t1_e('Group Name', 'Tên nhóm') ?>
                       </span>
                     </p>
                     <p class="about-info-value">
                       T1 &mdash;
                       <strong>
-                        <span class="language-en">Together as One</span>
-                        <span class="language-vi">Together as One</span>
+                        <?= t1_e('Together as One', 'Together as One') ?>
                       </strong>
                     </p>
                   </div>
@@ -372,17 +306,14 @@ include 'nav.inc';
                         <path d="M6 12v5c3 3 9 3 12 0v-5" />
                       </svg>
                       <span>
-                        <span class="language-en">Subject</span>
-                        <span class="language-vi">Môn học</span>
+                        <?= t1_e('Subject', 'Môn học') ?>
                       </span>
                     </p>
                     <p class="about-info-value">
-                      <span class="language-en">COS10026 &mdash; Web Technology Project, Project 1</span>
-                      <span class="language-vi">COS10026 &mdash; Web Technology Project, Dự án 1</span>
+                      <?= t1_e('COS10026 — Web Technology Project, Project 1', 'COS10026 — Web Technology Project, Dự án 1') ?>
                       <br />
                       <span class="about-uni">
-                        <span class="language-en">Swinburne University of Technology</span>
-                        <span class="language-vi">Swinburne University of Technology</span>
+                        <?= t1_e('Swinburne University of Technology', 'Swinburne University of Technology') ?>
                       </span>
                     </p>
                   </div>
@@ -397,20 +328,17 @@ include 'nav.inc';
                         <line x1="3" y1="10" x2="21" y2="10" />
                       </svg>
                       <span>
-                        <span class="language-en">Class Schedule</span>
-                        <span class="language-vi">Lịch học</span>
+                        <?= t1_e('Class Schedule', 'Lịch học') ?>
                       </span>
                     </p>
                     <ul class="about-schedule-list">
                       <li>
                         <strong>
-                          <span class="language-en">Lecture</span>
-                          <span class="language-vi">Bài giảng</span>
+                          <?= t1_e('Lecture', 'Bài giảng') ?>
                         </strong>
                         <ul>
                           <li>
-                            <span class="language-en">Wednesday &mdash; 9:00&nbsp;AM &ndash; 12:00&nbsp;PM</span>
-                            <span class="language-vi">Thứ Tư &mdash; 9:00&nbsp;Sáng &ndash; 12:00&nbsp;Trưa</span>
+                            <?= t1_e('Wednesday — 9:00 AM – 12:00 PM', 'Thứ Tư — 9:00 Sáng – 12:00 Trưa') ?>
                           </li>
                         </ul>
                       </li>
@@ -427,8 +355,7 @@ include 'nav.inc';
                         <path d="M16 3.13a4 4 0 0 1 0 7.75" />
                       </svg>
                       <span>
-                        <span class="language-en">Group Members</span>
-                        <span class="language-vi">Thành viên trong nhóm</span>
+                        <?= t1_e('Group Members', 'Thành viên trong nhóm') ?>
                       </span>
                     </p>
                     <ul class="about-member-list">
@@ -437,14 +364,12 @@ include 'nav.inc';
                         <span class="about-member-info">
                           <span class="about-member-name">Thai Bao Nguyen</span>
                           <span class="about-member-role role-leader">
-                            <span class="language-en">TEAM LEADER</span>
-                            <span class="language-vi">TRƯỞNG NHÓM</span>
+                            <?= t1_e('TEAM LEADER', 'TRƯỞNG NHÓM') ?>
                           </span>
                         </span>
                         <span class="member-id">
                           <span class="visually-hidden">
-                            <span class="language-en">Student ID:</span>
-                            <span class="language-vi">Mã số sinh viên:</span>
+                            <?= t1_e('Student ID:', 'Mã số sinh viên:') ?>
                           </span>
                           104848806
                         </span>
@@ -454,14 +379,12 @@ include 'nav.inc';
                         <span class="about-member-info">
                           <span class="about-member-name">Minh Hoang Bui</span>
                           <span class="about-member-role role-coordinator">
-                            <span class="language-en">COORDINATOR</span>
-                            <span class="language-vi">ĐIỀU PHỐI VIÊN</span>
+                            <?= t1_e('COORDINATOR', 'ĐIỀU PHỐI VIÊN') ?>
                           </span>
                         </span>
                         <span class="member-id">
                           <span class="visually-hidden">
-                            <span class="language-en">Student ID:</span>
-                            <span class="language-vi">Mã số sinh viên:</span>
+                            <?= t1_e('Student ID:', 'Mã số sinh viên:') ?>
                           </span>
                           106208127
                         </span>
@@ -471,14 +394,12 @@ include 'nav.inc';
                         <span class="about-member-info">
                           <span class="about-member-name">Sy Tho Nguyen</span>
                           <span class="about-member-role role-developer">
-                            <span class="language-en">DEVELOPER</span>
-                            <span class="language-vi">LẬP TRÌNH VIÊN</span>
+                            <?= t1_e('DEVELOPER', 'LẬP TRÌNH VIÊN') ?>
                           </span>
                         </span>
                         <span class="member-id">
                           <span class="visually-hidden">
-                            <span class="language-en">Student ID:</span>
-                            <span class="language-vi">Mã số sinh viên:</span>
+                            <?= t1_e('Student ID:', 'Mã số sinh viên:') ?>
                           </span>
                           105705546
                         </span>
@@ -488,14 +409,12 @@ include 'nav.inc';
                         <span class="about-member-info">
                           <span class="about-member-name">Anh Vu Duong</span>
                           <span class="about-member-role role-developer">
-                            <span class="language-en">DEVELOPER</span>
-                            <span class="language-vi">LẬP TRÌNH VIÊN</span>
+                            <?= t1_e('DEVELOPER', 'LẬP TRÌNH VIÊN') ?>
                           </span>
                         </span>
                         <span class="member-id">
                           <span class="visually-hidden">
-                            <span class="language-en">Student ID:</span>
-                            <span class="language-vi">Mã số sinh viên:</span>
+                            <?= t1_e('Student ID:', 'Mã số sinh viên:') ?>
                           </span>
                           106404734
                         </span>
@@ -512,8 +431,7 @@ include 'nav.inc';
                 <header class="about-card-header">
                   <span class="about-card-badge" aria-hidden="true">02</span>
                   <h2>
-                    <span class="language-en">Member Contributions</span>
-                    <span class="language-vi">Đóng góp của thành viên</span>
+                    <?= t1_e('Member Contributions', 'Đóng góp của thành viên') ?>
                   </h2>
                 </header>
 
@@ -524,22 +442,19 @@ include 'nav.inc';
                       href="?phase=all#contributions"
                       class="contribution-filter-pill"<?= $activePhase === 'all' ? ' aria-current="page"' : '' ?>
                     >
-                      <span class="language-en">All Phases</span>
-                      <span class="language-vi">Tất cả giai đoạn</span>
+                      <?= t1_e('All Phases', 'Tất cả giai đoạn') ?>
                     </a>
                     <a
                       href="?phase=P1#contributions"
                       class="contribution-filter-pill"<?= $activePhase === 'P1' ? ' aria-current="page"' : '' ?>
                     >
-                      <span class="language-en">Project 1 (HTML &amp; CSS)</span>
-                      <span class="language-vi">Project 1 (HTML &amp; CSS)</span>
+                      <?= t1_e('Project 1 (HTML & CSS)', 'Project 1 (HTML & CSS)') ?>
                     </a>
                     <a
                       href="?phase=P2#contributions"
                       class="contribution-filter-pill"<?= $activePhase === 'P2' ? ' aria-current="page"' : '' ?>
                     >
-                      <span class="language-en">Project 2 (PHP &amp; MySQL)</span>
-                      <span class="language-vi">Project 2 (PHP &amp; MySQL)</span>
+                      <?= t1_e('Project 2 (PHP & MySQL)', 'Project 2 (PHP & MySQL)') ?>
                     </a>
                   </nav>
 
@@ -560,24 +475,20 @@ include 'nav.inc';
                         <span class="contribution-name"><?= auth_escape((string) $member['full_name']) ?></span>
                         <span class="member-id">
                           <span class="visually-hidden">
-                            <span class="language-en">Student ID:</span>
-                            <span class="language-vi">Mã số sinh viên:</span>
+                            <?= t1_e('Student ID:', 'Mã số sinh viên:') ?>
                           </span>
                           <?= auth_escape((string) $member['student_id']) ?>
                         </span>
                         <span class="contribution-role <?= auth_escape($roleClass) ?>">
-                          <span class="language-en"><?= auth_escape((string) $member['role_en']) ?></span>
-                          <span class="language-vi"><?= auth_escape((string) $member['role_vi']) ?></span>
+                          <?= auth_escape(t1_text((string) $member['role_en'], (string) $member['role_vi'])) ?>
                         </span>
                       </dt>
                       <dd class="contribution-page">
                         <span class="contribution-label">
-                          <span class="language-en">Assigned Page</span>
-                          <span class="language-vi">Trang được phân công</span>
+                          <?= t1_e('Assigned Page', 'Trang được phân công') ?>
                         </span>
                         <code class="contribution-file">
-                          <span class="language-en"><?= auth_escape((string) $member['assigned_page_en']) ?></span>
-                          <span class="language-vi"><?= auth_escape((string) $member['assigned_page_vi']) ?></span>
+                          <?= auth_escape(t1_text((string) $member['assigned_page_en'], (string) $member['assigned_page_vi'])) ?>
                         </code>
                       </dd>
                       <?php foreach ($phases as $taskKey => [$phaseEn, $phaseVi]): ?>
@@ -585,14 +496,12 @@ include 'nav.inc';
                         <?php if (!empty($phaseTasks)): ?>
                         <dd class="contribution-details">
                           <span class="contribution-label contribution-phase">
-                            <span class="language-en"><?= auth_escape($phaseEn) ?></span>
-                            <span class="language-vi"><?= auth_escape($phaseVi) ?></span>
+                            <?= auth_escape(t1_text($phaseEn, $phaseVi)) ?>
                           </span>
                           <ul class="contribution-tasks">
                             <?php foreach ($phaseTasks as $task): ?>
                             <li>
-                              <span class="language-en"><?= about_task_html((string) ($task['en'] ?? $task['task_en'] ?? '')) ?></span>
-                              <span class="language-vi"><?= about_task_html((string) ($task['vi'] ?? $task['task_vi'] ?? '')) ?></span>
+                              <?= about_task_html(t1_text((string) ($task['en'] ?? $task['task_en'] ?? ''), (string) ($task['vi'] ?? $task['task_vi'] ?? ''))) ?>
                             </li>
                             <?php endforeach; ?>
                           </ul>
@@ -638,8 +547,7 @@ include 'nav.inc';
                 <header class="about-card-header">
                   <span class="about-card-badge" aria-hidden="true">03</span>
                   <h2>
-                    <span class="language-en">Our Team</span>
-                    <span class="language-vi">Đội ngũ của chúng tôi</span>
+                    <?= t1_e('Our Team', 'Đội ngũ của chúng tôi') ?>
                   </h2>
                 </header>
 
@@ -654,11 +562,9 @@ include 'nav.inc';
                       />
                     </div>
                     <figcaption>
-                      <strong class="language-en">T1 Team Members</strong>
-                      <strong class="language-vi">Các thành viên nhóm T1</strong>
+                      <strong><?= t1_e('T1 Team Members', 'Các thành viên nhóm T1') ?></strong>
                       <span>
-                        <span class="language-en">Working together on COS10026 Web Technology Project &mdash; Project 1.</span>
-                        <span class="language-vi">Cùng nhau hợp tác trong môn Web Technology Project COS10026 &mdash; Dự án 1.</span>
+                        <?= t1_e('Working together on COS10026 Web Technology Project — Project 1.', 'Cùng nhau hợp tác trong môn Web Technology Project COS10026 — Dự án 1.') ?>
                       </span>
                     </figcaption>
                   </figure>
@@ -672,8 +578,7 @@ include 'nav.inc';
                 <header class="about-card-header">
                   <span class="about-card-badge" aria-hidden="true">04</span>
                   <h2>
-                    <span class="language-en">Fun Facts</span>
-                    <span class="language-vi">Thông tin thú vị</span>
+                    <?= t1_e('Fun Facts', 'Thông tin thú vị') ?>
                   </h2>
                 </header>
 
@@ -681,30 +586,24 @@ include 'nav.inc';
                   <div class="about-table-container table-responsive">
                     <table class="about-fun-facts-table">
                       <caption>
-                        <span class="language-en">Team T1 Member Fun Facts &amp; Preferences</span>
-                        <span class="language-vi">Sở thích &amp; Thông tin thú vị về thành viên nhóm T1</span>
+                        <?= t1_e('Team T1 Member Fun Facts & Preferences', 'Sở thích & Thông tin thú vị về thành viên nhóm T1') ?>
                       </caption>
                       <thead>
                         <tr>
                           <th scope="col">
-                            <span class="language-en">Member</span>
-                            <span class="language-vi">Thành viên</span>
+                            <?= t1_e('Member', 'Thành viên') ?>
                           </th>
                           <th scope="col">
-                            <span class="language-en">Hometown</span>
-                            <span class="language-vi">Quê quán</span>
+                            <?= t1_e('Hometown', 'Quê quán') ?>
                           </th>
                           <th scope="col">
-                            <span class="language-en">Dream Role</span>
-                            <span class="language-vi">Vị trí mơ ước</span>
+                            <?= t1_e('Dream Role', 'Vị trí mơ ước') ?>
                           </th>
                           <th scope="col">
-                            <span class="language-en">Favorite Tech</span>
-                            <span class="language-vi">Công nghệ yêu thích</span>
+                            <?= t1_e('Favorite Tech', 'Công nghệ yêu thích') ?>
                           </th>
                           <th scope="col">
-                            <span class="language-en">Hobbies</span>
-                            <span class="language-vi">Sở thích</span>
+                            <?= t1_e('Hobbies', 'Sở thích') ?>
                           </th>
                         </tr>
                       </thead>
@@ -713,17 +612,14 @@ include 'nav.inc';
                         <tr>
                           <th scope="row"><?= htmlspecialchars((string) $fact['member_name'], ENT_QUOTES, 'UTF-8') ?></th>
                           <td>
-                            <span class="language-en"><?= htmlspecialchars((string) $fact['hometown_en'], ENT_QUOTES, 'UTF-8') ?></span>
-                            <span class="language-vi"><?= htmlspecialchars((string) $fact['hometown_vi'], ENT_QUOTES, 'UTF-8') ?></span>
+                            <?= htmlspecialchars(t1_text((string) $fact['hometown_en'], (string) $fact['hometown_vi']), ENT_QUOTES, 'UTF-8') ?>
                           </td>
                           <td>
-                            <span class="language-en"><?= htmlspecialchars((string) $fact['dream_role_en'], ENT_QUOTES, 'UTF-8') ?></span>
-                            <span class="language-vi"><?= htmlspecialchars((string) $fact['dream_role_vi'], ENT_QUOTES, 'UTF-8') ?></span>
+                            <?= htmlspecialchars(t1_text((string) $fact['dream_role_en'], (string) $fact['dream_role_vi']), ENT_QUOTES, 'UTF-8') ?>
                           </td>
                           <td><?= htmlspecialchars((string) $fact['favorite_tech'], ENT_QUOTES, 'UTF-8') ?></td>
                           <td>
-                            <span class="language-en"><?= htmlspecialchars((string) $fact['hobbies_en'], ENT_QUOTES, 'UTF-8') ?></span>
-                            <span class="language-vi"><?= htmlspecialchars((string) $fact['hobbies_vi'], ENT_QUOTES, 'UTF-8') ?></span>
+                            <?= htmlspecialchars(t1_text((string) $fact['hobbies_en'], (string) $fact['hobbies_vi']), ENT_QUOTES, 'UTF-8') ?>
                           </td>
                         </tr>
                         <?php endforeach; ?>
@@ -731,8 +627,7 @@ include 'nav.inc';
                       <tfoot>
                         <tr>
                           <td colspan="5">
-                            <span class="language-en">T1 Team &mdash; Built with passion and 100% pure HTML5/CSS3.</span>
-                            <span class="language-vi">Nhóm T1 &mdash; Được kiến tạo bằng đam mê và 100% HTML5/CSS3 thuần túy.</span>
+                            <?= t1_e('T1 Team — Built with passion and 100% pure HTML5/CSS3.', 'Nhóm T1 — Được kiến tạo bằng đam mê và 100% HTML5/CSS3 thuần túy.') ?>
                           </td>
                         </tr>
                       </tfoot>

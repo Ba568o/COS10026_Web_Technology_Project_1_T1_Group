@@ -3,7 +3,7 @@
    About page: hero with animated hub, section menu, group info, member contributions (from the about table), team photo, fun facts.
    Loaded by: about.php ($pageStylesheet = 'about.css')
 
-   CONTENTS (in file order) / MỤC LỤC
+   CONTENTS (in file order)
      1. Shared overrides
      2. Hero & animated hub
      3. Layout: section menu + cards
@@ -17,15 +17,14 @@
      - Every block starts with a banner like the one above; "(continued)" means a later part of the same block.
      - Rules containing body:has(#dark-toggle:checked) are dark mode (gear menu → Dark mode).
      - @media (max-width: ...) blocks change the layout for tablets and phones.
-     - .language-en / .language-vi spans: CSS shows one language at a time (gear menu → Language).
+     - Language: PHP prints the text in the chosen language (includes/lang.php), so no CSS is needed to switch it.
    ===================================================================== */
 /* T1 Health & Wellness — ABOUT STYLES
    Split from the original combined stylesheet without changing declarations. */
 
 /* =====================================================================
    1. SHARED OVERRIDES
-   Small changes to shared parts (skip link, language spans, nav search) for this page.
-   VI: Chỉnh riêng cho trang About.
+   Small changes to shared parts (skip link, nav search) for this page.
    ===================================================================== */
 
 @media (prefers-reduced-motion: reduce) {
@@ -42,52 +41,9 @@ body.about-page .skip-link:focus {
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
   font-weight: 700;
   z-index: 9999;
-}
-
-/* Vietnamese text span (shown only when Vietnamese is chosen) — when English is chosen in the gear menu. */
-body.about-page .language-vi, body.about-page .lang-vi, body.about-page:has(#language-en:checked) .language-vi, body.about-page:has(#language-en:checked) .lang-vi, body.about-page:has(#lang-en:checked) .language-vi, body.about-page:has(#lang-en:checked) .lang-vi {
-  display: none !important;
-}
-
-/* Language switch: hide the English text when Vietnamese is chosen. */
-body.about-page:has(#language-vi:checked) .language-en, body.about-page:has(#language-vi:checked) .lang-en, body.about-page:has(#lang-vi:checked) .language-en, body.about-page:has(#lang-vi:checked) .lang-en {
-  display: none !important;
-}
-
-/* Language switch: show the Vietnamese text when Vietnamese is chosen. */
-body.about-page:has(#language-vi:checked) .language-vi, body.about-page:has(#language-vi:checked) .lang-vi, body.about-page:has(#lang-vi:checked) .language-vi, body.about-page:has(#lang-vi:checked) .lang-vi {
-  display: revert !important;
-}
-
-/* Language switch: show the Vietnamese text when Vietnamese is chosen. */
-body.about-page:has(#language-vi:checked) .nav-search.language-vi, body.about-page:has(#lang-vi:checked) .nav-search.language-vi {
-  display: flex !important;
-}
-
-/* =====================================================================
-   6. CARDS 03–04 — TEAM PHOTO & FUN FACTS
-   Team photo frame and the fun facts table.
-   VI: Ảnh nhóm và bảng Fun Facts.
-   ===================================================================== */
-
-body.about-page .about-step-text > .language-en, body.about-page .about-step-text > .lang-en, body.about-page .about-mock-heading > .language-en, body.about-page .about-mock-heading > .lang-en {
-  display: block !important;
-}
-
-/* Language switch: hide the English text when Vietnamese is chosen. */
-body.about-page:has(#language-vi:checked) .about-step-text > .language-en, body.about-page:has(#language-vi:checked) .about-step-text > .lang-en, body.about-page:has(#language-vi:checked) .about-mock-heading > .language-en, body.about-page:has(#language-vi:checked) .about-mock-heading > .lang-en, body.about-page:has(#lang-vi:checked) .about-step-text > .language-en, body.about-page:has(#lang-vi:checked) .about-step-text > .lang-en, body.about-page:has(#lang-vi:checked) .about-mock-heading > .language-en, body.about-page:has(#lang-vi:checked) .about-mock-heading > .lang-en {
-  display: none !important;
-}
-
-/* Language switch: show the Vietnamese text when Vietnamese is chosen. */
-body.about-page:has(#language-vi:checked) .about-step-text > .language-vi, body.about-page:has(#language-vi:checked) .about-step-text > .lang-vi, body.about-page:has(#language-vi:checked) .about-mock-heading > .language-vi, body.about-page:has(#language-vi:checked) .about-mock-heading > .lang-vi, body.about-page:has(#lang-vi:checked) .about-step-text > .language-vi, body.about-page:has(#lang-vi:checked) .about-step-text > .lang-vi, body.about-page:has(#lang-vi:checked) .about-mock-heading > .language-vi, body.about-page:has(#lang-vi:checked) .about-mock-heading > .lang-vi {
-  display: block !important;
-}
-
-/* =====================================================================
+}/* =====================================================================
    2. HERO & ANIMATED HUB
    Top banner: text, buttons and the orbiting hub illustration (pure CSS animation).
-   VI: Phần đầu trang và hình minh họa động.
    ===================================================================== */
 
 body.about-page .about-container {
@@ -409,7 +365,6 @@ body.about-page .about-hub-spark-three { bottom: 17%; left: 46%; background: #e7
 /* =====================================================================
    3. LAYOUT — SECTION MENU + CARDS
    Sticky menu on the left, the four cards on the right.
-   VI: Bố cục menu bên trái và các thẻ bên phải.
    ===================================================================== */
 
 body.about-page .about-content-section {
@@ -535,7 +490,6 @@ body.about-page .about-section-nav small {
 /* =====================================================================
    5. CARD 02 — MEMBER CONTRIBUTIONS
    One item per row of the about table: name, ID, role badge, Project 1 / Project 2 tasks, quote.
-   VI: Đóng góp của từng thành viên.
    ===================================================================== */
 
 body.about-page .about-section-nav a:hover, body.about-page .about-section-nav a:focus-visible, body.about-page:has(#group-info:target) .about-section-nav a[href="#group-info"], body.about-page:has(#contributions:target) .about-section-nav a[href="#contributions"], body.about-page:has(#our-team-cards:target) .about-section-nav a[href="#our-team-cards"], body.about-page:has(#fun-facts:target) .about-section-nav a[href="#fun-facts"] {
@@ -555,7 +509,6 @@ body.about-page .about-section-nav a:hover .about-step-text, body.about-page .ab
 /* =====================================================================
    3. LAYOUT — SECTION MENU + CARDS  (continued)
    Sticky menu on the left, the four cards on the right.
-   VI: Bố cục menu bên trái và các thẻ bên phải.
    ===================================================================== */
 
 body.about-page .about-section-nav a:focus-visible {
@@ -639,7 +592,6 @@ body.about-page .about-card-body {
 /* =====================================================================
    4. CARD 01 — GROUP INFORMATION
    Group name, university, class schedule (nested lists), member list.
-   VI: Thông tin nhóm.
    ===================================================================== */
 
 body.about-page .about-info-block {
@@ -794,7 +746,6 @@ body.about-page .about-member-name {
 /* =====================================================================
    5. CARD 02 — MEMBER CONTRIBUTIONS  (continued)
    One item per row of the about table: name, ID, role badge, Project 1 / Project 2 tasks, quote.
-   VI: Đóng góp của từng thành viên.
    ===================================================================== */
 
 body.about-page .about-member-role, body.about-page .contribution-role {
@@ -814,7 +765,6 @@ body.about-page .about-member-role, body.about-page .contribution-role {
 /* =====================================================================
    4. CARD 01 — GROUP INFORMATION  (continued)
    Group name, university, class schedule (nested lists), member list.
-   VI: Thông tin nhóm.
    ===================================================================== */
 
 body.about-page .about-member-role {
@@ -824,7 +774,6 @@ body.about-page .about-member-role {
 /* =====================================================================
    5. CARD 02 — MEMBER CONTRIBUTIONS  (continued)
    One item per row of the about table: name, ID, role badge, Project 1 / Project 2 tasks, quote.
-   VI: Đóng góp của từng thành viên.
    ===================================================================== */
 
 body.about-page .contribution-role {
@@ -1074,7 +1023,6 @@ body.about-page .contribution-quote-attr {
 /* =====================================================================
    6. CARDS 03–04 — TEAM PHOTO & FUN FACTS  (continued)
    Team photo frame and the fun facts table.
-   VI: Ảnh nhóm và bảng Fun Facts.
    ===================================================================== */
 
 body.about-page .about-table-container {
@@ -1171,7 +1119,6 @@ body.about-page .about-fun-facts-table tfoot td {
 /* =====================================================================
    7. DARK MODE
    Same layout, dark colours (gear menu → Dark mode).
-   VI: Chế độ tối.
    ===================================================================== */
 
 body.about-page:has(#dark-toggle:checked) {
@@ -1355,7 +1302,6 @@ body.about-page:has(#dark-toggle:checked) .about-fun-facts-table tfoot td {
 /* =====================================================================
    3. LAYOUT — SECTION MENU + CARDS  (continued)
    Sticky menu on the left, the four cards on the right.
-   VI: Bố cục menu bên trái và các thẻ bên phải.
    ===================================================================== */
 
 @media (max-width: 1024px) {
@@ -1430,7 +1376,6 @@ body.about-page:has(#dark-toggle:checked) .about-section-nav a{
 /* =====================================================================
    2. HERO & ANIMATED HUB  (continued)
    Top banner: text, buttons and the orbiting hub illustration (pure CSS animation).
-   VI: Phần đầu trang và hình minh họa động.
    ===================================================================== */
 
 @media (max-width: 991px) {
@@ -1547,7 +1492,6 @@ body.about-page .about-chip-pill{
 /* =====================================================================
    3. LAYOUT — SECTION MENU + CARDS  (continued)
    Sticky menu on the left, the four cards on the right.
-   VI: Bố cục menu bên trái và các thẻ bên phải.
    ===================================================================== */
 
 @media (max-width: 767px) {
@@ -1595,7 +1539,6 @@ body.about-page .contribution-quote blockquote{
 /* =====================================================================
    4. CARD 01 — GROUP INFORMATION  (continued)
    Group name, university, class schedule (nested lists), member list.
-   VI: Thông tin nhóm.
    ===================================================================== */
 
 @media (max-width: 380px) {
@@ -1607,7 +1550,7 @@ body.about-page .member-id{
   }
 }
 
-/* Visitors who ask for less motion: animations and transitions are turned off. / Giảm chuyển động. */
+/* Visitors who ask for less motion: animations and transitions are turned off. */
 @media (prefers-reduced-motion: reduce) {
 body.about-page .about-btn, body.about-page .about-btn-arrow, body.about-page .about-card, body.about-page .about-member-card, body.about-page .contribution-item, body.about-page .about-section-nav a, body.about-page .about-section-nav a::before, body.about-page .about-fun-facts-table tbody tr{
     transition: none;
@@ -1623,7 +1566,6 @@ body.about-page .about-hero-visual, body.about-page .about-hero-visual *, body.a
 /* =====================================================================
    2. HERO & ANIMATED HUB  (continued)
    Top banner: text, buttons and the orbiting hub illustration (pure CSS animation).
-   VI: Phần đầu trang và hình minh họa động.
    ===================================================================== */
 
 body.about-page .about-hero-visual {
@@ -1638,7 +1580,6 @@ body.about-page .about-hero-visual {
 /* =====================================================================
    7. DARK MODE  (continued)
    Same layout, dark colours (gear menu → Dark mode).
-   VI: Chế độ tối.
    ===================================================================== */
 
 body.about-page:has(#dark-toggle:checked) .about-hub-node {
@@ -1666,7 +1607,6 @@ body.about-page:has(#dark-toggle:checked) .about-hub-orbit-inner { border-color:
 /* =====================================================================
    2. HERO & ANIMATED HUB  (continued)
    Top banner: text, buttons and the orbiting hub illustration (pure CSS animation).
-   VI: Phần đầu trang và hình minh họa động.
    ===================================================================== */
 
 @media (max-width: 991px) {
@@ -1722,7 +1662,7 @@ body.about-page .about-hub-node-three{ bottom: 16px; left: -2px; }
 body.about-page .about-hub-node-four{ bottom: 16px; right: -2px; }
 }
 
-/* Visitors who ask for less motion: animations and transitions are turned off. / Giảm chuyển động. */
+/* Visitors who ask for less motion: animations and transitions are turned off. */
 @media (prefers-reduced-motion: reduce) {
 body.about-page .about-hub-orbit-outer, body.about-page .about-hub-orbit-inner, body.about-page .about-hub-line, body.about-page .about-hub-line-dot, body.about-page .about-hub-core, body.about-page .about-hub-core-ring, body.about-page .about-hub-node, body.about-page .about-hub-spark{
     animation: none !important;
@@ -1773,7 +1713,7 @@ body.about-page .about-hub-core{
   }
 }
 
-/* Visitors who ask for less motion: animations and transitions are turned off. / Giảm chuyển động. */
+/* Visitors who ask for less motion: animations and transitions are turned off. */
 @media (prefers-reduced-motion: reduce) {
 body.about-page .about-hub-core{
     translate: none;
@@ -1793,7 +1733,7 @@ body.about-page .about-hub-line-dot.about-hub-dot-teal {
   filter: drop-shadow(0 0 5px rgba(47, 158, 143, .4));
 }
 
-/* Visitors who ask for less motion: animations and transitions are turned off. / Giảm chuyển động. */
+/* Visitors who ask for less motion: animations and transitions are turned off. */
 @media (prefers-reduced-motion: reduce) {
 body.about-page .about-hub-line-dot animateMotion{
     display: none;
@@ -1890,7 +1830,6 @@ body.about-page #main-content > .about-hero .about-hero-visual {
 /* =====================================================================
    7. DARK MODE  (continued)
    Same layout, dark colours (gear menu → Dark mode).
-   VI: Chế độ tối.
    ===================================================================== */
 
 body.about-page:has(#dark-toggle:checked) #main-content > .about-hero { background: #111; }
@@ -1904,7 +1843,6 @@ body.about-page:has(#dark-toggle:checked) #main-content > .about-hero .about-her
 /* =====================================================================
    2. HERO & ANIMATED HUB  (continued)
    Top banner: text, buttons and the orbiting hub illustration (pure CSS animation).
-   VI: Phần đầu trang và hình minh họa động.
    ===================================================================== */
 
 @media (max-width: 850px) {
@@ -1956,7 +1894,7 @@ body.about-page #main-content > .about-hero .about-hero-visual {
   to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
-/* Visitors who ask for less motion: animations and transitions are turned off. / Giảm chuyển động. */
+/* Visitors who ask for less motion: animations and transitions are turned off. */
 @media (prefers-reduced-motion: reduce) {
   body.about-page #main-content > .about-hero .about-hero-content > .about-tag,
   body.about-page #main-content > .about-hero .about-hero-content > h1,
@@ -2004,7 +1942,6 @@ body.about-page #main-content > .about-hero .about-hero-content > .about-hero-te
 /* =========================================================
    MEMBER CONTRIBUTIONS FROM THE DATABASE (about.php, card 02)
    Each member now has two task lists: Project 1 and Project 2.
-   VI: Mỗi thành viên có 2 danh sách công việc (Project 1 và Project 2), lấy từ bảng `about`.
    ========================================================= */
 
 /* "PROJECT 1 — HTML & CSS" / "PROJECT 2 — PHP & MYSQL" label above each task list. */
@@ -2012,7 +1949,6 @@ body.about-page #main-content > .about-hero .about-hero-content > .about-hero-te
 /* =====================================================================
    5. CARD 02 — MEMBER CONTRIBUTIONS  (continued)
    One item per row of the about table: name, ID, role badge, Project 1 / Project 2 tasks, quote.
-   VI: Đóng góp của từng thành viên.
    ===================================================================== */
 
 body.about-page .contribution-phase {
@@ -2060,7 +1996,6 @@ body.about-page .contributions-unavailable {
 /* =====================================================================
    7. DARK MODE  (continued)
    Same layout, dark colours (gear menu → Dark mode).
-   VI: Chế độ tối.
    ===================================================================== */
 
 body.about-page:has(#dark-toggle:checked) .contribution-phase {
