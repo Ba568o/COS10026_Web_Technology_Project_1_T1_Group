@@ -195,3 +195,71 @@ JOIN (
            'Maintained WCAG 2.1 AA accessibility compliance, dark mode support, and responsive CSS architecture.',
            'Duy trì chuẩn tiếp cận WCAG 2.1 AA, hỗ trợ chế độ tối và kiến trúc CSS đáp ứng đa thiết bị.'
 ) t ON m.member_key = t.member_key;
+
+CREATE TABLE IF NOT EXISTS about_fun_facts (
+    id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+    member_key VARCHAR(40) NOT NULL UNIQUE,
+    member_name VARCHAR(100) NOT NULL,
+    hometown_en VARCHAR(100) NOT NULL,
+    hometown_vi VARCHAR(100) NOT NULL,
+    dream_role_en VARCHAR(120) NOT NULL,
+    dream_role_vi VARCHAR(120) NOT NULL,
+    favorite_tech VARCHAR(120) NOT NULL,
+    hobbies_en VARCHAR(160) NOT NULL,
+    hobbies_vi VARCHAR(160) NOT NULL,
+    sort_order TINYINT UNSIGNED NOT NULL DEFAULT 1
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
+
+INSERT IGNORE INTO about_fun_facts (
+    member_key, member_name, hometown_en, hometown_vi,
+    dream_role_en, dream_role_vi, favorite_tech,
+    hobbies_en, hobbies_vi, sort_order
+) VALUES
+(
+    'thai-bao',
+    'Thai Bao Nguyen',
+    'Hai Duong',
+    'Hải Dương',
+    'Full-stack Lead',
+    'Trưởng nhóm Full-stack',
+    'React & Spring Boot',
+    'Gaming & Coding',
+    'Chơi game & Lập trình',
+    1
+),
+(
+    'minh-hoang',
+    'Minh Hoang Bui',
+    'Hai Phong',
+    'Hải Phòng',
+    'AI Engineer',
+    'Kỹ sư Trí tuệ nhân tạo (AI)',
+    'Python & React',
+    'Music & Football',
+    'Âm nhạc & Bóng đá',
+    2
+),
+(
+    'sy-tho',
+    'Sy Tho Nguyen',
+    'Nghe An',
+    'Nghệ An',
+    'Backend Engineer',
+    'Kỹ sư Backend',
+    'Java & Node.js',
+    'Chess & LeetCode',
+    'Cờ vua & Thuật toán (LeetCode)',
+    3
+),
+(
+    'anh-vu',
+    'Anh Vu Duong',
+    'Ha Tinh',
+    'Hà Tĩnh',
+    'UI/UX Developer',
+    'Lập trình viên UI/UX',
+    'HTML5/CSS3 & Vite',
+    'Gaming & Football',
+    'Chơi game & Bóng đá',
+    4
+);
