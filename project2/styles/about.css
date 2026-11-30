@@ -151,26 +151,59 @@ body.about-page .about-btn {
   letter-spacing: 0.03em;
   text-transform: uppercase;
   text-decoration: none;
-  transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
 }
 
 /* About button arrow. */
 body.about-page .about-btn-arrow {
   font-size: 0.9375rem;
-  transition: transform 0.25s ease;
 }
 
-/* About button — hover and keyboard focus. */
-body.about-page .about-btn:hover, body.about-page .about-btn:focus-visible {
-  background: #0f0f0f;
+/* ---------------------------------------------------------------------
+   Hero button (Explore our team) — hover, keyboard focus and pressed.
+   Same effect on the home, jobs, apply and about pages: darker red, lifts 2px, soft red shadow,
+   arrow moves right. "translate" is used (not "transform") because the button's entrance animation
+   already uses transform; the two add up, so the lift always works.
+   --------------------------------------------------------------------- */
+body.about-page #main-content > .about-hero .about-btn {
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, translate 0.2s ease;
+}
+
+body.about-page #main-content > .about-hero .about-btn i {
+  transition: translate 0.2s ease;
+}
+
+body.about-page #main-content > .about-hero .about-btn:hover,
+body.about-page #main-content > .about-hero .about-btn:focus-visible {
+  border-color: #b9243a;
+  background: #b9243a;
   color: #ffffff;
-  transform: translateY(-1px);
-  box-shadow: 0 10px 24px rgba(15, 15, 15, 0.16);
+  box-shadow: 0 10px 24px rgba(217, 47, 68, 0.35);
+  translate: 0 -2px;
 }
 
-/* About button arrow — hover and keyboard focus. */
-body.about-page .about-btn:hover .about-btn-arrow, body.about-page .about-btn:focus-visible .about-btn-arrow {
-  transform: translateX(5px);
+body.about-page #main-content > .about-hero .about-btn:hover i,
+body.about-page #main-content > .about-hero .about-btn:focus-visible i {
+  translate: 4px 0;
+}
+
+body.about-page #main-content > .about-hero .about-btn:focus-visible {
+  outline: 3px solid #d92f44;
+  outline-offset: 3px;
+}
+
+body.about-page #main-content > .about-hero .about-btn:active {
+  box-shadow: 0 4px 10px rgba(217, 47, 68, 0.35);
+  translate: 0 0;
+}
+
+/* Less motion: colour change only. */
+@media (prefers-reduced-motion: reduce) {
+  body.about-page #main-content > .about-hero .about-btn:hover,
+  body.about-page #main-content > .about-hero .about-btn:focus-visible,
+  body.about-page #main-content > .about-hero .about-btn:hover i,
+  body.about-page #main-content > .about-hero .about-btn:focus-visible i {
+    translate: 0 0;
+  }
 }
 
 /* About hero visual. */
@@ -1136,13 +1169,6 @@ body.about-page:has(#dark-toggle:checked) .about-hero-glow {
   background: rgba(117, 174, 188, 0.08);
 }
 
-/* About button — dark mode, hover and keyboard focus. */
-body.about-page:has(#dark-toggle:checked) .about-btn:hover, body.about-page:has(#dark-toggle:checked) .about-btn:focus-visible {
-  background: #b4232a;
-  color: #ffffff;
-  box-shadow: 0 10px 24px rgba(217, 47, 68, 0.28);
-}
-
 /* About mock card — dark mode. */
 body.about-page:has(#dark-toggle:checked) .about-mock-card, body.about-page:has(#dark-toggle:checked) .about-chip, body.about-page:has(#dark-toggle:checked) .about-chip-pill {
   border-color: rgba(255, 255, 255, 0.1);
@@ -1746,23 +1772,7 @@ body.about-page .about-hero h1 {
   line-height: 1.25;
 }
 
-/* About button — hover and keyboard focus. */
-body.about-page .about-hero .about-btn,
-body.about-page .about-hero .about-btn:hover,
-body.about-page .about-hero .about-btn:focus-visible {
-  transform: none !important;
-  box-shadow: none !important;
-  transition: background-color 0.25s ease, border-color 0.25s ease,
-              color 0.25s ease, box-shadow 0.25s ease;
-}
-
-/* About button arrow — hover and keyboard focus. */
-body.about-page .about-hero .about-btn-arrow,
-body.about-page .about-hero .about-btn:hover .about-btn-arrow,
-body.about-page .about-hero .about-btn:focus-visible .about-btn-arrow {
-  transform: none !important;
-  transition: none !important;
-}
+/* (The hero button's hover and focus styles are in section 2, next to the button.) */
 
 /* FINAL HERO MATCH — About page reference typography */
 

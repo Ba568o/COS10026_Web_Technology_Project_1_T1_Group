@@ -526,7 +526,7 @@ body.jobs-page.dark-mode {
 
   .hero .btn-submit:hover,
   .hero .btn-submit:focus-visible {
-    background: #ff5268;
+    background: #b9243a;   /* same hover red as the other pages */
   }
 
   .team-note {
@@ -1423,6 +1423,54 @@ body.jobs-page #main-content > .hero .btn-submit {
   border: 1px solid #d92f44; border-radius: .25rem;
   background: #d92f44; color: #fff; font-size: 1rem; font-weight: 700;
   text-decoration: none;
+}
+
+/* ---------------------------------------------------------------------
+   Hero button (Apply now) — hover, keyboard focus and pressed.
+   Same effect on the home, jobs, apply and about pages: darker red, lifts 2px, soft red shadow,
+   arrow moves right. "translate" is used (not "transform") because the button's entrance animation
+   already uses transform; the two add up, so the lift always works.
+   --------------------------------------------------------------------- */
+body.jobs-page #main-content > .hero .btn-submit {
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, translate 0.2s ease;
+}
+
+body.jobs-page #main-content > .hero .btn-submit i {
+  transition: translate 0.2s ease;
+}
+
+body.jobs-page #main-content > .hero .btn-submit:hover,
+body.jobs-page #main-content > .hero .btn-submit:focus-visible {
+  border-color: #b9243a;
+  background: #b9243a;
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(217, 47, 68, 0.35);
+  translate: 0 -2px;
+}
+
+body.jobs-page #main-content > .hero .btn-submit:hover i,
+body.jobs-page #main-content > .hero .btn-submit:focus-visible i {
+  translate: 4px 0;
+}
+
+body.jobs-page #main-content > .hero .btn-submit:focus-visible {
+  outline: 3px solid #d92f44;
+  outline-offset: 3px;
+}
+
+body.jobs-page #main-content > .hero .btn-submit:active {
+  box-shadow: 0 4px 10px rgba(217, 47, 68, 0.35);
+  translate: 0 0;
+}
+
+/* Less motion: colour change only. */
+@media (prefers-reduced-motion: reduce) {
+  body.jobs-page #main-content > .hero .btn-submit:hover,
+  body.jobs-page #main-content > .hero .btn-submit:focus-visible,
+  body.jobs-page #main-content > .hero .btn-submit:hover i,
+  body.jobs-page #main-content > .hero .btn-submit:focus-visible i {
+    translate: 0 0;
+  }
 }
 
 /* Jobs hero animation (decorative animation part). */

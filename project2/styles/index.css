@@ -245,7 +245,8 @@ body.index-page .home-hero-actions {
   margin-bottom: 2.5rem;
 }
 
-/* Shared button shape: pill, bold text, small lift on hover. */
+/* Shared button shape: pill, bold text. Hover is the same as on the jobs, apply and about pages:
+   darker red, lifts 2px, soft shadow, arrow moves right (the outlined button gets a light fill instead). */
 body.index-page .hero-btn {
   display: inline-flex;
   align-items: center;
@@ -255,17 +256,30 @@ body.index-page .hero-btn {
   border-radius: 999px;
   font-weight: bold;
   text-decoration: none;
-  transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, translate 0.2s ease;
+}
+
+body.index-page .hero-btn i {
+  transition: translate 0.2s ease;
 }
 
 body.index-page .hero-btn:hover,
 body.index-page .hero-btn:focus-visible {
-  transform: translateY(-2px);
+  translate: 0 -2px;
+}
+
+body.index-page .hero-btn:hover i,
+body.index-page .hero-btn:focus-visible i {
+  translate: 4px 0;
 }
 
 body.index-page .hero-btn:focus-visible {
-  outline: 3px solid #ffffff;
+  outline: 3px solid #d92f44;
   outline-offset: 3px;
+}
+
+body.index-page .hero-btn:active {
+  translate: 0 0;
 }
 
 /* Filled red button (Explore jobs). */
@@ -276,7 +290,9 @@ body.index-page .hero-btn-primary {
 
 body.index-page .hero-btn-primary:hover,
 body.index-page .hero-btn-primary:focus-visible {
-  background: #ff4d63;
+  border-color: #b9243a;
+  background: #b9243a;
+  box-shadow: 0 10px 24px rgba(217, 47, 68, 0.35);
 }
 
 /* Outlined white button (Meet the team). */
@@ -288,7 +304,12 @@ body.index-page .hero-btn-ghost {
 body.index-page .hero-btn-ghost:hover,
 body.index-page .hero-btn-ghost:focus-visible {
   border-color: #ffffff;
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.12);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+}
+
+body.index-page .hero-btn-ghost:focus-visible {
+  outline-color: #ffffff;
 }
 
 /* Facts row: number on top, label under it, thin dividers between. */
@@ -389,6 +410,14 @@ body.index-page .home-hero-scroll:focus-visible {
 
   body.index-page .live-dot, body.index-page .home-hero-scroll i {
       animation: none;
+  }
+
+  /* Hero buttons: colour change only, no lift and no moving arrow. */
+  body.index-page .hero-btn:hover,
+  body.index-page .hero-btn:focus-visible,
+  body.index-page .hero-btn:hover i,
+  body.index-page .hero-btn:focus-visible i {
+      translate: 0 0;
   }
 }
 

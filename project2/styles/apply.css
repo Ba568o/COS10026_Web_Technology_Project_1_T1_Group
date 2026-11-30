@@ -1790,6 +1790,55 @@ body.apply-page #main-content > .hero .hero-content > .btn-submit { animation-de
   }
 }
 
+/* ---------------------------------------------------------------------
+   Hero button (Explore open roles) — hover, keyboard focus and pressed.
+   Same effect on the home, jobs, apply and about pages: darker red, lifts 2px, soft red shadow,
+   arrow moves right. "translate" is used (not "transform") because the button's entrance animation
+   already uses transform; the two add up, so the lift always works.
+   --------------------------------------------------------------------- */
+body.apply-page #main-content > .hero .btn-submit {
+  transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, translate 0.2s ease;
+}
+
+body.apply-page #main-content > .hero .btn-submit i {
+  transition: translate 0.2s ease;
+}
+
+body.apply-page #main-content > .hero .btn-submit:hover,
+body.apply-page #main-content > .hero .btn-submit:focus-visible {
+  border-color: #b9243a;
+  background: #b9243a;
+  color: #ffffff;
+  box-shadow: 0 10px 24px rgba(217, 47, 68, 0.35);
+  translate: 0 -2px;
+}
+
+body.apply-page #main-content > .hero .btn-submit:hover i,
+body.apply-page #main-content > .hero .btn-submit:focus-visible i {
+  translate: 4px 0;
+}
+
+body.apply-page #main-content > .hero .btn-submit:focus-visible {
+  outline: 3px solid #d92f44;
+  outline-offset: 3px;
+}
+
+body.apply-page #main-content > .hero .btn-submit:active {
+  box-shadow: 0 4px 10px rgba(217, 47, 68, 0.35);
+  translate: 0 0;
+}
+
+/* Less motion: colour change only. */
+@media (prefers-reduced-motion: reduce) {
+  body.apply-page #main-content > .hero .btn-submit:hover,
+  body.apply-page #main-content > .hero .btn-submit:focus-visible,
+  body.apply-page #main-content > .hero .btn-submit:hover i,
+  body.apply-page #main-content > .hero .btn-submit:focus-visible i {
+    translate: 0 0;
+  }
+}
+/* The black hover of .btn-submit above is kept for the form buttons (Submit / Reset) only. */
+
 /* =========================================================
    T1 SHARED HERO TYPOGRAPHY — FINAL OVERRIDE
    All four pages use the same family, size, weight, spacing
