@@ -21,10 +21,11 @@ if (auth_logged_in()) {
 $errors = [];
 // The username is printed back into the form (escaped); passwords are never printed back.
 $username = is_string($_POST['username'] ?? null) ? trim($_POST['username']) : '';
+$terms = isset($_POST['terms']);
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     // Returns a list of "English / Tiếng Việt" messages, empty when everything is valid.
-    $errors = registration_errors($username, $_POST['password'] ?? null, $_POST['confirmation'] ?? null);
+    $errors = registration_errors($username, $_POST['password'] ?? null, $_POST['confirmation'] ?? null, $terms);
     if (!$errors) {
         try {
             register_applicant(auth_database(), $username, $_POST['password']);
@@ -73,6 +74,10 @@ include __DIR__ . '/nav.inc';
 <input type="password" id="password" name="password" autocomplete="new-password">
 <label for="confirmation"><span class="language-en">Confirm password</span><span class="language-vi">Nhập lại mật khẩu</span></label>
 <input type="password" id="confirmation" name="confirmation" autocomplete="new-password">
+<label class="login-terms">
+<input type="checkbox" id="terms" name="terms"<?= $terms ? ' checked' : '' ?>>
+<span><?= t1_e('I agree to the ', 'Tôi đồng ý với ') ?><a href="tos.php" target="_blank" rel="noopener"><?= t1_e('Terms of Use', 'Điều khoản sử dụng') ?></a>.</span>
+</label>
 <button type="submit"><span class="language-en">Create account</span><span class="language-vi">Tạo tài khoản</span></button>
 </form>
 <p class="login-switch"><a href="user_login.php"><span class="language-en">Already registered? Sign in</span><span class="language-vi">Đã có tài khoản? Đăng nhập</span></a></p>
