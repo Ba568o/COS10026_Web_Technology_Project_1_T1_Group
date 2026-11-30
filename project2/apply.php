@@ -544,7 +544,7 @@ include 'nav.inc';
                     <label class="checkbox-label terms-label">
                       <input type="checkbox" id="terms" name="terms" <?= $values['terms'] ? 'checked' : '' ?> />
                       <span>
-                        <?= t1_text('I confirm that all information provided is accurate and I agree to the <a href="#">terms and conditions</a> .', 'Tôi xác nhận mọi thông tin đã cung cấp là chính xác và đồng ý với <a href="#">điều khoản và điều kiện</a> .') ?>
+                        <?= t1_text('I confirm that all information provided is accurate and I agree to the <a href="tos.php" target="_blank" rel="noopener">terms and conditions</a>.', 'Tôi xác nhận mọi thông tin đã cung cấp là chính xác và đồng ý với <a href="tos.php" target="_blank" rel="noopener">điều khoản và điều kiện</a>.') ?>
                         <span class="required">*</span>
                       </span>
                     </label>

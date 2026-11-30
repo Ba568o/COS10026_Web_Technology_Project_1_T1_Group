@@ -1,0 +1,530 @@
+/* =====================================================================
+   T1 HEALTH & WELLNESS — styles/tos.css
+   Terms of Use page (tos.php). Loaded by header.inc when $pageStylesheet = 'tos.css'.
+   Every selector starts with body.tos-page so nothing here leaks into other pages.
+
+   CONTENTS
+     1. Page variables and container
+     2. Hero (title, intro, last-updated date)
+     3. Summary ("the short version" cards)
+     4. Layout: contents list + sections
+     5. Sections, lists and the cookie table
+     6. Contact and buttons
+     7. Dark mode
+     8. Responsive (tablet, phone) and print
+
+   Language: PHP prints the text in the chosen language (includes/lang.php).
+   Sizes use rem, so the text-size setting in the gear menu scales the whole page.
+   ===================================================================== */
+
+
+/* =====================================================================
+   1. PAGE VARIABLES AND CONTAINER
+   Colours are variables, so dark mode (section 7) only changes these values.
+   ===================================================================== */
+
+body.tos-page {
+  --tos-red: #d92f44;
+  --tos-red-soft: #fdecee;
+  --tos-ink: #1b1d21;
+  --tos-muted: #5f6b76;
+  --tos-bg: #f6f7f5;
+  --tos-surface: #ffffff;
+  --tos-border: #e2e7ed;
+  background: var(--tos-bg);
+}
+
+/* Centred column shared by every block on the page. */
+body.tos-page .tos-container {
+  max-width: 72rem;
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 4vw, 2.5rem);
+}
+
+
+/* =====================================================================
+   2. HERO
+   Dark band under the navigation, same colours as the site header.
+   ===================================================================== */
+
+body.tos-page .tos-hero {
+  padding: clamp(3rem, 7vw, 5rem) 0 clamp(4.5rem, 9vw, 6.5rem);
+  background: radial-gradient(60rem 22rem at 85% -10%, rgba(217, 47, 68, 0.28), transparent 70%), #111214;
+  color: #ffffff;
+}
+
+/* "Home / Terms of Use" trail above the title. */
+body.tos-page .tos-breadcrumb {
+  margin: 0 0 1.25rem;
+  color: #b9bec6;
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+}
+
+body.tos-page .tos-breadcrumb a {
+  color: #ffffff;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+body.tos-page .tos-breadcrumb a:hover,
+body.tos-page .tos-breadcrumb a:focus-visible {
+  border-bottom-color: var(--tos-red);
+}
+
+body.tos-page .tos-hero h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(2.25rem, 5vw, 3.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+
+body.tos-page .tos-lead {
+  max-width: 44rem;
+  margin: 0 0 1.75rem;
+  color: #d5d8dd;
+  font-size: 1.1rem;
+  line-height: 1.6;
+}
+
+/* Last-updated date and reading time as two small pills. */
+body.tos-page .tos-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+body.tos-page .tos-meta li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.45rem 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #e6e8eb;
+  font-size: 0.85rem;
+}
+
+body.tos-page .tos-meta i {
+  color: #ff6b7d;
+}
+
+
+/* =====================================================================
+   3. SUMMARY
+   White card that overlaps the bottom of the hero, four points in a grid.
+   ===================================================================== */
+
+body.tos-page .tos-summary {
+  position: relative;
+  margin: clamp(-3.5rem, -6vw, -2.5rem) 0 3rem;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border: 1px solid var(--tos-border);
+  border-radius: 1.25rem;
+  background: var(--tos-surface);
+  box-shadow: 0 18px 40px rgba(17, 18, 20, 0.08);
+}
+
+body.tos-page .tos-summary h2 {
+  margin: 0 0 1.25rem;
+  color: var(--tos-ink);
+  font-size: 1.15rem;
+}
+
+body.tos-page .tos-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* One point: icon, bold title, one sentence. */
+body.tos-page .tos-summary-grid li {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1.1rem;
+  border-radius: 0.9rem;
+  background: var(--tos-bg);
+  color: var(--tos-muted);
+  font-size: 0.9rem;
+  line-height: 1.5;
+}
+
+body.tos-page .tos-summary-grid strong {
+  color: var(--tos-ink);
+  font-size: 0.98rem;
+}
+
+body.tos-page .tos-summary-icon {
+  display: grid;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  margin-bottom: 0.3rem;
+  border-radius: 0.65rem;
+  background: var(--tos-red-soft);
+  color: var(--tos-red);
+}
+
+body.tos-page .tos-summary-note {
+  margin: 1.1rem 0 0;
+  color: var(--tos-muted);
+  font-size: 0.82rem;
+}
+
+
+/* =====================================================================
+   4. LAYOUT: CONTENTS LIST + SECTIONS
+   Two columns on wide screens; the contents list stays in view while scrolling (sticky).
+   ===================================================================== */
+
+body.tos-page .tos-layout {
+  display: grid;
+  grid-template-columns: 16rem minmax(0, 1fr);
+  gap: clamp(2rem, 4vw, 3.5rem);
+  align-items: start;
+  padding-bottom: 5rem;
+}
+
+body.tos-page .tos-toc {
+  position: sticky;
+  top: 6rem;
+  padding: 1.25rem;
+  border: 1px solid var(--tos-border);
+  border-radius: 1rem;
+  background: var(--tos-surface);
+}
+
+body.tos-page .tos-toc h2 {
+  margin: 0 0 0.75rem;
+  color: var(--tos-muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+body.tos-page .tos-toc ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+body.tos-page .tos-toc a {
+  display: flex;
+  gap: 0.6rem;
+  padding: 0.45rem 0.5rem;
+  border-radius: 0.5rem;
+  color: var(--tos-ink);
+  font-size: 0.88rem;
+  line-height: 1.35;
+  text-decoration: none;
+}
+
+body.tos-page .tos-toc a:hover,
+body.tos-page .tos-toc a:focus-visible {
+  background: var(--tos-red-soft);
+  color: var(--tos-red);
+}
+
+/* Small grey number in front of each contents link. */
+body.tos-page .tos-toc-number {
+  flex: 0 0 1.25rem;
+  color: var(--tos-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* =====================================================================
+   5. SECTIONS, LISTS AND THE COOKIE TABLE
+   ===================================================================== */
+
+body.tos-page .tos-body {
+  color: var(--tos-ink);
+  font-size: 1rem;
+  line-height: 1.7;
+}
+
+/* One numbered section; scroll-margin keeps the title clear of the sticky header after a contents jump. */
+body.tos-page .tos-section {
+  padding: 0 0 2.25rem;
+  margin: 0 0 2.25rem;
+  border-bottom: 1px solid var(--tos-border);
+  scroll-margin-top: 6rem;
+}
+
+body.tos-page .tos-section:last-child {
+  border-bottom: 0;
+  margin-bottom: 0;
+}
+
+body.tos-page .tos-section h2 {
+  display: flex;
+  align-items: baseline;
+  gap: 0.85rem;
+  margin: 0 0 1rem;
+  font-size: clamp(1.3rem, 2.2vw, 1.6rem);
+  line-height: 1.25;
+}
+
+/* "01", "02"… in red before each title. */
+body.tos-page .tos-number {
+  color: var(--tos-red);
+  font-size: 0.95rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+body.tos-page .tos-section p {
+  margin: 0 0 1rem;
+  color: #3b4148;
+}
+
+body.tos-page .tos-section strong {
+  color: var(--tos-ink);
+}
+
+/* Bullet list with small red dots. */
+body.tos-page .tos-list {
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+body.tos-page .tos-list li {
+  position: relative;
+  margin: 0 0 0.6rem;
+  padding-left: 1.4rem;
+  color: #3b4148;
+}
+
+body.tos-page .tos-list li::before {
+  content: "";
+  position: absolute;
+  left: 0.2rem;
+  top: 0.68em;
+  width: 0.45rem;
+  height: 0.45rem;
+  border-radius: 50%;
+  background: var(--tos-red);
+}
+
+/* Cookie table: scrolls sideways on narrow screens instead of breaking the layout. */
+body.tos-page .tos-table-wrap {
+  margin: 0 0 1rem;
+  overflow-x: auto;
+  border: 1px solid var(--tos-border);
+  border-radius: 0.9rem;
+  background: var(--tos-surface);
+}
+
+body.tos-page .tos-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+
+body.tos-page .tos-table th,
+body.tos-page .tos-table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid var(--tos-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+body.tos-page .tos-table thead th {
+  color: var(--tos-muted);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+body.tos-page .tos-table tbody tr:last-child th,
+body.tos-page .tos-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+body.tos-page .tos-table code {
+  padding: 0.15rem 0.45rem;
+  border-radius: 0.35rem;
+  background: var(--tos-red-soft);
+  color: #a3182b;
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+
+/* =====================================================================
+   6. CONTACT AND BUTTONS
+   ===================================================================== */
+
+body.tos-page .tos-contact {
+  padding: clamp(1.5rem, 3vw, 2rem);
+  border: 1px solid var(--tos-border);
+  border-radius: 1.1rem;
+  background: var(--tos-surface);
+}
+
+body.tos-page .tos-contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+/* Red pill button (email) and outlined variant (back to sign up). */
+body.tos-page .tos-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.75rem 1.3rem;
+  border: 2px solid var(--tos-red);
+  border-radius: 999px;
+  background: var(--tos-red);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.92rem;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+body.tos-page .tos-button:hover,
+body.tos-page .tos-button:focus-visible {
+  background: #b9243a;
+  border-color: #b9243a;
+}
+
+body.tos-page .tos-button-light {
+  background: transparent;
+  color: var(--tos-red);
+}
+
+body.tos-page .tos-button-light:hover,
+body.tos-page .tos-button-light:focus-visible {
+  background: var(--tos-red-soft);
+  color: #b9243a;
+}
+
+
+/* =====================================================================
+   7. DARK MODE (gear menu → Dark mode)
+   Same layout; only the colour variables and a few text colours change.
+   ===================================================================== */
+
+body.tos-page:has(#dark-toggle:checked) {
+  --tos-red: #ff5a6e;
+  --tos-red-soft: rgba(255, 90, 110, 0.14);
+  --tos-ink: #f2f3f5;
+  --tos-muted: #a9b0b8;
+  --tos-bg: #0f1012;
+  --tos-surface: #17191c;
+  --tos-border: #2a2e33;
+}
+
+body.tos-page:has(#dark-toggle:checked) .tos-hero {
+  background: radial-gradient(60rem 22rem at 85% -10%, rgba(255, 90, 110, 0.22), transparent 70%), #050505;
+}
+
+body.tos-page:has(#dark-toggle:checked) .tos-summary {
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+body.tos-page:has(#dark-toggle:checked) .tos-section p,
+body.tos-page:has(#dark-toggle:checked) .tos-list li {
+  color: #c9ced4;
+}
+
+body.tos-page:has(#dark-toggle:checked) .tos-table code {
+  color: #ff8a98;
+}
+
+body.tos-page:has(#dark-toggle:checked) .tos-button {
+  color: #111214;
+}
+
+body.tos-page:has(#dark-toggle:checked) .tos-button:hover,
+body.tos-page:has(#dark-toggle:checked) .tos-button:focus-visible {
+  background: #ff7a8a;
+  border-color: #ff7a8a;
+}
+
+body.tos-page:has(#dark-toggle:checked) .tos-button-light {
+  background: transparent;
+  color: var(--tos-red);
+}
+
+
+/* =====================================================================
+   8. RESPONSIVE AND PRINT
+   ===================================================================== */
+
+/* Tablets: summary in two columns; contents list moves above the text and stops being sticky. */
+@media (max-width: 960px) {
+  body.tos-page .tos-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  body.tos-page .tos-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body.tos-page .tos-toc {
+    position: static;
+  }
+
+  body.tos-page .tos-toc ol {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 1rem;
+  }
+}
+
+/* Phones: one column everywhere. */
+@media (max-width: 560px) {
+  body.tos-page .tos-summary-grid,
+  body.tos-page .tos-toc ol {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  body.tos-page .tos-contact-actions {
+    flex-direction: column;
+  }
+
+  body.tos-page .tos-button {
+    justify-content: center;
+  }
+}
+
+/* Printing the terms: no dark band, no contents list, black text. */
+@media print {
+  body.tos-page .tos-hero {
+    padding: 0 0 1rem;
+    background: none;
+    color: #000000;
+  }
+
+  body.tos-page .tos-lead,
+  body.tos-page .tos-breadcrumb,
+  body.tos-page .tos-meta li {
+    color: #000000;
+  }
+
+  body.tos-page .tos-toc,
+  body.tos-page .tos-contact-actions {
+    display: none;
+  }
+
+  body.tos-page .tos-summary {
+    margin-top: 0;
+    box-shadow: none;
+  }
+
+  body.tos-page .tos-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

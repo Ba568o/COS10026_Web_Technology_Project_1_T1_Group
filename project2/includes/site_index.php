@@ -127,4 +127,19 @@ return [
             'vi' => 'dang ky tao tai khoan nguoi dung moi ung vien',
         ],
     ],
+    [
+        'url' => 'tos.php',
+        'title' => [
+            'en' => 'Terms of Use',
+            'vi' => 'Điều khoản sử dụng',
+        ],
+        'description' => [
+            'en' => 'Rules for accounts, applications and CVs, how your information is used, cookies and acceptable use.',
+            'vi' => 'Quy định về tài khoản, hồ sơ và CV, cách sử dụng thông tin, cookie và quy tắc sử dụng.',
+        ],
+        'keywords' => [
+            'en' => 'terms of use conditions privacy cookies data cv policy rules',
+            'vi' => 'dieu khoan su dung quyen rieng tu cookie du lieu chinh sach quy dinh',
+        ],
+    ],
 ];
