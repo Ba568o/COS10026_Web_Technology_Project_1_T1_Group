@@ -8,24 +8,51 @@
  */
 require_once __DIR__ . '/../settings.php';
 
-/** Creates the `about` table if it does not exist yet. Bilingual lists are stored as JSON: {"en": [...], "vi": [...]}. */
-function about_ensure_table(PDO $db): void
+/**
+ * Creates the three 1NF About tables (about_members, about_member_tasks, about_fun_facts)
+ * if they do not exist yet, using inline keys/FKs compatible with t1_local privileges.
+ */
+function about_ensure_table(PDO $pdo): void
 {
-    $db->exec("CREATE TABLE IF NOT EXISTS about (
-        student_id CHAR(9) NOT NULL,                     -- Swinburne student ID, one row per member
-        full_name VARCHAR(80) NOT NULL,
+    $pdo->exec("CREATE TABLE IF NOT EXISTS about_members (
+        id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+        member_key VARCHAR(40) NOT NULL UNIQUE,
+        full_name VARCHAR(100) NOT NULL,
+        student_id VARCHAR(20) NOT NULL,
         role_en VARCHAR(120) NOT NULL,
         role_vi VARCHAR(120) NOT NULL,
-        role_class VARCHAR(30) NOT NULL DEFAULT 'role-developer',
-        assigned_page VARCHAR(40) NOT NULL DEFAULT '',
-        project1_tasks_json TEXT NOT NULL,                -- Project 1 (HTML/CSS) tasks
-        project2_tasks_json TEXT NOT NULL,                -- Project 2 (PHP/MySQL) tasks
-        quote_en VARCHAR(400) NOT NULL DEFAULT '',
-        quote_vi VARCHAR(400) NOT NULL DEFAULT '',
-        highlight_quote TINYINT(1) NOT NULL DEFAULT 0,
-        sort_order TINYINT UNSIGNED NOT NULL DEFAULT 0,
-        PRIMARY KEY (student_id),
-        KEY about_sort (sort_order)
+        assigned_page_en VARCHAR(120) NOT NULL,
+        assigned_page_vi VARCHAR(120) NOT NULL,
+        quote_vi TEXT NOT NULL,
+        quote_en TEXT NOT NULL,
+        is_highlighted TINYINT(1) NOT NULL DEFAULT 0,
+        sort_order TINYINT UNSIGNED NOT NULL DEFAULT 1
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+
+    $pdo->exec("CREATE TABLE IF NOT EXISTS about_member_tasks (
+        id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+        member_id INT UNSIGNED NOT NULL,
+        project_phase ENUM('P1','P2') NOT NULL,
+        task_en TEXT NOT NULL,
+        task_vi TEXT NOT NULL,
+        sort_order INT NOT NULL DEFAULT 0,
+        UNIQUE KEY uq_member_phase_sort (member_id, project_phase, sort_order),
+        KEY idx_member_phase (member_id, project_phase),
+        CONSTRAINT fk_about_member FOREIGN KEY (member_id) REFERENCES about_members(id) ON DELETE CASCADE
+    ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
+
+    $pdo->exec("CREATE TABLE IF NOT EXISTS about_fun_facts (
+        id INT UNSIGNED AUTO_INCREMENT PRIMARY KEY,
+        member_key VARCHAR(40) NOT NULL UNIQUE,
+        member_name VARCHAR(100) NOT NULL,
+        hometown_en VARCHAR(100) NOT NULL,
+        hometown_vi VARCHAR(100) NOT NULL,
+        dream_role_en VARCHAR(120) NOT NULL,
+        dream_role_vi VARCHAR(120) NOT NULL,
+        favorite_tech VARCHAR(120) NOT NULL,
+        hobbies_en VARCHAR(160) NOT NULL,
+        hobbies_vi VARCHAR(160) NOT NULL,
+        sort_order TINYINT UNSIGNED NOT NULL DEFAULT 1
     ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4");
 }
 
