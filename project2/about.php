@@ -1,10 +1,19 @@
 <?php
 /**
- * about.php — the team page: group information, member contributions, team photo, fun facts.
+ * about.php — T1 Health & Wellness About Us page (Project 2 dynamic PHP/MySQL module).
  *
- * Requirement A7: the member contributions (Project 1 and Project 2) are read from the `about` table
- * (database/about_helpers.php → about_fetch_members()). The other cards are fixed HTML.
- * To change a member's contributions, edit the `about` table (or database/about_seed.php, see the TODO there).
+ * Architectural Overview:
+ * - 1NF Relational Data: Loads Card 02 (Member Contributions) from `about_members` +
+ *   `about_member_tasks` via `about_fetch_all()`, and Card 04 (Fun Facts) from
+ *   `about_fun_facts` via `about_fetch_fun_facts()` in `database/about_helpers.php`.
+ * - XSS Escaping: Every database-backed string is escaped with `htmlspecialchars(..., ENT_QUOTES, 'UTF-8')`
+ *   (via `auth_escape()` or direct escaping) before output; task bullets use `about_task_html()`
+ *   to escape first and safely promote backtick-wrapped filenames to `<code>`.
+ * - Zero-JS State Management:
+ *   - Phase filtering uses server-side GET allowlist validation (`all`, `P1`, `P2`) with plain
+ *     anchor pills (`?phase=...#contributions`) and `aria-current="page"`.
+ *   - Language (EN/VI), dark mode, and font size persist via `preferences.php` cookies and
+ *     pure CSS `:checked` / `:has()` rules with zero client-side JavaScript.
  */
 require_once __DIR__ . '/settings.php';
 require_once __DIR__ . '/database/about_helpers.php';

@@ -1,10 +1,18 @@
 <?php
 /**
- * about_helpers.php — the `about` table: each team member's role and contributions to Project 1 and Project 2.
- * Used by about.php. Follows the same pattern as jobs_helpers.php:
- *   about_ensure_table()   creates the table when it is missing
- *   about_seed_if_empty()  inserts the rows from about_seed.php when the table has no rows
- *   about_fetch_members()  reads every member, ordered for display
+ * about_helpers.php — 1NF relational data layer for the About Us page (`about.php`).
+ *
+ * 1NF Normalization Architecture:
+ * - `about_members`       Parent table storing atomic member profile & quote fields (1 row/member).
+ * - `about_member_tasks`  Child table storing atomic P1/P2 task rows linked via `member_id`
+ *                         (`FOREIGN KEY ... ON DELETE CASCADE`), eliminating multi-valued JSON lists.
+ * - `about_fun_facts`     Normalized Card 04 table storing atomic bilingual trivia per member.
+ *
+ * Security & Reliability:
+ * - Uses PDO native prepared statements (`WHERE project_phase = :phase`) to prevent SQL injection.
+ * - `about_task_html()` escapes raw database text with `htmlspecialchars(..., ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8')`
+ *   before formatting inline `<code>` spans to prevent XSS.
+ * - Falls back to in-memory Unicode NFC defaults (`about_default_rows()`) if MySQL is unavailable.
  */
 require_once __DIR__ . '/../settings.php';
 
