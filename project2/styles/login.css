@@ -91,7 +91,12 @@
 .login-card label { font-size: .875rem; font-weight: 700; }
 
 /* Login card — except the excluded cases. */
-.login-card input:not([type="hidden"]) { width: 100%; min-width: 0; min-height: 48px; padding: .8rem 1rem; border: 1px solid #a0a09a; border-radius: .25rem; font: inherit; background: #fafaf7; color: inherit; margin-bottom: .875rem; }
+.login-card input:not([type="hidden"]):not([type="checkbox"]) { width: 100%; min-width: 0; min-height: 48px; padding: .8rem 1rem; border: 1px solid #a0a09a; border-radius: .25rem; font: inherit; background: #fafaf7; color: inherit; margin-bottom: .875rem; }
+
+/* Terms of use checkbox row on signup.php. */
+.login-card label.login-terms { display: flex; align-items: flex-start; gap: .6rem; font-weight: 400; line-height: 1.45; margin-bottom: .5rem; cursor: pointer; }
+.login-card .login-terms input[type="checkbox"] { width: 1.125rem; height: 1.125rem; margin: .15rem 0 0; accent-color: #d92f44; flex-shrink: 0; }
+.login-card .login-terms a { font-weight: 700; text-underline-offset: .2rem; }
 
 /* Login card — keyboard focus. */
 .login-card input:focus { border-color: #d92f44; }
