@@ -2,7 +2,7 @@
 /**
  * search.php — Global local fuzzy search across Jobs (MySQL/seed) and Pages (site_index.php).
  *
- * Handles GET ?q=...&scope=all|jobs|pages submitted from nav.inc or the on-page search form.
+ * Handles GET ?q=...&scope=all|jobs|pages|people submitted from nav.inc or the on-page search form.
  * Runs completely server-side (zero JS) with bilingual labels via includes/lang.php.
  *
  * Steps:
@@ -10,12 +10,19 @@
  *   2. Score every job (jobs table, read by jobs_fetch_all()) and every page in includes/site_index.php
  *      with t1_fuzzy_score() from includes/search_engine.php: exact match > part of a word > close spelling.
  *   3. Sort by score, keep the groups the chosen tab asks for, and suggest a close word when nothing matches.
+ *
+ * Extras (includes/search_extras.php + includes/search_people_results.php):
+ *   - Highlighting: the words typed are marked in titles and excerpts, and excerpts start near the match.
+ *   - People: team members from the about_members / about_member_tasks tables are searched too
+ *     (name, student ID, role, assigned page, tasks) and shown in their own "People" tab.
  * Every value printed in the HTML goes through t1_e() / auth_escape() / t1_search_excerpt() (all escape HTML).
  */
 require_once __DIR__ . '/auth/session.php';
 require_once __DIR__ . '/includes/lang.php';
 require_once __DIR__ . '/includes/search_engine.php';
 require_once __DIR__ . '/database/jobs_helpers.php';
+require_once __DIR__ . '/database/about_helpers.php';
+require_once __DIR__ . '/includes/search_extras.php';
 
 // Prevent stale bfcache/proxy pages when the user switches language or theme cookies.
 if (!headers_sent()) {
@@ -39,7 +46,7 @@ $currentPage = 'search.php';
 // --- Validate GET parameters ---
 $searchQuery = t1_search_clean_query($_GET['q'] ?? '');
 
-$allowedScopes = ['all', 'jobs', 'pages'];
+$allowedScopes = ['all', 'jobs', 'pages', 'people'];
 $rawScope = $_GET['scope'] ?? 'all';
 $searchScope = is_string($rawScope) && in_array(trim($rawScope), $allowedScopes, true)
     ? trim($rawScope)
@@ -47,8 +54,11 @@ $searchScope = is_string($rawScope) && in_array(trim($rawScope), $allowedScopes,
 
 $matchedJobs = [];
 $matchedPages = [];
+$matchedPeople = [];
 $visibleJobs = [];
 $visiblePages = [];
+$visiblePeople = [];
+$peopleFirst = false;
 $totalResults = 0;
 $suggestedTerm = null;
 
@@ -98,13 +108,27 @@ if ($searchQuery !== '') {
         }
     }
 
+    // 3. Score the team members from the About tables (MySQL, or built-in rows if MySQL is down).
+    $teamMembers = about_fetch_all(null, 'all');
+    $matchedPeople = t1_search_people($searchQuery, $teamMembers);
+
     // Sort both groups from highest relevance score to lowest.
     usort($matchedJobs, static fn(array $first, array $second): int => $second['score'] <=> $first['score']);
     usort($matchedPages, static fn(array $first, array $second): int => $second['score'] <=> $first['score']);
 
     $visibleJobs = $searchScope === 'pages' ? [] : $matchedJobs;
     $visiblePages = $searchScope === 'jobs' ? [] : $matchedPages;
-    $totalResults = count($visibleJobs) + count($visiblePages);
+    // Jobs/pages tabs hide people; the people tab shows only people.
+    $visiblePeople = in_array($searchScope, ['all', 'people'], true) ? $matchedPeople : [];
+    if ($searchScope === 'people') {
+        $visibleJobs = [];
+        $visiblePages = [];
+    }
+    $totalResults = count($visibleJobs) + count($visiblePages) + count($visiblePeople);
+
+    // Show the People group first when its best score beats the best job and page scores.
+    $bestScore = static fn(array $group): int => $group === [] ? 0 : (int) $group[0]['score'];
+    $peopleFirst = $bestScore($visiblePeople) > max($bestScore($visibleJobs), $bestScore($visiblePages));
 
     // Build a small vocabulary from job codes/titles and page titles for "Did you mean...?" when empty.
     if ($totalResults === 0) {
@@ -118,32 +142,36 @@ if ($searchQuery !== '') {
         foreach ($sitePages as $pageEntry) {
             $suggestionVocabulary[] = t1_pick($pageEntry['title'] ?? []);
         }
+        foreach ($teamMembers as $memberRow) {
+            $suggestionVocabulary[] = (string) ($memberRow['full_name'] ?? '');
+        }
         $suggestedTerm = t1_search_suggest($searchQuery, array_filter($suggestionVocabulary));
     }
 }
 
 // Tabs above the results: label in each language + number of matches.
 $scopeTabs = [
-    'all' => ['en' => 'All', 'vi' => 'Tất cả', 'count' => count($matchedJobs) + count($matchedPages)],
+    'all' => ['en' => 'All', 'vi' => 'Tất cả', 'count' => count($matchedJobs) + count($matchedPages) + count($matchedPeople)],
     'jobs' => ['en' => 'Jobs', 'vi' => 'Việc làm', 'count' => count($matchedJobs)],
     'pages' => ['en' => 'Pages', 'vi' => 'Trang web', 'count' => count($matchedPages)],
+    'people' => ['en' => 'People', 'vi' => 'Thành viên', 'count' => count($matchedPeople)],
 ];
 
 // Example searches shown when the box is empty.
-$quickSuggestions = ['DHS02', 'Developer', 'Designer', 'About', 'Apply'];
+$quickSuggestions = ['DHS02', 'Developer', 'Designer', 'About', 'Apply', 'Thai Bao'];
 
 include __DIR__ . '/header.inc';
 include __DIR__ . '/nav.inc';
 ?>
-<!-- Top: title and search box. Below: tabs (All / Jobs / Pages) and the results. Styles in styles/search.css. -->
+<!-- Top: title and search box. Below: tabs (All / Jobs / Pages / People) and the results. Styles in styles/search.css. -->
 <main id="main-content" class="search-main">
   <section class="search-hero" aria-labelledby="search-page-heading">
     <div class="container search-container">
       <h1 id="search-page-heading"><?= t1_e('Search T1 Health & Wellness', 'Tìm kiếm tại T1 Health & Wellness') ?></h1>
       <p class="search-subtitle">
         <?= t1_e(
-            'Find open roles, job reference codes, or website sections in English and Vietnamese.',
-            'Tìm vị trí tuyển dụng, mã việc làm hoặc các mục trên website bằng tiếng Anh và tiếng Việt.'
+            'Find open roles, job reference codes, website sections or team members in English and Vietnamese.',
+            'Tìm vị trí tuyển dụng, mã việc làm, các mục trên website hoặc thành viên nhóm bằng tiếng Anh và tiếng Việt.'
         ) ?>
       </p>
 
@@ -176,7 +204,7 @@ include __DIR__ . '/nav.inc';
 
       <!-- Tabs only appear after a search. Each tab is a link that keeps q and changes scope. -->
       <?php if ($searchQuery !== ''): ?>
-      <!-- Scope filter tabs preserve the active query while switching between All, Jobs, and Pages. -->
+      <!-- Scope filter tabs preserve the active query while switching between All, Jobs, Pages and People. -->
       <nav class="search-scope-tabs" aria-label="<?= t1_e('Filter search results by category', 'Lọc kết quả theo danh mục') ?>">
         <?php foreach ($scopeTabs as $scopeKey => $tabMeta): ?>
           <?php
@@ -199,7 +227,7 @@ include __DIR__ . '/nav.inc';
 
   <section class="search-results-section" aria-label="<?= t1_e('Search results', 'Kết quả tìm kiếm') ?>">
     <div class="container search-container">
-      <!-- Three states: no search yet (examples) / no results (did you mean...) / results (jobs, then pages). -->
+      <!-- Three states: no search yet (examples) / no results (did you mean...) / results (jobs, pages, then people). -->
       <?php if ($searchQuery === ''): ?>
       <!-- Initial landing state when no query has been entered yet. -->
       <div class="search-guide-box">
@@ -253,6 +281,9 @@ include __DIR__ . '/nav.inc';
           </p>
         </div>
         <?php else: ?>
+          <!-- Team members go first when a member is the best match (e.g. searching a name). -->
+          <?php if ($peopleFirst) { include __DIR__ . '/includes/search_people_results.php'; } ?>
+
           <!-- Job results: title, code, location and a short excerpt, linking to the job and the apply form. -->
           <?php if (!empty($visibleJobs)): ?>
           <div class="search-group search-group-jobs">
@@ -266,18 +297,37 @@ include __DIR__ . '/nav.inc';
                 $jobSalary = t1_pick($jobRecord['salary_display'] ?? []);
                 $jobLocation = t1_pick($jobRecord['location_display'] ?? []);
                 $jobDescription = t1_pick($jobRecord['description'] ?? []);
+                // Highlighted pieces of the card (escaped by t1_search_highlight()).
+                $jobRefHtml = t1_search_highlight($jobReference, $searchQuery);
+                $jobTitleHtml = t1_search_highlight($jobTitle, $searchQuery);
+                $jobLocationHtml = t1_search_highlight($jobLocation, $searchQuery);
+                $jobExcerptHtml = t1_search_highlight($jobDescription, $searchQuery, 160);
+                // Nothing marked on the card: show the hidden text that matched (other language, company...).
+                $jobNote = str_contains($jobRefHtml . $jobTitleHtml . $jobLocationHtml . $jobExcerptHtml, 'search-hit')
+                    ? null
+                    : t1_search_match_note($searchQuery, [
+                        $jobRecord['title']['en'] ?? '', $jobRecord['title']['vi'] ?? '',
+                        $jobRecord['category_heading']['en'] ?? '', $jobRecord['category_heading']['vi'] ?? '',
+                        $jobRecord['company']['en'] ?? '', $jobRecord['company']['vi'] ?? '',
+                        $jobRecord['location_display']['en'] ?? '', $jobRecord['location_display']['vi'] ?? '',
+                        $jobRecord['description']['en'] ?? '', $jobRecord['description']['vi'] ?? '',
+                    ]);
                 ?>
               <li class="search-result-card search-job-card">
-                <span class="search-result-badge"><?= auth_escape($jobReference) ?></span>
+                <span class="search-result-badge"><?= $jobRefHtml ?></span>
                 <h3>
                   <a href="jobs.php#job-<?= auth_escape(rawurlencode($jobReference)) ?>">
-                    <?= auth_escape($jobTitle) ?>
+                    <?= $jobTitleHtml ?>
                   </a>
                 </h3>
                 <p class="search-job-meta">
-                  <?= auth_escape($jobSalary) ?> &middot; <?= auth_escape($jobLocation) ?>
+                  <?= auth_escape($jobSalary) ?> &middot; <?= $jobLocationHtml ?>
                 </p>
-                <p class="search-result-excerpt"><?= t1_search_excerpt($jobDescription) ?></p>
+                <!-- Excerpt starts near the first match; matched words are wrapped in <mark>. -->
+                <p class="search-result-excerpt"><?= $jobExcerptHtml ?></p>
+                <?php if ($jobNote !== null): ?>
+                <p class="search-match-note"><span class="search-match-label"><?= t1_e('Matched:', 'Khớp với:') ?></span> <?= $jobNote ?></p>
+                <?php endif; ?>
                 <p class="search-result-actions">
                   <a href="jobs.php#job-<?= auth_escape(rawurlencode($jobReference)) ?>">
                     <?= t1_e('View job details', 'Xem chi tiết') ?>
@@ -303,20 +353,36 @@ include __DIR__ . '/nav.inc';
                 $pageEntryUrl = (string) ($pageEntry['url'] ?? 'index.php');
                 $pageEntryTitle = t1_pick($pageEntry['title'] ?? []);
                 $pageEntryDescription = t1_pick($pageEntry['description'] ?? []);
+                $pageTitleHtml = t1_search_highlight($pageEntryTitle, $searchQuery);
+                $pageExcerptHtml = t1_search_highlight($pageEntryDescription, $searchQuery, 160);
+                // Pages often match on their hidden keywords: show those when nothing on the card is marked.
+                $pageNote = str_contains($pageTitleHtml . $pageExcerptHtml, 'search-hit')
+                    ? null
+                    : t1_search_match_note($searchQuery, [
+                        $pageEntry['title']['en'] ?? '', $pageEntry['title']['vi'] ?? '',
+                        t1_pick($pageEntry['keywords'] ?? []),
+                        $pageEntry['keywords']['en'] ?? '', $pageEntry['keywords']['vi'] ?? '',
+                        $pageEntry['description']['en'] ?? '', $pageEntry['description']['vi'] ?? '',
+                    ]);
                 ?>
               <li class="search-result-card search-page-card">
                 <span class="search-result-badge"><?= t1_e('Page', 'Trang') ?></span>
                 <h3>
                   <a href="<?= auth_escape($pageEntryUrl) ?>">
-                    <?= auth_escape($pageEntryTitle) ?>
+                    <?= $pageTitleHtml ?>
                   </a>
                 </h3>
-                <p class="search-result-excerpt"><?= t1_search_excerpt($pageEntryDescription) ?></p>
+                <p class="search-result-excerpt"><?= $pageExcerptHtml ?></p>
+                <?php if ($pageNote !== null): ?>
+                <p class="search-match-note"><span class="search-match-label"><?= t1_e('Matched:', 'Khớp với:') ?></span> <?= $pageNote ?></p>
+                <?php endif; ?>
               </li>
               <?php endforeach; ?>
             </ul>
           </div>
           <?php endif; ?>
+
+          <?php if (!$peopleFirst) { include __DIR__ . '/includes/search_people_results.php'; } ?>
         <?php endif; ?>
       <?php endif; ?>
     </div>

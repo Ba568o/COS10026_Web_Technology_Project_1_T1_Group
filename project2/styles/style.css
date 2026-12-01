@@ -2148,3 +2148,59 @@ body:has(#dark-toggle:checked) .site-header #setting-container .settings-group {
     display: none;
   }
 }
+
+/* =====================================================================
+   SEARCH HIGHLIGHT — <mark class="search-hit"> wraps the words that matched a search.
+   Printed by t1_search_highlight() (includes/search_extras.php) on search.php and jobs.php.
+   ===================================================================== */
+
+:root {
+  --search-hit-bg: #ffe3a3;
+  --search-hit-ink: #111111;
+}
+
+body:has(#dark-toggle:checked),
+body.dark-mode {
+  --search-hit-bg: rgba(255, 196, 61, 0.28);
+  --search-hit-ink: #ffffff;
+}
+
+/* Soft yellow marker; keeps the size of the surrounding text. */
+mark.search-hit {
+  padding: 0 0.12em;
+  border-radius: 0.2em;
+  background: var(--search-hit-bg);
+  color: var(--search-hit-ink);
+  font-weight: 700;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* High-contrast mode: use the system highlight colours. */
+@media (forced-colors: active) {
+  mark.search-hit {
+    background: Mark;
+    color: MarkText;
+  }
+}
+
+/* "Matched: …" line on a result whose match is in text the card does not show
+   (the other language, a page's keywords, the company...). */
+.search-match-note {
+  margin: 0.75rem 0 0;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.5rem;
+  background: rgba(127, 127, 127, 0.1);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.search-match-label {
+  margin-inline-end: 0.25rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.75rem;
+  opacity: 0.75;
+}
