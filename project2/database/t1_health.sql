@@ -52,12 +52,12 @@ CREATE TABLE hr_users (
   locked_until DATETIME NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 INSERT INTO hr_users (username, password_hash) VALUES
-  ('admin', '$2y$10$Q6sYmBR3pqPzPCmMPUp26OJi/.0XevSTt0LSGRpWsikHF1iOibxqS'),
-  ('t1healthhr1', '$2y$10$9qN4MHIdLgT.JwNKe1HiEenevfsCtyRYHA1a6MF7tbSWirXb6/dgm'),
-  ('t1healthhr2', '$2y$10$xs9vslfuGL3HRtbUEn0Mq.9KikGopn2co0ThK4WnxRFTguBohzzkO'),
-  ('t1healthhr3', '$2y$10$Qex.3zBGNqjuGuXpKsr9n.qM6DTFGCSV50u/XUjzcGAq6HXg4d0Ji'),
-  ('t1healthhr4', '$2y$10$29N978/3wy/Dp2CWuHlNIuQvpvpWsIXmPWy6prw3QSUs08EkSfvNe'),
-  ('t1healthhr5', '$2y$10$aDILf4/QuiGFyf.1cJKRF.CNXr/HRzZqH5T.kBm4N8fJG5ZnbJCm6');
+  ('admin', '$2y$10$lJCZcdFxdx3HQAAyEigghOGMvbSghnKyjztgfHU/N2cCQy8o0uk62'),
+  ('t1healthhr1', '$2y$10$p5zHTXxGvF.bQAeh2l0mpORwTB8G.7dj.jRejIaaLUbZsxH7t95PC'),
+  ('t1healthhr2', '$2y$10$GbyHZchgi3B1KgHuhDHD/ut6kt9h0g0Bs0j7nczfW8MryiCYB8gWi'),
+  ('t1healthhr3', '$2y$10$ohGb6WHl5i8sUzgVGF/ukuRfyNCw9J8Lzek3B0ouOOjWywj8MoBNy'),
+  ('t1healthhr4', '$2y$10$UTXLfMCZo4JPUPUW.Ss6fetSC7RkkCQTIikSk29LK7IiEsgbUQEsK'),
+  ('t1healthhr5', '$2y$10$EBBlB7YJniOLw6w5aWUA0OstYza4QyfNAHJ1Y412dBH.Q6WbnNznm');
 
 -- ---------------------------------------------------------------------
 -- jobs: the open positions shown on jobs.php (data from database/jobs_seed.php).
@@ -144,7 +144,7 @@ INSERT INTO about_member_tasks (id, member_id, project_phase, task_en, task_vi, 
   (4, 1, 'P1', 'Deployed and verified the website on GitHub Pages, integrating pull requests into the develop branch.', 'Triển khai và kiểm thử website trên GitHub Pages, tích hợp các pull request vào nhánh develop.', 4),
   (5, 1, 'P2', 'Converted Project 1 into reusable PHP templates (header.inc, nav.inc, footer.inc), split the stylesheet into a shared style.css plus one file per page, and restructured and commented the project with READMEs and a commit plan.', 'Chuyển Project 1 thành các mẫu PHP tái sử dụng (header.inc, nav.inc, footer.inc), tách stylesheet thành style.css dùng chung và một file cho mỗi trang, đồng thời sắp xếp lại, viết comment, README và kế hoạch commit cho dự án.', 1),
   (6, 1, 'P2', 'Redesigned index.php and styles/index.css with a looping hero video and a Job Pulse chart that reads the jobs table, and built cookie-based display settings (preferences.php, header.inc, nav.inc) that stay the same on every page.', 'Thiết kế lại index.php và styles/index.css với video hero lặp vòng và biểu đồ Job Pulse lấy dữ liệu từ bảng jobs, đồng thời xây dựng cài đặt hiển thị lưu bằng cookie (preferences.php, header.inc, nav.inc) giữ nguyên trên mọi trang.', 2),
-  (7, 1, 'P2', 'Built process_eoi.php (blocks direct access, sanitises and validates input, saves the EOI) and the site search in search.php, and secured manage.php with CSRF tokens, the admin/admin account and a 10-minute lockout after 5 wrong passwords.', 'Xây dựng process_eoi.php (chặn truy cập trực tiếp, làm sạch và kiểm tra dữ liệu, lưu EOI) và chức năng tìm kiếm search.php, đồng thời bảo mật manage.php bằng CSRF token, tài khoản admin/admin và khóa 10 phút sau 5 lần sai mật khẩu.', 3),
+  (7, 1, 'P2', 'Built process_eoi.php (blocks direct access, sanitises and validates input, saves the EOI), added match highlighting and team-member results to search.php, and secured manage.php with CSRF tokens, the admin/admin account and a 10-minute lockout after 5 wrong passwords.', 'Xây dựng process_eoi.php (chặn truy cập trực tiếp, làm sạch và kiểm tra dữ liệu, lưu EOI), thêm tô sáng từ khớp và tìm kiếm thành viên nhóm cho search.php, đồng thời bảo mật manage.php bằng CSRF token, tài khoản admin/admin và khóa 10 phút sau 5 lần sai mật khẩu.', 3),
   (8, 2, 'P1', 'Researched industry salary benchmarks and engineered the Jobs listing page (jobs.html) with accessible filter layouts.', 'Nghiên cứu khung lương ngành và xây dựng trang danh sách việc làm (jobs.html) với bộ lọc tương tác dễ tiếp cận.', 1),
   (9, 2, 'P1', 'Served as Project Coordinator, facilitating group communication, meeting schedules, and team agreements.', 'Đảm nhiệm vai trò Điều phối viên dự án, duy trì trao đổi nhóm, sắp xếp lịch họp và văn bản thỏa thuận nhóm.', 2),
   (10, 2, 'P1', 'Conducted comprehensive W3C HTML5 and CSS3 code validation across all project files to guarantee compliance.', 'Kiểm thử toàn diện tính hợp lệ W3C HTML5 và CSS3 trên mọi tập tin dự án để đảm bảo chuẩn tuân thủ.', 3),

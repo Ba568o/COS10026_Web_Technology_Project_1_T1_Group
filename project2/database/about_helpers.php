@@ -112,8 +112,8 @@ function about_default_rows(): array
                     'vi' => 'Thiết kế lại index.php và styles/index.css với video hero lặp vòng và biểu đồ Job Pulse lấy dữ liệu từ bảng jobs, đồng thời xây dựng cài đặt hiển thị lưu bằng cookie (preferences.php, header.inc, nav.inc) giữ nguyên trên mọi trang.',
                 ],
                 [
-                    'en' => 'Built process_eoi.php (blocks direct access, sanitises and validates input, saves the EOI) and the site search in search.php, and secured manage.php with CSRF tokens, the admin/admin account and a 10-minute lockout after 5 wrong passwords.',
-                    'vi' => 'Xây dựng process_eoi.php (chặn truy cập trực tiếp, làm sạch và kiểm tra dữ liệu, lưu EOI) và chức năng tìm kiếm search.php, đồng thời bảo mật manage.php bằng CSRF token, tài khoản admin/admin và khóa 10 phút sau 5 lần sai mật khẩu.',
+                    'en' => 'Built process_eoi.php (blocks direct access, sanitises and validates input, saves the EOI), added match highlighting and team-member results to search.php, and secured manage.php with CSRF tokens, the admin/admin account and a 10-minute lockout after 5 wrong passwords.',
+                    'vi' => 'Xây dựng process_eoi.php (chặn truy cập trực tiếp, làm sạch và kiểm tra dữ liệu, lưu EOI), thêm tô sáng từ khớp và tìm kiếm thành viên nhóm cho search.php, đồng thời bảo mật manage.php bằng CSRF token, tài khoản admin/admin và khóa 10 phút sau 5 lần sai mật khẩu.',
                 ],
             ],
             'fun_fact' => [
