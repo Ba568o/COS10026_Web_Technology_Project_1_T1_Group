@@ -10,6 +10,7 @@
 require_once __DIR__ . '/auth/session.php';
 require_once __DIR__ . '/includes/lang.php';
 require_once __DIR__ . '/includes/search_engine.php';
+require_once __DIR__ . '/includes/search_extras.php';
 require_once __DIR__ . '/database/jobs_helpers.php';
 
 // Prevent stale bfcache/proxy responses when the user switches language or theme cookies.
@@ -174,6 +175,11 @@ if ($q !== '') {
     usort($scoredJobs, static fn(array $a, array $b): int => $b['score'] <=> $a['score']);
     $filteredJobs = array_column($scoredJobs, 'job');
 }
+
+// Print job text escaped; when a keyword is active, also mark the words that matched it.
+$mark = static fn($text): string => $q !== ''
+    ? t1_search_highlight((string) $text, $q)
+    : auth_escape((string) $text);
 
 // Build status summary notes for the live results bar.
 $summaryNotes = [];
@@ -341,18 +347,50 @@ include __DIR__ . '/nav.inc';
               $responsibilities = t1_pick_list($job['responsibilities'] ?? []);
               $requirements = t1_pick_list($job['requirements'] ?? []);
               $benefits = t1_pick_list($job['benefits'] ?? []);
+              // Open the details when the keyword matched something inside them, so the match is visible.
+              $detailsHaveMatch = false;
+              $jobNote = null;
+              if ($q !== '') {
+                  foreach (array_merge($responsibilities, $requirements, $benefits) as $item) {
+                      if (str_contains($mark($item), 'search-hit')) {
+                          $detailsHaveMatch = true;
+                          break;
+                      }
+                  }
+                  // Nothing marked on the card (the match is in the other language): show that text.
+                  $cardText = implode(' ', [$ref, $titleText, t1_pick($job['company'] ?? []), t1_pick($job['category_heading'] ?? []),
+                      t1_pick($job['description'] ?? []), t1_pick($job['location_display'] ?? [])]);
+                  if (!$detailsHaveMatch && !str_contains($mark($cardText), 'search-hit')) {
+                      $hiddenTexts = [];
+                      foreach (['title', 'category_heading', 'company', 'location_display', 'description'] as $fieldKey) {
+                          $hiddenTexts[] = $job[$fieldKey]['en'] ?? '';
+                          $hiddenTexts[] = $job[$fieldKey]['vi'] ?? '';
+                      }
+                      foreach (['responsibilities', 'requirements', 'benefits'] as $listKey) {
+                          foreach (['en', 'vi'] as $langKey) {
+                              foreach ($job[$listKey][$langKey] ?? [] as $item) {
+                                  $hiddenTexts[] = (string) $item;
+                              }
+                          }
+                      }
+                      $jobNote = t1_search_match_note($q, $hiddenTexts);
+                  }
+              }
               ?>
           <article id="job-<?= auth_escape($ref) ?>" class="<?= auth_escape($cardClasses) ?>">
             <div class="ref-code">
               <p>
                 <?= t1_e('Job ID:', 'Mã việc làm:') ?>
-                <span class="ref-code-value"><strong><?= auth_escape($ref) ?></strong></span>
+                <span class="ref-code-value"><strong><?= $mark($ref) ?></strong></span>
               </p>
             </div>
-            <h2><?= auth_escape($titleText) ?></h2>
-            <p class="company-name"><?= auth_escape(t1_pick($job['company'] ?? [])) ?></p>
-            <h3><?= auth_escape(t1_pick($job['category_heading'] ?? [])) ?></h3>
-            <p><?= auth_escape(t1_pick($job['description'] ?? [])) ?></p>
+            <h2><?= $mark($titleText) ?></h2>
+            <p class="company-name"><?= $mark(t1_pick($job['company'] ?? [])) ?></p>
+            <h3><?= $mark(t1_pick($job['category_heading'] ?? [])) ?></h3>
+            <p><?= $mark(t1_pick($job['description'] ?? [])) ?></p>
+            <?php if ($jobNote !== null): ?>
+            <p class="search-match-note"><span class="search-match-label"><?= t1_e('Matched:', 'Khớp với:') ?></span> <?= $jobNote ?></p>
+            <?php endif; ?>
             <div class="job-meta">
               <p>
                 <span class="meta-label"><?= t1_e('Reports to', 'Báo cáo cho') ?></span>
@@ -364,7 +402,7 @@ include __DIR__ . '/nav.inc';
               </p>
               <p>
                 <span class="meta-label"><?= t1_e('Location', 'Địa điểm') ?></span>
-                <?= auth_escape(t1_pick($job['location_display'] ?? [])) ?>
+                <?= $mark(t1_pick($job['location_display'] ?? [])) ?>
               </p>
               <p class="experience-meta">
                 <span class="meta-label"><?= t1_e('Experience', 'Kinh nghiệm') ?></span>
@@ -375,13 +413,13 @@ include __DIR__ . '/nav.inc';
               <h3><?= t1_e('Key Responsibilities', 'Trách nhiệm chính') ?></h3>
               <ul>
                 <?php foreach ($responsibilities as $item): ?>
-                <li><?= auth_escape((string) $item) ?></li>
+                <li><?= $mark($item) ?></li>
                 <?php endforeach; ?>
               </ul>
               <h3><?= t1_e('Requirements', 'Yêu cầu') ?></h3>
               <ul>
                 <?php foreach ($requirements as $item): ?>
-                <li><?= auth_escape((string) $item) ?></li>
+                <li><?= $mark($item) ?></li>
                 <?php endforeach; ?>
               </ul>
               <?php if (!empty($benefits)): ?>
@@ -389,13 +427,13 @@ include __DIR__ . '/nav.inc';
               <h3><?= t1_e('Benefits', 'Phúc lợi') ?></h3>
               <ul>
                 <?php foreach ($benefits as $item): ?>
-                <li><?= auth_escape((string) $item) ?></li>
+                <li><?= $mark($item) ?></li>
                 <?php endforeach; ?>
               </ul>
               <?php endif; ?>
             </div>
             <!-- Pure-CSS accordion toggle paired with :has(.show-details-checkbox:checked). -->
-            <input type="checkbox" id="<?= auth_escape($detailsId) ?>" class="show-details-checkbox visually-hidden" />
+            <input type="checkbox" id="<?= auth_escape($detailsId) ?>" class="show-details-checkbox visually-hidden"<?= $detailsHaveMatch ? ' checked' : '' ?> />
             <label for="<?= auth_escape($detailsId) ?>" class="details-toggle-label">
               <span class="visually-hidden"><?= auth_escape(t1_text('Toggle job details for ', 'Mở hoặc đóng thông tin công việc cho ') . $titleText) ?></span>
               <i class="fa-solid fa-caret-down arrow" aria-hidden="true"></i>
